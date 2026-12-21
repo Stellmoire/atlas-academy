@@ -1,3 +1,4 @@
+import {shiftPlan,validateShift} from "./schedule.js";
 export const FORMAT="atlas-courses",VERSION=1,MAX_ATTEMPTS=5000;
 const validId=x=>typeof x==="string"&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(x);
 const str=(x,n=20000)=>typeof x==="string"&&x.trim().length>0&&x.length<=n;
@@ -42,7 +43,7 @@ export function grade(questions,answers){
  const correct=details.filter(d=>d.correct).length,total=questions.length;
  return {correct,total,percent:Math.round(100*correct/total),details};
 }
-export function blank(){return {version:1,attempts:[],drafts:{},notes:{},homework:{},imported:[],weeklyMinutes:840,studyDays:6,teacherReviews:{}}}
+export function blank(){return {version:1,attempts:[],drafts:{},notes:{},homework:{},imported:[],weeklyMinutes:840,studyDays:6,teacherReviews:{},scheduleMode:"shift",shiftAnchor:"",shiftMinutes:150}}
 export function latest(s,cid,lid){return s.attempts.filter(x=>x.course===cid&&x.lesson===lid).at(-1)}
 export function best(s,cid,lid){return Math.max(0,...s.attempts.filter(x=>x.course===cid&&x.lesson===lid).map(x=>x.percent))}
 export function mastered(s,cid,lid){return best(s,cid,lid)>=80}
@@ -57,6 +58,7 @@ export function due(s,courses,now=Date.now()){
 }
 export function nextLesson(s,c){return c.lessons.find(l=>!mastered(s,c.id,l.id))}
 export function dailyPlan(s,courses,date=new Date()){
+ if(s.scheduleMode==="shift")return shiftPlan(s,courses,date);
  const day=(date.getDay()+6)%7;
  if(day>=s.studyDays)return [];
  // Balance weekly minutes across a fixed rotating weighted schedule.
@@ -118,7 +120,7 @@ export function validateState(s,base){
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
  for(const [key,r] of Object.entries(s.teacherReviews))require(key.includes("/")&&r&&["accepted","revise"].includes(r.status)&&typeof r.response==="string"&&r.response.length<=20000&&typeof r.feedback==="string"&&r.feedback.length<=20000&&Number.isFinite(r.at),"Некорректный отзыв");
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
- return s;
+ return validateShift(s);
 }
 export function shuffled(q){
  if(q.type!=="choice")return [];

@@ -1,10 +1,11 @@
+import {shiftDay,validateShift} from "./schedule.js";
 import {evidence,access,stepFor,gaps,parseStage,questionSet,applyTeacherReviews} from "./mastery.js";
 import {validatePack,validateState,blank,grade,latest,best,mastered,due,nextLesson,dailyPlan,mergeCourses,shuffled,MAX_ATTEMPTS} from "./core.js";
 const KEY="atlas-state-v1", app=document.querySelector("#app"), toast=document.querySelector("#toast");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const button=(label,href,primary=false)=>'<a class="button '+(primary?"primary":"")+'" href="'+esc(href)+'">'+esc(label)+'</a>';
 const route=(c,l)=>"#study/"+c.id+"/"+l;
-let base=[],courses=[],state=blank(),installPrompt,noticeTimer,clockStart=Date.now(),storageBroken=false;
+let textbook={},base=[],courses=[],state=blank(),installPrompt,noticeTimer,clockStart=Date.now(),storageBroken=false;
 function notify(msg){toast.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>toast.textContent="",4500)}
 function persist(next=state){
  if(storageBroken){notify("Хранилище недоступно. Сначала экспортируй данные или восстанови копию.");return false}
@@ -26,7 +27,7 @@ function actionFor(c,l){
 function bar(n,d){return '<div class="bar" role="progressbar" aria-valuenow="'+Math.round(100*n/Math.max(1,d))+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+Math.min(100,100*n/Math.max(1,d))+'%"></span></div>'}
 function dateTime(v){return new Date(v).toLocaleString("ru-RU",{dateStyle:"short",timeStyle:"short"})}
 function home(){
- const planned=dailyPlan(state,courses),diag=courses.filter(c=>!latest(state,c.id,"diagnostic"));
+ const planned=dailyPlan(state,courses),shift=state.scheduleMode==="shift",cycle=shift?shiftDay(state.shiftAnchor):null,off=shift&&(cycle===null||cycle>=2),diag=courses.filter(c=>!latest(state,c.id,"diagnostic"));
  const total=courses.reduce((a,c)=>a+c.lessons.length,0),done=courses.reduce((a,c)=>a+progress(c),0),passed=courses.reduce((a,c)=>a+verified(c),0);
  let html=header("ЛИЧНАЯ АКАДЕМИЯ","Сегодня","Один шаг за раз. Сначала знание, потом продвижение.");
  html+='<div class="card hero"><div class="eyebrow">СЛЕДУЮЩЕЕ ЗАНЯТИЕ</div>';
@@ -35,34 +36,58 @@ function home(){
   if(id==="diagnostic")return true;const p=parseStage(id),l=c.lessons.find(x=>x.id===p.id);return l&&access(state,c,l,p.stage).ok;
  });
  const options=[...planned.map(x=>x.course),...courses].map(c=>({c,step:stepFor(state,c)})).filter(x=>x.step);
- if(saved){const [cid,id]=saved[0].split("/"),c=courses.find(x=>x.id===cid);html+='<h2>Продолжи незавершённое занятие</h2><p>'+esc(c.title)+'</p>'+button("Продолжить",route(c,id),true)}
+ if(off){html+=cycle===null?'<h2>Настрой график 2/2</h2><p>Укажи дату первого из двух выходных. Рабочие дни будут свободны.</p>'+button("Настроить","#settings",true):'<h2>Сегодня рабочий день</h2><p>Обязательных занятий нет. Отложенные проверки дождутся выходного.</p>'}
+ else if(saved){const [cid,id]=saved[0].split("/"),c=courses.find(x=>x.id===cid);html+='<h2>Продолжи незавершённое занятие</h2><p>'+esc(c.title)+'</p>'+button("Продолжить",route(c,id),true)}
  else if(diag.length){const c=diag[0];html+='<h2>Диагностика · '+esc(c.title)+'</h2><p>Осталось '+diag.length+' входных проверок. Не угадывай: пропуск лучше случайного ответа.</p>'+button("Начать диагностику",route(c,"diagnostic"),true)}
  else if(options.length){const {c,step}=options[0];html+='<h2>'+esc(step.label)+'</h2><p>'+esc(c.title)+'</p>'+button("Начать",route(c,step.id),true)}
  else html+='<h2>Нет доступного следующего этапа</h2><p>Проверь расписание отложенных работ и статус проверки преподавателем. Не нужно проходить тесты ради количества.</p>'+button("Контроль пробелов","#review",true);
  html+='</div><div class="grid"><div class="card"><small>Темы закрыты полностью</small><div class="number">'+done+' / '+total+'</div>'+bar(done,total)+'</div><div class="card"><small>Самостоятельные проверки пройдены</small><div class="number">'+passed+' / '+total+'</div>'+bar(passed,total)+'</div><div class="card"><small>Входные проверки</small><div class="number">'+(courses.length-diag.length)+' / '+courses.length+'</div>'+bar(courses.length-diag.length,courses.length)+'</div></div><h2>План на сегодня</h2>';
- if(!planned.length)html+='<div class="card">День отдыха. При желании можно закончить доступную проверку.</div>';
+ if(!planned.length)html+='<div class="card">Нет обязательных занятий.</div>';
  for(const {course:c,minutes} of planned){const st=stepFor(state,c);html+='<div class="card row spread"><div><strong>'+esc(c.title)+'</strong><br><small>≈ '+minutes+' мин · '+esc(st?.label||"Ожидание / все доступные темы пройдены")+'</small></div>'+button("Открыть",st?route(c,st.id):"#course/"+c.id)+'</div>'}
- return html+'<p class="muted">Расписание ориентировочное, рассчитано блоками по 25 минут. '+(state.weeklyMinutes/60).toFixed(1)+' ч/нед. · '+state.studyDays+' учебных дней. '+button("Настроить","#settings")+'</p>';
+ return html+'<p class="muted">'+(shift?"График 2/2 · "+state.shiftMinutes+" мин в выходной · в среднем "+(state.shiftMinutes*3.5/60).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ч/нед.":"Недельный план · "+(state.weeklyMinutes/60).toFixed(1)+" ч/нед. · "+state.studyDays+" дней.")+' '+button("Настроить","#settings")+'</p>';
 }
 function listCourses(){return header("УЧЕБНЫЙ ПЛАН","Дисциплины","Вступительные предметы и навыки будущего программиста.")+'<div class="grid">'+courses.map(c=>'<div class="card"><div class="row"><span class="dot" style="background:'+c.color+'"></span><small>'+esc(c.track)+'</small></div><h2 style="margin-top:12px">'+esc(c.title)+'</h2><p>'+progress(c)+'/'+c.lessons.length+' тем полностью закрыто</p>'+bar(progress(c),c.lessons.length)+button("Открыть курс","#course/"+c.id,true)+'</div>').join("")+'</div>'}
 function coursePage(c){
  const a=latest(state,c.id,"diagnostic");
  return header(c.track,c.title,"Порядок обязателен. Практика, самостоятельная контрольная, удержание знаний и письменная работа.")+'<div class="card"><h2>Входная диагностика</h2><p>'+(a?"Последний результат: "+a.correct+"/"+a.total+". Диагностика не освобождает от уроков.":"Сначала короткая проверка уровня.")+'</p>'+button(a?"Повторить диагностику":"Пройти диагностику",route(c,"diagnostic"),true)+'</div><h2>Доступная программа</h2><div class="card">'+c.lessons.map(l=>{
  const e=evidence(state,c,l),key=c.id+"/"+l.id,feedback=state.teacherReviews?.[key];
- return '<div class="lesson"><span class="dot" style="background:'+(e.closed?"#9ad5b2":c.color)+'"></span><div class="label"><strong>'+esc(l.title)+'</strong><br><small>'+esc(phaseName(e))+'</small><br><small>Практика: '+(e.practice?e.practice.correct+"/"+e.practice.total:"—")+' · контроль: '+(e.control?e.control.correct+"/"+e.control.total:"—")+' · повтор: '+(e.retention?e.retention.correct+"/"+e.retention.total:"—")+'</small>'+(feedback?'<p class="muted">'+esc(feedback.feedback)+'</p>':'')+'</div>'+actionFor(c,l)+'</div>';
+ return '<div class="lesson"><span class="dot" style="background:'+(e.closed?"#9ad5b2":c.color)+'"></span><div class="label"><strong>'+esc(l.title)+'</strong><br><small>'+esc(phaseName(e))+' · '+(textbook[l.id]?'Развёрнутая глава':'Краткая версия')+'</small><br><small>Практика: '+(e.practice?e.practice.correct+"/"+e.practice.total:"—")+' · контроль: '+(e.control?e.control.correct+"/"+e.control.total:"—")+' · повтор: '+(e.retention?e.retention.correct+"/"+e.retention.total:"—")+'</small>'+(feedback?'<p class="muted">'+esc(feedback.feedback)+'</p>':'')+'</div>'+actionFor(c,l)+'</div>';
  }).join("")+'</div><h2>Полный маршрут · планируемые темы</h2><div class="card"><p class="muted">Не готовые лекции: темы будут добавляться последовательно.</p><ol>'+c.roadmap.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
 }
+function renderTextbook(l){
+ const t=textbook[l.id];
+ if(!t)return '<article class="card"><span class="badge">Краткая версия · расширенная глава ещё готовится</span><h2>Теория</h2><p>'+esc(l.theory)+'</p><h3>Разобранный пример</h3><pre>'+esc(l.example)+'</pre></article>';
+ return '<article class="card textbook"><div class="eyebrow">РАЗВЁРНУТАЯ ГЛАВА</div><h2>Цель занятия</h2><p>'+esc(t.goal)+'</p>'+t.sections.map(([title,body])=>'<section><h3>'+esc(title)+'</h3><p class="preserve">'+esc(body)+'</p></section>').join("")+'</article>'+
+ (t.demo?'<section class="card"><h2>Попробуй сама</h2><div id="demo" data-demo="'+esc(t.demo)+'"></div></section>':"")+
+ '<section class="card"><h2>Пошаговые примеры</h2>'+t.examples.map(([title,body],i)=>'<details '+(i===0?"open":"")+'><summary>'+esc(title)+'</summary><pre>'+esc(body)+'</pre></details>').join("")+'</section><section class="card"><h2>Типичные ошибки</h2><ul>'+t.mistakes.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h3>Проверь себя устно</h3><p>'+esc(t.recall)+'</p></section>';
+}
+function bindDemo(){
+ const d=document.querySelector("#demo");if(!d)return;
+ if(d.dataset.demo==="fraction"){
+  d.innerHTML='<label>Всего равных частей <input id="den" type="range" min="2" max="12" value="8"></label><label>Выбрано частей <input id="num" type="range" min="0" max="8" value="3"></label><div id="demo-out" aria-live="polite"></div>';
+  const den=d.querySelector("#den"),num=d.querySelector("#num"),out=d.querySelector("#demo-out");
+  const draw=()=>{num.max=den.value;num.value=Math.min(+num.value,+den.value);out.innerHTML='<div class="fraction-strip">'+Array.from({length:+den.value},(_,i)=>'<span class="'+(i<+num.value?"filled":"")+'"></span>').join("")+'</div><p>'+num.value+'/'+den.value+' ≈ '+(+num.value/+den.value).toLocaleString("ru-RU",{maximumFractionDigits:4})+'</p>'};den.oninput=num.oninput=draw;draw();
+ }else if(d.dataset.demo==="speed"){
+  d.innerHTML='<label>Скорость, км/ч <input id="kmh" type="range" min="0" max="144" step="9" value="72"></label><div id="demo-out" aria-live="polite"></div>';
+  const r=d.querySelector("#kmh"),out=d.querySelector("#demo-out");const draw=()=>{out.textContent=r.value+" км/ч ÷ 3,6 = "+(+r.value/3.6).toLocaleString("ru-RU",{maximumFractionDigits:2})+" м/с"};r.oninput=draw;draw();
+ }else if(d.dataset.demo==="binary"){
+  d.innerHTML='<div class="row">'+[8,4,2,1].map(n=>'<button type="button" class="bit" data-weight="'+n+'" aria-pressed="false">0 · '+n+'</button>').join("")+'</div><p id="demo-out" aria-live="polite"></p>';
+  const bs=[...d.querySelectorAll(".bit")],out=d.querySelector("#demo-out");const draw=()=>{const v=bs.map(b=>b.getAttribute("aria-pressed")==="true"?1:0);out.textContent=v.join("")+"₂ = "+v.reduce((sum,x,i)=>sum+x*Number(bs[i].dataset.weight),0)+"₁₀"};bs.forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.textContent=(on?"1":"0")+" · "+b.dataset.weight;draw()});draw();
+ }
+}
+
 function study(c,lid){
  const diag=lid==="diagnostic",stage=parseStage(lid),l=diag?null:c.lessons.find(x=>x.id===stage.id);if(!diag&&!l)return missing();
  if(l){const gate=access(state,c,l,stage.stage);if(!gate.ok)return header(c.title,"Этап пока закрыт",gate.reason)+button("Вернуться к курсу","#course/"+c.id,true)}
  const qs=questionSet(c,lid),key=c.id+"/"+lid,draft=state.drafts[key]||{},practice=!diag&&stage.stage==="practice";
- let html=button("‹ "+c.title,"#course/"+c.id)+header(diag?"ДИАГНОСТИКА":practice?"УРОК":stage.stage==="control"?"КОНТРОЛЬНАЯ":"ПРОВЕРКА ЧЕРЕЗ СУТКИ",diag?"Входная проверка":l.title,diag?"Не подсматривай. Неизвестный ответ можно оставить пустым.":practice?l.minutes+" мин · теория, пример, практика":"Реши без учебника и подсказок. Все ответы должны быть верны.");
- if(practice)html+='<article class="card"><h2>Теория</h2><p>'+esc(l.theory)+'</p><h3>Разобранный пример</h3><pre>'+esc(l.example)+'</pre></article>';
+ let html=button("‹ "+c.title,"#course/"+c.id)+header(diag?"ДИАГНОСТИКА":practice?"УРОК":stage.stage==="control"?"КОНТРОЛЬНАЯ":"ПРОВЕРКА ЧЕРЕЗ СУТКИ",diag?"Входная проверка":l.title,diag?"Не подсматривай. Неизвестный ответ можно оставить пустым.":practice?l.minutes+" мин ориентировочно · теория, примеры, практика":"Реши без учебника и подсказок. Все ответы должны быть верны.");
+ if(practice)html+=renderTextbook(l);
  html+='<h2>'+ (diag?"Вопросы":practice?"Самопроверка":"Независимые задания")+'</h2><form id="quiz">';
  for(const [i,q] of qs.entries()){
   html+='<fieldset class="card"><legend>'+ (i+1)+'. '+esc(q.prompt)+'</legend>';
   if(q.type==="choice")html+=shuffled(q).map(j=>'<label class="option"><input type="radio" name="'+q.id+'" value="'+j+'" '+(draft[q.id]===j?"checked":"")+'><span>'+esc(q.options[j])+'</span></label>').join("");
   else html+='<label><small>Числовой ответ (единицы не вводить)</small><input inputmode="decimal" autocomplete="off" name="'+q.id+'" value="'+esc(draft[q.id])+'" placeholder="Ответ"></label>';
+  if(practice&&textbook[l.id]?.hints?.[i])html+='<details><summary>Подсказка к упражнению</summary><p>'+esc(textbook[l.id].hints[i])+'</p></details>';
   html+='</fieldset>';
  }
  html+='<div class="row"><button class="primary" type="submit">Проверить ответы</button><button type="button" id="save-exit">Сохранить и выйти</button></div></form><section id="feedback" aria-live="polite"></section>';
@@ -82,7 +107,7 @@ function review(){
  return html+(n?'':'<div class="card">Пока нет начатых незакрытых тем. Начни с входной диагностики.</div>');
 }
 function grades(){const rows=[...state.attempts].reverse();return header("РЕЗУЛЬТАТЫ","Зачётная книжка","Сохраняются все попытки. Практика, контрольная и отложенная проверка — 100%. Полностью закрытая тема требует ещё и принятой письменной работы.")+'<div class="grid">'+courses.map(c=>'<div class="card"><small>'+esc(c.title)+'</small><div class="number">'+progress(c)+'/'+c.lessons.length+'</div>'+bar(progress(c),c.lessons.length)+'</div>').join("")+'</div><h2>Последние попытки</h2>'+(rows.length?rows.slice(0,100).map(a=>{const c=courses.find(x=>x.id===a.course),l=c?.lessons.find(x=>x.id===parseStage(a.lesson).id);return '<div class="card row spread"><div><strong>'+esc(c?.title)+' · '+esc(l?l.title+" · "+({practice:"практика",control:"контрольная",retention:"через сутки"})[parseStage(a.lesson).stage]:"Диагностика")+'</strong><br><small>'+dateTime(a.at)+' · '+Math.round(a.seconds/60)+' мин. (время открытого занятия)</small></div><strong class="'+(a.correct===a.total?"good":"")+'">'+a.correct+'/'+a.total+' · '+a.percent+'%</strong></div>'}).join(""):'<div class="card">Попыток пока нет.</div>')+'<p class="muted">Все попытки, включая старые, попадут в экспорт.</p><button id="report" class="primary">Экспорт отчёта JSON</button>'}
-function settings(){return header("УПРАВЛЕНИЕ","Сервис","Локальные данные не отправляются на сервер. У браузерного хранения есть ограничения: делай резервные копии.")+'<div class="card"><h2>Расписание</h2><form id="schedule"><label>Часов в неделю<input type="number" min="3" max="35" step="0.5" name="hours" value="'+state.weeklyMinutes/60+'" required></label><label>Учебных дней (с понедельника)<select name="days">'+[3,4,5,6,7].map(d=>'<option '+(state.studyDays===d?"selected":"")+'>'+d+'</option>').join("")+'</select></label><button class="primary">Сохранить</button></form></div><div class="card"><h2>Курсы и данные</h2><p>Импорт нового курса добавляет дисциплину. Новые уроки можно добавлять в существующий курс. Старые задания и ключи не перезаписываются.</p><div class="row"><button id="import-course">Импорт курса</button><button id="report">Экспорт отчёта</button><button id="backup">Резервная копия</button><button id="restore">Восстановить копию</button><button id="teacher-import">Импорт проверки преподавателя</button></div><input hidden type="file" id="file" accept=".json,application/json"></div><div class="card"><h2>Установка</h2><p>В Chrome на Android: меню ⋮ → «Добавить на главный экран» или «Установить приложение». На ПК — значок установки в адресной строке (если доступен). После первого успешного кеширования учебные материалы работают офлайн.</p><p id="offline-state" class="muted"></p><button id="update">Проверить обновления</button></div><div class="card"><h2>Учебные ориентиры</h2><p>Авторские материалы. Программа не является официальным курсом ЦТ; спецификации конкретного года надо сверять отдельно.</p><ul class="source-list"><li><a href="https://adu.by/" target="_blank" rel="noopener noreferrer">Национальный образовательный портал Беларуси</a></li><li><a href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener noreferrer">Электронные школьные учебники</a></li><li><a href="https://rikc.by/" target="_blank" rel="noopener noreferrer">РИКЗ: экзамены и репетиционное тестирование</a></li><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Официальный Python Tutorial</a></li><li><a href="https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" target="_blank" rel="noopener noreferrer">CEFR: уровни английского</a></li></ul></div>'}
+function settings(){return header("УПРАВЛЕНИЕ","Сервис","Локальные данные не отправляются на сервер. У браузерного хранения есть ограничения: делай резервные копии.")+'<div class="card"><h2>Расписание</h2><form id="schedule"><label>Режим<select name="mode"><option value="shift" '+(state.scheduleMode==="shift"?"selected":"")+'>2 рабочих / 2 выходных</option><option value="weekly" '+(state.scheduleMode==="weekly"?"selected":"")+'>Обычная неделя</option></select></label><div id="shift-settings"><label>Дата первого из двух выходных<input type="date" name="anchor" value="'+esc(state.shiftAnchor)+'"></label><label>Минут учёбы в выходной<select name="shiftMinutes">'+[60,90,120,150,180,210,240,270,300].map(m=>'<option value="'+m+'" '+(state.shiftMinutes===m?"selected":"")+'>'+m+'</option>').join("")+'</select></label><p class="muted">Дата — первый выходной, не первый рабочий день. Цикл повторяется автоматически.</p></div><div id="weekly-settings"><label>Часов в неделю<input type="number" min="3" max="35" step="0.5" name="hours" value="'+state.weeklyMinutes/60+'" required></label><label>Учебных дней (с понедельника)<select name="days">'+[3,4,5,6,7].map(d=>'<option '+(state.studyDays===d?"selected":"")+'>'+d+'</option>').join("")+'</select></label></div><button class="primary">Сохранить</button></form></div><div class="card"><h2>Курсы и данные</h2><p>Импорт нового курса добавляет дисциплину. Новые уроки можно добавлять в существующий курс. Старые задания и ключи не перезаписываются.</p><div class="row"><button id="import-course">Импорт курса</button><button id="report">Экспорт отчёта</button><button id="backup">Резервная копия</button><button id="restore">Восстановить копию</button><button id="teacher-import">Импорт проверки преподавателя</button></div><input hidden type="file" id="file" accept=".json,application/json"></div><div class="card"><h2>Установка</h2><p>В Chrome на Android: меню ⋮ → «Добавить на главный экран» или «Установить приложение». На ПК — значок установки в адресной строке (если доступен). После первого успешного кеширования учебные материалы работают офлайн.</p><p id="offline-state" class="muted"></p><button id="update">Проверить обновления</button></div><div class="card"><h2>Учебные ориентиры</h2><p>Авторские материалы. Программа не является официальным курсом ЦТ; спецификации конкретного года надо сверять отдельно.</p><ul class="source-list"><li><a href="https://adu.by/" target="_blank" rel="noopener noreferrer">Национальный образовательный портал Беларуси</a></li><li><a href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener noreferrer">Электронные школьные учебники</a></li><li><a href="https://rikc.by/" target="_blank" rel="noopener noreferrer">РИКЗ: экзамены и репетиционное тестирование</a></li><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Официальный Python Tutorial</a></li><li><a href="https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" target="_blank" rel="noopener noreferrer">CEFR: уровни английского</a></li></ul></div>'}
 function missing(){return header("ATLAS","Раздел не найден","Вернись к списку курсов.")+button("Курсы","#courses")}
 function exportFile(type){
  const payload=type==="backup"?{format:"atlas-backup",version:1,exportedAt:Date.now(),state}:{format:"atlas-report",version:1,exportedAt:Date.now(),attempts:state.attempts,homework:state.homework,notes:state.notes,reviewableHomework:courses.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),teacherReviews:state.teacherReviews,questionCatalog:courses.flatMap(c=>[...c.diagnostic,...c.lessons.flatMap(l=>[...l.questions,...(l.control||[]),...(l.retention||[])])].map(q=>({course:c.id,...q}))),subjects:courses.map(c=>({id:c.id,title:c.title,mastered:progress(c),verified:verified(c),coverage:c.lessons.map(l=>({id:l.id,phase:evidence(state,c,l).phase})),available:c.lessons.length,diagnostic:latest(state,c.id,"diagnostic")||null}))};
@@ -107,7 +132,14 @@ function bindStudy(c,lid){
  for(const name of ["homework","notes"]){const el=document.querySelector("#"+name);if(el){el.maxLength=20000;el.oninput=()=>change(s=>s[name][key]=el.value)}}
 }
 function bindSettings(){
- const form=document.querySelector("#schedule");form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);const m=Math.round(Number(d.get("hours"))*60),days=Number(d.get("days"));if(m<180||m>2100||days<3||days>7)return;if(change(s=>{s.weeklyMinutes=m;s.studyDays=days}))notify("Расписание сохранено")};
+ const form=document.querySelector("#schedule"),modeField=form.elements.mode;
+ const update=()=>{const shift=modeField.value==="shift";document.querySelector("#shift-settings").hidden=!shift;document.querySelector("#weekly-settings").hidden=shift;form.elements.hours.disabled=shift;form.elements.anchor.required=shift};
+ modeField.onchange=update;update();
+ form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),mode=d.get("mode");
+ try{const next=structuredClone(state);next.scheduleMode=mode;if(mode==="shift"){next.shiftAnchor=String(d.get("anchor"));next.shiftMinutes=Number(d.get("shiftMinutes"));}else{next.weeklyMinutes=Math.round(Number(d.get("hours"))*60);next.studyDays=Number(d.get("days"))}
+ validateState(next,base);if(persist(next))notify("Расписание сохранено");
+ }catch(e){notify(e.message)}};
+
  document.querySelector("#backup").onclick=()=>exportFile("backup");
  const f=document.querySelector("#file");let mode;
  for(const [id,m] of [["import-course","course"],["restore","restore"],["teacher-import","teacher"]])document.querySelector("#"+id).onclick=()=>{mode=m;f.click()};
@@ -124,9 +156,9 @@ function render(){
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
  document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"?"courses":page)?"page":"false"));
  const c=courses.find(x=>x.id===cid);clockStart=Date.now();
- app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c?study(c,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
+ app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
  if(storageBroken)app.insertAdjacentHTML("afterbegin",'<div class="card bad">Локальные данные не удалось прочитать. Не перезаписываем их автоматически. В сервисе можно восстановить копию.</div>');
- if(page==="study"&&c)bindStudy(c,lid);
+ if(page==="study"&&c&&lid){bindStudy(c,lid);bindDemo();}
  if(page==="settings")bindSettings();
  document.querySelector("#report")?.addEventListener("click",()=>exportFile("report"));
  window.scrollTo(0,0);
@@ -136,6 +168,7 @@ document.querySelector("#install").onclick=async()=>{if(installPrompt){await ins
 window.addEventListener("storage",e=>{if(e.key===KEY){storageBroken=true;notify("Прогресс изменён в другой вкладке. Перезагрузи страницу перед продолжением.")}});
 (async()=>{
  try{const response=await fetch("./courses.json");if(!response.ok)throw Error("Курсы недоступны");base=validatePack(await response.json()).courses;
+  try{const r=await fetch("./textbook.json");if(r.ok)textbook=await r.json()}catch(e){console.warn("Expanded textbook unavailable",e)}
   try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw),base)}catch(e){storageBroken=true;state=blank();console.error(e)}
   courses=mergeCourses(base,state.imported);render();window.addEventListener("hashchange",render);
   if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(e=>console.warn(e));

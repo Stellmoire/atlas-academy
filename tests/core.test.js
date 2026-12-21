@@ -39,7 +39,7 @@ test('correct scores and mastery survive backup',()=>{
  assert.equal(due(r,courses,at+86400000).length,0);assert.equal(due(r,courses,at+3*86400000).length,1);
 });
 test('schedule includes all disciplines and respects rest day',()=>{
- const s=blank(),ids=new Set();
+ const s=blank(),ids=new Set();s.scheduleMode="weekly";
  for(let i=0;i<6;i++)for(const p of dailyPlan(s,courses,new Date(2026,11,21+i)))ids.add(p.course.id);
  assert.equal(ids.size,6);assert.deepEqual(dailyPlan(s,courses,new Date(2026,11,27)),[]);
 });
