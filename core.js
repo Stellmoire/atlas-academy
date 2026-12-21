@@ -22,7 +22,7 @@ export function validatePack(p){
   };
   questions(c.diagnostic);
   for(const l of c.lessons){
-   require(validId(l.id)&&!lessonIds.has(l.id)&&str(l.title,200)&&str(l.theory)&&str(l.example)&&str(l.homework)&&Number.isInteger(l.minutes)&&l.minutes>=5&&l.minutes<=180,"Некорректный урок");lessonIds.add(l.id);questions(l.questions);
+   require(validId(l.id)&&!lessonIds.has(l.id)&&str(l.title,200)&&str(l.theory)&&str(l.example)&&str(l.homework)&&Number.isInteger(l.minutes)&&l.minutes>=5&&l.minutes<=180,"Некорректный урок");lessonIds.add(l.id);questions(l.questions);if(l.control!==undefined||l.retention!==undefined){questions(l.control);questions(l.retention);}
   }
  }
  return p;
@@ -42,7 +42,7 @@ export function grade(questions,answers){
  const correct=details.filter(d=>d.correct).length,total=questions.length;
  return {correct,total,percent:Math.round(100*correct/total),details};
 }
-export function blank(){return {version:1,attempts:[],drafts:{},notes:{},homework:{},imported:[],weeklyMinutes:840,studyDays:6}}
+export function blank(){return {version:1,attempts:[],drafts:{},notes:{},homework:{},imported:[],weeklyMinutes:840,studyDays:6,teacherReviews:{}}}
 export function latest(s,cid,lid){return s.attempts.filter(x=>x.course===cid&&x.lesson===lid).at(-1)}
 export function best(s,cid,lid){return Math.max(0,...s.attempts.filter(x=>x.course===cid&&x.lesson===lid).map(x=>x.percent))}
 export function mastered(s,cid,lid){return best(s,cid,lid)>=80}
@@ -78,8 +78,12 @@ export function mergeCourses(base,imported){
   for(const key of ["title","track","minutes","color","diagnostic"])if(JSON.stringify(old[key])!==JSON.stringify(c[key]))conflict();
   const lessons=new Map(old.lessons.map(l=>[l.id,l]));
   for(const l of c.lessons){
-   if(lessons.has(l.id)&&JSON.stringify(lessons.get(l.id))!==JSON.stringify(l))conflict();
-   lessons.set(l.id,l);
+   if(lessons.has(l.id)){
+    const prev=lessons.get(l.id);
+    for(const k of Object.keys(prev))if(k!=="control"&&k!=="retention"&&JSON.stringify(prev[k])!==JSON.stringify(l[k]))conflict();
+    for(const k of ["control","retention"])if(prev[k]&&l[k]&&JSON.stringify(prev[k])!==JSON.stringify(l[k]))conflict();
+    lessons.set(l.id,{...prev,...l});
+   }else lessons.set(l.id,l);
   }
   map.set(c.id,{...old,roadmap:[...new Set([...old.roadmap,...c.roadmap])],lessons:[...lessons.values()]});
  }
@@ -91,7 +95,7 @@ export function validateState(s,base){
  require(s?.version===1&&Array.isArray(s.attempts)&&s.attempts.length<=MAX_ATTEMPTS&&Array.isArray(s.imported),"Некорректная копия");
  if(s.imported.length)validatePack({format:FORMAT,version:1,courses:s.imported});
  const courses=mergeCourses(base,s.imported);
- const get=(cid,lid)=>{const c=courses.find(x=>x.id===cid);return lid==="diagnostic"?c?.diagnostic:c?.lessons.find(x=>x.id===lid)?.questions};
+ const get=(cid,lid)=>{const c=courses.find(x=>x.id===cid);if(lid==="diagnostic")return c?.diagnostic;const [id,stage,...rest]=lid.split("~");const l=c?.lessons.find(x=>x.id===id);return rest.length?undefined:stage==="control"?l?.control:stage==="retention"?l?.retention:stage===undefined?l?.questions:undefined};
  const ids=new Set();
  for(const a of s.attempts){
   require(typeof a.id==="string"&&!ids.has(a.id)&&Number.isFinite(a.at)&&a.at>0&&Number.isFinite(a.seconds)&&a.seconds>=0,"Некорректная попытка");ids.add(a.id);
@@ -110,6 +114,9 @@ export function validateState(s,base){
    require(q&&(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200),"Некорректный ответ черновика");
   }
  }
+ s.teacherReviews??={};
+ require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
+ for(const [key,r] of Object.entries(s.teacherReviews))require(key.includes("/")&&r&&["accepted","revise"].includes(r.status)&&typeof r.response==="string"&&r.response.length<=20000&&typeof r.feedback==="string"&&r.feedback.length<=20000&&Number.isFinite(r.at),"Некорректный отзыв");
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
  return s;
 }

@@ -49,14 +49,14 @@ test('import preserves existing courses and rejects collisions',()=>{
 });
 test('offline shell includes each required local resource',()=>{
  const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
- for(const p of ['index.html','app.js','core.js','courses.json','style.css','manifest.webmanifest','icon-192.png','icon-512.png']){
+ for(const p of ['index.html','app.js','core.js','mastery.js','courses.json','style.css','manifest.webmanifest','icon-192.png','icon-512.png']){
   assert.ok(sw.includes('./'+p));assert.ok(fs.statSync(new URL('../'+p,import.meta.url)).size>0);
  }
  const m=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url)));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');
 });
 test('additive course updates preserve old lesson IDs and grades',()=>{
  const c=courses[0],extended=structuredClone(c);
- const l=structuredClone(c.lessons[0]);l.id="math-extension";l.title="Новый урок";l.questions.forEach((q,i)=>q.id="math-ext-"+i);
+ const l=structuredClone(c.lessons[0]);l.id="math-extension";l.title="Новый урок";l.questions.forEach((q,i)=>q.id="math-ext-"+i);l.control.forEach((q,i)=>q.id="math-ext-c"+i);l.retention.forEach((q,i)=>q.id="math-ext-r"+i);
  extended.lessons=[l];
  const merged=mergeCourses(courses,[extended]);
  assert.equal(merged[0].lessons.length,4);assert.deepEqual(merged[0].lessons[0],c.lessons[0]);

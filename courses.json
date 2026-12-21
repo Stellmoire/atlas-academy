@@ -139,7 +139,67 @@
               "explanation": "Делим обе части на 6."
             }
           ],
-          "homework": "Объясни, почему нельзя складывать числители и знаменатели отдельно."
+          "homework": "Объясни, почему нельзя складывать числители и знаменатели отдельно.",
+          "control": [
+            {
+              "id": "math-1-c1",
+              "type": "number",
+              "prompt": "2/5 + 1/10",
+              "answer": 0.5,
+              "explanation": "4/10 + 1/10 = 1/2."
+            },
+            {
+              "id": "math-1-c2",
+              "type": "number",
+              "prompt": "7/9 от 63",
+              "answer": 49,
+              "explanation": "63/9×7=49."
+            },
+            {
+              "id": "math-1-c3",
+              "type": "number",
+              "prompt": "3/4 × 2/5",
+              "answer": 0.3,
+              "explanation": "6/20=3/10."
+            },
+            {
+              "id": "math-1-c4",
+              "type": "number",
+              "prompt": "5/6 ÷ 5/3",
+              "answer": 0.5,
+              "explanation": "5/6 × 3/5=1/2."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-1-r1",
+              "type": "number",
+              "prompt": "3/8 + 1/8",
+              "answer": 0.5,
+              "explanation": "4/8=1/2."
+            },
+            {
+              "id": "math-1-r2",
+              "type": "number",
+              "prompt": "4/7 от 56",
+              "answer": 32,
+              "explanation": "56/7×4=32."
+            },
+            {
+              "id": "math-1-r3",
+              "type": "number",
+              "prompt": "2/5 × 5/8",
+              "answer": 0.25,
+              "explanation": "10/40=1/4."
+            },
+            {
+              "id": "math-1-r4",
+              "type": "number",
+              "prompt": "7/10 ÷ 7/5",
+              "answer": 0.5,
+              "explanation": "7/10 × 5/7=1/2."
+            }
+          ]
         },
         {
           "id": "math-2",
@@ -177,7 +237,67 @@
               "explanation": "80/0,8=100."
             }
           ],
-          "homework": "Составь и реши свою задачу на две последовательные скидки."
+          "homework": "Составь и реши свою задачу на две последовательные скидки.",
+          "control": [
+            {
+              "id": "math-2-c1",
+              "type": "number",
+              "prompt": "18% от 250",
+              "answer": 45,
+              "explanation": "250×0,18=45."
+            },
+            {
+              "id": "math-2-c2",
+              "type": "number",
+              "prompt": "Цена 350, скидка 20%. Новая цена?",
+              "answer": 280,
+              "explanation": "350×0,8."
+            },
+            {
+              "id": "math-2-c3",
+              "type": "number",
+              "prompt": "Рост с 80 до 100, в процентах?",
+              "answer": 25,
+              "explanation": "20/80×100."
+            },
+            {
+              "id": "math-2-c4",
+              "type": "number",
+              "prompt": "После роста на 25% цена 150. Старая цена?",
+              "answer": 120,
+              "explanation": "150/1,25."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-2-r1",
+              "type": "number",
+              "prompt": "7% от 300",
+              "answer": 21,
+              "explanation": "300×0,07."
+            },
+            {
+              "id": "math-2-r2",
+              "type": "number",
+              "prompt": "Цена 180 выросла на 15%. Новая цена?",
+              "answer": 207,
+              "explanation": "180×1,15."
+            },
+            {
+              "id": "math-2-r3",
+              "type": "number",
+              "prompt": "Снижение с 200 до 170, в процентах?",
+              "answer": 15,
+              "explanation": "30/200×100."
+            },
+            {
+              "id": "math-2-r4",
+              "type": "number",
+              "prompt": "После скидки 25% цена 90. Старая цена?",
+              "answer": 120,
+              "explanation": "90/0,75."
+            }
+          ]
         },
         {
           "id": "math-3",
@@ -221,7 +341,77 @@
               "explanation": "После вычитания 2x получаем 4=5."
             }
           ],
-          "homework": "Реши 4(2x−1)=3x+11 с объяснением каждого преобразования."
+          "homework": "Реши 4(2x−1)=3x+11 с объяснением каждого преобразования.",
+          "control": [
+            {
+              "id": "math-3-c1",
+              "type": "number",
+              "prompt": "8x−7=33. x?",
+              "answer": 5,
+              "explanation": "8x=40."
+            },
+            {
+              "id": "math-3-c2",
+              "type": "number",
+              "prompt": "4(x+1)=28. x?",
+              "answer": 6,
+              "explanation": "x+1=7."
+            },
+            {
+              "id": "math-3-c3",
+              "type": "number",
+              "prompt": "9x−5=4x+10. x?",
+              "answer": 3,
+              "explanation": "5x=15."
+            },
+            {
+              "id": "math-3-c4",
+              "type": "choice",
+              "prompt": "3x+2=3x+2. Число решений?",
+              "options": [
+                "Бесконечно много",
+                "Ни одного",
+                "Одно"
+              ],
+              "answer": 0,
+              "explanation": "Равенство верно при любом x."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-3-r1",
+              "type": "number",
+              "prompt": "6x+5=−13. x?",
+              "answer": -3,
+              "explanation": "6x=−18."
+            },
+            {
+              "id": "math-3-r2",
+              "type": "number",
+              "prompt": "5(x−3)=10. x?",
+              "answer": 5,
+              "explanation": "x−3=2."
+            },
+            {
+              "id": "math-3-r3",
+              "type": "number",
+              "prompt": "2x+12=5x−3. x?",
+              "answer": 5,
+              "explanation": "15=3x."
+            },
+            {
+              "id": "math-3-r4",
+              "type": "choice",
+              "prompt": "4x−1=4x+3. Число решений?",
+              "options": [
+                "Ни одного",
+                "Одно",
+                "Бесконечно много"
+              ],
+              "answer": 0,
+              "explanation": "−1=3 невозможно."
+            }
+          ]
         }
       ]
     },
@@ -347,7 +537,67 @@
               "explanation": "3×60+20."
             }
           ],
-          "homework": "Переведи 1,2 часа, 7 см и 18 км/ч в СИ; запиши единицы."
+          "homework": "Переведи 1,2 часа, 7 см и 18 км/ч в СИ; запиши единицы.",
+          "control": [
+            {
+              "id": "physics-1-c1",
+              "type": "number",
+              "prompt": "3,7 км в м?",
+              "answer": 3700,
+              "explanation": "Умножаем на 1000."
+            },
+            {
+              "id": "physics-1-c2",
+              "type": "number",
+              "prompt": "125 г в кг?",
+              "answer": 0.125,
+              "explanation": "Делим на 1000."
+            },
+            {
+              "id": "physics-1-c3",
+              "type": "number",
+              "prompt": "108 км/ч в м/с?",
+              "answer": 30,
+              "explanation": "108/3,6=30."
+            },
+            {
+              "id": "physics-1-c4",
+              "type": "number",
+              "prompt": "2 минуты 45 секунд в секундах?",
+              "answer": 165,
+              "explanation": "120+45."
+            }
+          ],
+          "retention": [
+            {
+              "id": "physics-1-r1",
+              "type": "number",
+              "prompt": "0,35 км в м?",
+              "answer": 350,
+              "explanation": "0,35×1000."
+            },
+            {
+              "id": "physics-1-r2",
+              "type": "number",
+              "prompt": "750 мг в г?",
+              "answer": 0.75,
+              "explanation": "750/1000."
+            },
+            {
+              "id": "physics-1-r3",
+              "type": "number",
+              "prompt": "36 км/ч в м/с?",
+              "answer": 10,
+              "explanation": "36/3,6."
+            },
+            {
+              "id": "physics-1-r4",
+              "type": "number",
+              "prompt": "1,5 ч в секундах?",
+              "answer": 5400,
+              "explanation": "1,5×3600."
+            }
+          ]
         },
         {
           "id": "physics-2",
@@ -385,7 +635,67 @@
               "explanation": "10−6=4."
             }
           ],
-          "homework": "Нарисуй график x(t) для x₀=2 м, v=3 м/с на интервале от 0 до 5 с."
+          "homework": "Нарисуй график x(t) для x₀=2 м, v=3 м/с на интервале от 0 до 5 с.",
+          "control": [
+            {
+              "id": "physics-2-c1",
+              "type": "number",
+              "prompt": "v=8 м/с, t=12 с. Путь, м?",
+              "answer": 96,
+              "explanation": "8×12."
+            },
+            {
+              "id": "physics-2-c2",
+              "type": "number",
+              "prompt": "Путь 420 м при 7 м/с. Время, с?",
+              "answer": 60,
+              "explanation": "420/7."
+            },
+            {
+              "id": "physics-2-c3",
+              "type": "number",
+              "prompt": "60 км за час, остановка 1 час, затем 60 км за час. Средняя скорость, км/ч?",
+              "answer": 40,
+              "explanation": "120/3."
+            },
+            {
+              "id": "physics-2-c4",
+              "type": "number",
+              "prompt": "x₀=−3 м, v=4 м/с, t=5 с. Координата, м?",
+              "answer": 17,
+              "explanation": "−3+20."
+            }
+          ],
+          "retention": [
+            {
+              "id": "physics-2-r1",
+              "type": "number",
+              "prompt": "v=4 м/с, t=25 с. Путь, м?",
+              "answer": 100,
+              "explanation": "4×25."
+            },
+            {
+              "id": "physics-2-r2",
+              "type": "number",
+              "prompt": "Путь 90 м за 15 с. Скорость, м/с?",
+              "answer": 6,
+              "explanation": "90/15."
+            },
+            {
+              "id": "physics-2-r3",
+              "type": "number",
+              "prompt": "40 км за час, затем 80 км за 2 часа. Средняя скорость, км/ч?",
+              "answer": 40,
+              "explanation": "120/3."
+            },
+            {
+              "id": "physics-2-r4",
+              "type": "number",
+              "prompt": "x₀=6 м, v=−3 м/с, t=4 с. Координата, м?",
+              "answer": -6,
+              "explanation": "6−12."
+            }
+          ]
         },
         {
           "id": "physics-3",
@@ -423,7 +733,67 @@
               "explanation": "8−5."
             }
           ],
-          "homework": "Объясни, почему движущееся тело может иметь нулевую равнодействующую."
+          "homework": "Объясни, почему движущееся тело может иметь нулевую равнодействующую.",
+          "control": [
+            {
+              "id": "physics-3-c1",
+              "type": "number",
+              "prompt": "v₀=3 м/с, v=15 м/с, t=6 с. Ускорение, м/с²?",
+              "answer": 2,
+              "explanation": "(15−3)/6."
+            },
+            {
+              "id": "physics-3-c2",
+              "type": "number",
+              "prompt": "m=2 кг, a=5 м/с². Сила, Н?",
+              "answer": 10,
+              "explanation": "2×5."
+            },
+            {
+              "id": "physics-3-c3",
+              "type": "number",
+              "prompt": "F=28 Н, m=7 кг. Ускорение, м/с²?",
+              "answer": 4,
+              "explanation": "28/7."
+            },
+            {
+              "id": "physics-3-c4",
+              "type": "number",
+              "prompt": "Силы 12 Н вправо и 4 Н влево. Равнодействующая вправо, Н?",
+              "answer": 8,
+              "explanation": "12−4."
+            }
+          ],
+          "retention": [
+            {
+              "id": "physics-3-r1",
+              "type": "number",
+              "prompt": "v₀=8 м/с, v=2 м/с, t=3 с. Ускорение, м/с²?",
+              "answer": -2,
+              "explanation": "(2−8)/3."
+            },
+            {
+              "id": "physics-3-r2",
+              "type": "number",
+              "prompt": "m=4 кг, a=3 м/с². Сила, Н?",
+              "answer": 12,
+              "explanation": "4×3."
+            },
+            {
+              "id": "physics-3-r3",
+              "type": "number",
+              "prompt": "F=45 Н, m=9 кг. Ускорение, м/с²?",
+              "answer": 5,
+              "explanation": "45/9."
+            },
+            {
+              "id": "physics-3-r4",
+              "type": "number",
+              "prompt": "Равнодействующая на тело постоянной массы равна нулю. Ускорение?",
+              "answer": 0,
+              "explanation": "a=F/m=0."
+            }
+          ]
         }
       ]
     },
@@ -611,7 +981,114 @@
               "explanation": "Хо́лод."
             }
           ],
-          "homework": "Подбери проверочные слова к «зимовать», «полевой», «снежок»."
+          "homework": "Подбери проверочные слова к «зимовать», «полевой», «снежок».",
+          "control": [
+            {
+              "id": "russian-1-c1",
+              "type": "choice",
+              "prompt": "Проверочное слово к «зимовать»?",
+              "options": [
+                "зи́мы",
+                "зимова́ть",
+                "зимо́вка"
+              ],
+              "answer": 0,
+              "explanation": "Зи́мы: ударная и."
+            },
+            {
+              "id": "russian-1-c2",
+              "type": "choice",
+              "prompt": "Вставь: п...левой.",
+              "options": [
+                "о",
+                "а",
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "По́ле."
+            },
+            {
+              "id": "russian-1-c3",
+              "type": "choice",
+              "prompt": "Вставь: сн...жок.",
+              "options": [
+                "е",
+                "и",
+                "а",
+                "о"
+              ],
+              "answer": 0,
+              "explanation": "Сне́г."
+            },
+            {
+              "id": "russian-1-c4",
+              "type": "choice",
+              "prompt": "Вставь: цв...точный.",
+              "options": [
+                "е",
+                "и",
+                "а",
+                "о"
+              ],
+              "answer": 0,
+              "explanation": "Цве́т."
+            }
+          ],
+          "retention": [
+            {
+              "id": "russian-1-r1",
+              "type": "choice",
+              "prompt": "Вставь: ст...на.",
+              "options": [
+                "е",
+                "и",
+                "а",
+                "о"
+              ],
+              "answer": 0,
+              "explanation": "Сте́ны."
+            },
+            {
+              "id": "russian-1-r2",
+              "type": "choice",
+              "prompt": "Вставь: р...чной (относящийся к реке).",
+              "options": [
+                "е",
+                "и",
+                "а",
+                "о"
+              ],
+              "answer": 0,
+              "explanation": "Ре́ки."
+            },
+            {
+              "id": "russian-1-r3",
+              "type": "choice",
+              "prompt": "Вставь: с...сновый.",
+              "options": [
+                "о",
+                "а",
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Со́сны."
+            },
+            {
+              "id": "russian-1-r4",
+              "type": "choice",
+              "prompt": "Вставь: м...стовой (относящийся к мосту).",
+              "options": [
+                "о",
+                "а",
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Мо́ст."
+            }
+          ]
         },
         {
           "id": "russian-2",
@@ -665,7 +1142,99 @@
               "explanation": "Приближение."
             }
           ],
-          "homework": "Составь четыре предложения, показав разные значения приставки при-."
+          "homework": "Составь четыре предложения, показав разные значения приставки при-.",
+          "control": [
+            {
+              "id": "russian-2-c1",
+              "type": "choice",
+              "prompt": "Вставь: пр...клеить этикетку.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Присоединение."
+            },
+            {
+              "id": "russian-2-c2",
+              "type": "choice",
+              "prompt": "Вставь: пр...поднять крышку.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Неполное действие."
+            },
+            {
+              "id": "russian-2-c3",
+              "type": "choice",
+              "prompt": "Вставь: пр...мудрый старец.",
+              "options": [
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Очень мудрый."
+            },
+            {
+              "id": "russian-2-c4",
+              "type": "choice",
+              "prompt": "Вставь: пр...бежать к дому.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Приближение."
+            }
+          ],
+          "retention": [
+            {
+              "id": "russian-2-r1",
+              "type": "choice",
+              "prompt": "Вставь: пр...вязать верёвку.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Присоединение."
+            },
+            {
+              "id": "russian-2-r2",
+              "type": "choice",
+              "prompt": "Вставь: пр...сесть на край стула.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Неполное действие."
+            },
+            {
+              "id": "russian-2-r3",
+              "type": "choice",
+              "prompt": "Вставь: пр...добрый человек.",
+              "options": [
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Очень добрый."
+            },
+            {
+              "id": "russian-2-r4",
+              "type": "choice",
+              "prompt": "Вставь: пр...школьный участок.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Близость к школе."
+            }
+          ]
         },
         {
           "id": "russian-3",
@@ -719,7 +1288,96 @@
               "explanation": "Однородные сказуемые при одном подлежащем."
             }
           ],
-          "homework": "Напиши два сложных и два простых предложения с союзом «и», объясни пунктуацию."
+          "homework": "Напиши два сложных и два простых предложения с союзом «и», объясни пунктуацию.",
+          "control": [
+            {
+              "id": "russian-3-c1",
+              "type": "choice",
+              "prompt": "Основа: «За окном шумел дождь».",
+              "options": [
+                "дождь шумел",
+                "за окном шумел",
+                "шумел за окном"
+              ],
+              "answer": 0,
+              "explanation": "Дождь — подлежащее, шумел — сказуемое."
+            },
+            {
+              "id": "russian-3-c2",
+              "type": "choice",
+              "prompt": "Где запятая: «Я вернусь когда закончится урок»?",
+              "options": [
+                "Перед когда",
+                "После когда",
+                "После закончится",
+                "Не нужна"
+              ],
+              "answer": 0,
+              "explanation": "Граница придаточной части."
+            },
+            {
+              "id": "russian-3-c3",
+              "type": "number",
+              "prompt": "Сколько основ: «Ветер стих, и море успокоилось»?",
+              "answer": 2,
+              "explanation": "Ветер стих; море успокоилось."
+            },
+            {
+              "id": "russian-3-c4",
+              "type": "choice",
+              "prompt": "Запятая: «Она взяла книгу и ушла»?",
+              "options": [
+                "Не нужна",
+                "Перед и"
+              ],
+              "answer": 0,
+              "explanation": "Один субъект, однородные сказуемые."
+            }
+          ],
+          "retention": [
+            {
+              "id": "russian-3-r1",
+              "type": "choice",
+              "prompt": "Основа: «На холме стоял дом».",
+              "options": [
+                "дом стоял",
+                "на холме стоял",
+                "дом на холме"
+              ],
+              "answer": 0,
+              "explanation": "Дом стоял."
+            },
+            {
+              "id": "russian-3-r2",
+              "type": "choice",
+              "prompt": "Где запятая: «Я понял что ошибся»?",
+              "options": [
+                "Перед что",
+                "После что",
+                "Не нужна"
+              ],
+              "answer": 0,
+              "explanation": "Главная и придаточная части."
+            },
+            {
+              "id": "russian-3-r3",
+              "type": "number",
+              "prompt": "Сколько основ: «Снег растаял, и ручьи потекли»?",
+              "answer": 2,
+              "explanation": "Снег растаял; ручьи потекли."
+            },
+            {
+              "id": "russian-3-r4",
+              "type": "choice",
+              "prompt": "Запятая: «Он открыл дверь и вошёл»?",
+              "options": [
+                "Не нужна",
+                "Перед и"
+              ],
+              "answer": 0,
+              "explanation": "Однородные сказуемые."
+            }
+          ]
         }
       ]
     },
@@ -903,7 +1561,107 @@
               "explanation": "He is not."
             }
           ],
-          "homework": "Представься на английском в 4–5 предложениях. Можно использовать вымышленное имя."
+          "homework": "Представься на английском в 4–5 предложениях. Можно использовать вымышленное имя.",
+          "control": [
+            {
+              "id": "english-1-c1",
+              "type": "choice",
+              "prompt": "We ___ friends.",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 0,
+              "explanation": "We are."
+            },
+            {
+              "id": "english-1-c2",
+              "type": "choice",
+              "prompt": "She ___ a teacher.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 0,
+              "explanation": "She is."
+            },
+            {
+              "id": "english-1-c3",
+              "type": "choice",
+              "prompt": "Choose the question.",
+              "options": [
+                "Is he ready?",
+                "He is ready?",
+                "Does he is ready?"
+              ],
+              "answer": 0,
+              "explanation": "Is before he."
+            },
+            {
+              "id": "english-1-c4",
+              "type": "choice",
+              "prompt": "I ___ not busy.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 0,
+              "explanation": "I am not."
+            }
+          ],
+          "retention": [
+            {
+              "id": "english-1-r1",
+              "type": "choice",
+              "prompt": "You ___ welcome.",
+              "options": [
+                "are",
+                "am",
+                "is"
+              ],
+              "answer": 0,
+              "explanation": "You are."
+            },
+            {
+              "id": "english-1-r2",
+              "type": "choice",
+              "prompt": "It ___ cold.",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 0,
+              "explanation": "It is."
+            },
+            {
+              "id": "english-1-r3",
+              "type": "choice",
+              "prompt": "Choose the negative.",
+              "options": [
+                "They are not tired.",
+                "They not are tired.",
+                "They do not are tired."
+              ],
+              "answer": 0,
+              "explanation": "Are not."
+            },
+            {
+              "id": "english-1-r4",
+              "type": "choice",
+              "prompt": "Choose the question.",
+              "options": [
+                "Are we late?",
+                "Do we are late?",
+                "Is we late?"
+              ],
+              "answer": 0,
+              "explanation": "Are we."
+            }
+          ]
         },
         {
           "id": "english-2",
@@ -961,7 +1719,107 @@
               "explanation": "Study → studies."
             }
           ],
-          "homework": "Напиши пять предложений о своих привычках и два вопроса к собеседнику."
+          "homework": "Напиши пять предложений о своих привычках и два вопроса к собеседнику.",
+          "control": [
+            {
+              "id": "english-2-c1",
+              "type": "choice",
+              "prompt": "Tom ___ breakfast at seven.",
+              "options": [
+                "eats",
+                "eat",
+                "eating"
+              ],
+              "answer": 0,
+              "explanation": "Third person singular: eats."
+            },
+            {
+              "id": "english-2-c2",
+              "type": "choice",
+              "prompt": "Does Anna ___ here?",
+              "options": [
+                "live",
+                "lives",
+                "living"
+              ],
+              "answer": 0,
+              "explanation": "Base verb after does."
+            },
+            {
+              "id": "english-2-c3",
+              "type": "choice",
+              "prompt": "We ___ not work on Sundays.",
+              "options": [
+                "do",
+                "does",
+                "are"
+              ],
+              "answer": 0,
+              "explanation": "We do not."
+            },
+            {
+              "id": "english-2-c4",
+              "type": "choice",
+              "prompt": "My friend ___ to school.",
+              "options": [
+                "goes",
+                "go",
+                "gos"
+              ],
+              "answer": 0,
+              "explanation": "Go → goes."
+            }
+          ],
+          "retention": [
+            {
+              "id": "english-2-r1",
+              "type": "choice",
+              "prompt": "She ___ music every day.",
+              "options": [
+                "listens to",
+                "listen to",
+                "listening to"
+              ],
+              "answer": 0,
+              "explanation": "She listens to."
+            },
+            {
+              "id": "english-2-r2",
+              "type": "choice",
+              "prompt": "They don't ___ tea.",
+              "options": [
+                "drink",
+                "drinks",
+                "drinking"
+              ],
+              "answer": 0,
+              "explanation": "Base verb."
+            },
+            {
+              "id": "english-2-r3",
+              "type": "choice",
+              "prompt": "___ he know the answer?",
+              "options": [
+                "Does",
+                "Do",
+                "Is"
+              ],
+              "answer": 0,
+              "explanation": "Does he."
+            },
+            {
+              "id": "english-2-r4",
+              "type": "choice",
+              "prompt": "Alex ___ English at home.",
+              "options": [
+                "practises",
+                "practise",
+                "practising"
+              ],
+              "answer": 0,
+              "explanation": "Third person singular."
+            }
+          ]
         },
         {
           "id": "english-3",
@@ -1019,7 +1877,107 @@
               "explanation": "She fixes the code."
             }
           ],
-          "homework": "Напиши короткую инструкцию из четырёх шагов: как открыть, изменить, сохранить и запустить программу."
+          "homework": "Напиши короткую инструкцию из четырёх шагов: как открыть, изменить, сохранить и запустить программу.",
+          "control": [
+            {
+              "id": "english-3-c1",
+              "type": "choice",
+              "prompt": "Переведи «Open the folder».",
+              "options": [
+                "Открой папку",
+                "Сохрани файл",
+                "Запусти код"
+              ],
+              "answer": 0,
+              "explanation": "Open = открыть; folder = папка."
+            },
+            {
+              "id": "english-3-c2",
+              "type": "choice",
+              "prompt": "Text: Ben saves a file and runs his code. The program stops. He reads the error message. What does he read?",
+              "options": [
+                "The error message",
+                "A book",
+                "The folder name"
+              ],
+              "answer": 0,
+              "explanation": "He reads the error message."
+            },
+            {
+              "id": "english-3-c3",
+              "type": "choice",
+              "prompt": "Переведи «Run the program».",
+              "options": [
+                "Запусти программу",
+                "Закрой программу",
+                "Удали программу"
+              ],
+              "answer": 0,
+              "explanation": "Run = запустить."
+            },
+            {
+              "id": "english-3-c4",
+              "type": "choice",
+              "prompt": "Which word means «ошибка»?",
+              "options": [
+                "error",
+                "file",
+                "folder"
+              ],
+              "answer": 0,
+              "explanation": "Error."
+            }
+          ],
+          "retention": [
+            {
+              "id": "english-3-r1",
+              "type": "choice",
+              "prompt": "Text: Kim opens a folder, changes a file and saves it. What does Kim change?",
+              "options": [
+                "A file",
+                "A keyboard",
+                "A folder"
+              ],
+              "answer": 0,
+              "explanation": "Changes a file."
+            },
+            {
+              "id": "english-3-r2",
+              "type": "choice",
+              "prompt": "Переведи «Don't close the window».",
+              "options": [
+                "Не закрывай окно",
+                "Не открывай файл",
+                "Не сохраняй папку"
+              ],
+              "answer": 0,
+              "explanation": "Don't close = не закрывай."
+            },
+            {
+              "id": "english-3-r3",
+              "type": "choice",
+              "prompt": "Что означает «fix the code»?",
+              "options": [
+                "Исправить код",
+                "Запустить файл",
+                "Открыть папку"
+              ],
+              "answer": 0,
+              "explanation": "Fix = исправить."
+            },
+            {
+              "id": "english-3-r4",
+              "type": "choice",
+              "prompt": "Which word means «сохранить»?",
+              "options": [
+                "save",
+                "run",
+                "open"
+              ],
+              "answer": 0,
+              "explanation": "Save."
+            }
+          ]
         }
       ]
     },
@@ -1180,7 +2138,95 @@
               "explanation": "Имя не начинается цифрой, не содержит дефис и не является ключевым словом."
             }
           ],
-          "homework": "Напиши программу, которая хранит название книги, число страниц и печатает сообщение о книге."
+          "homework": "Напиши программу, которая хранит название книги, число страниц и печатает сообщение о книге.",
+          "control": [
+            {
+              "id": "python-1-c1",
+              "type": "number",
+              "prompt": "Что выведет n=12; print(n-4)?",
+              "answer": 8,
+              "explanation": "12−4=8."
+            },
+            {
+              "id": "python-1-c2",
+              "type": "choice",
+              "prompt": "Тип значения False?",
+              "options": [
+                "bool",
+                "str",
+                "int",
+                "float"
+              ],
+              "answer": 0,
+              "explanation": "Логическое значение."
+            },
+            {
+              "id": "python-1-c3",
+              "type": "choice",
+              "prompt": "print('a'+'7') выведет?",
+              "options": [
+                "a7",
+                "7a",
+                "ошибку",
+                "a+7"
+              ],
+              "answer": 0,
+              "explanation": "Конкатенация."
+            },
+            {
+              "id": "python-1-c4",
+              "type": "choice",
+              "prompt": "Допустимое имя переменной?",
+              "options": [
+                "page_count",
+                "page-count",
+                "3pages",
+                "for"
+              ],
+              "answer": 0,
+              "explanation": "Подчёркивание допустимо."
+            }
+          ],
+          "retention": [
+            {
+              "id": "python-1-r1",
+              "type": "number",
+              "prompt": "Что выведет x=3; print(x*5)?",
+              "answer": 15,
+              "explanation": "3×5."
+            },
+            {
+              "id": "python-1-r2",
+              "type": "choice",
+              "prompt": "Тип значения 'True'?",
+              "options": [
+                "str",
+                "bool",
+                "int",
+                "float"
+              ],
+              "answer": 0,
+              "explanation": "Кавычки создают строку."
+            },
+            {
+              "id": "python-1-r3",
+              "type": "number",
+              "prompt": "Что выведет print(4+6)?",
+              "answer": 10,
+              "explanation": "Сложение целых."
+            },
+            {
+              "id": "python-1-r4",
+              "type": "choice",
+              "prompt": "Какие имена различаются в Python?",
+              "options": [
+                "age и Age",
+                "age и age"
+              ],
+              "answer": 0,
+              "explanation": "Регистр значим."
+            }
+          ]
         },
         {
           "id": "python-2",
@@ -1224,7 +2270,77 @@
               "explanation": "Сначала скобки."
             }
           ],
-          "homework": "Напиши программу перевода количества секунд в минуты и оставшиеся секунды."
+          "homework": "Напиши программу перевода количества секунд в минуты и оставшиеся секунды.",
+          "control": [
+            {
+              "id": "python-2-c1",
+              "type": "number",
+              "prompt": "Что выведет print(23//6)?",
+              "answer": 3,
+              "explanation": "Целая часть при делении положительных."
+            },
+            {
+              "id": "python-2-c2",
+              "type": "number",
+              "prompt": "Что выведет print(23%6)?",
+              "answer": 5,
+              "explanation": "23=18+5."
+            },
+            {
+              "id": "python-2-c3",
+              "type": "choice",
+              "prompt": "Что возвращает input() при вводе 8?",
+              "options": [
+                "Строку '8'",
+                "Целое 8",
+                "Вещественное 8.0"
+              ],
+              "answer": 0,
+              "explanation": "input возвращает str."
+            },
+            {
+              "id": "python-2-c4",
+              "type": "number",
+              "prompt": "Что выведет print(3**3)?",
+              "answer": 27,
+              "explanation": "3 в третьей степени."
+            }
+          ],
+          "retention": [
+            {
+              "id": "python-2-r1",
+              "type": "number",
+              "prompt": "Что выведет print(125//60)?",
+              "answer": 2,
+              "explanation": "125=2×60+5."
+            },
+            {
+              "id": "python-2-r2",
+              "type": "number",
+              "prompt": "Что выведет print(125%60)?",
+              "answer": 5,
+              "explanation": "Остаток 5."
+            },
+            {
+              "id": "python-2-r3",
+              "type": "number",
+              "prompt": "Что выведет print(2+4*3)?",
+              "answer": 14,
+              "explanation": "Умножение раньше сложения."
+            },
+            {
+              "id": "python-2-r4",
+              "type": "choice",
+              "prompt": "Как преобразовать '3.5' в вещественное число?",
+              "options": [
+                "float('3.5')",
+                "int('3.5')",
+                "str('3.5')"
+              ],
+              "answer": 0,
+              "explanation": "float преобразует десятичную запись."
+            }
+          ]
         },
         {
           "id": "python-3",
@@ -1286,7 +2402,107 @@
               "explanation": "Остаток при делении на 2 равен нулю."
             }
           ],
-          "homework": "Напиши программу: ввод целого числа, вывод «positive», «zero» или «negative»."
+          "homework": "Напиши программу: ввод целого числа, вывод «positive», «zero» или «negative».",
+          "control": [
+            {
+              "id": "python-3-c1",
+              "type": "choice",
+              "prompt": "Что выведет print(4>2 and 1>3)?",
+              "options": [
+                "False",
+                "True",
+                "4"
+              ],
+              "answer": 0,
+              "explanation": "Второе условие ложно."
+            },
+            {
+              "id": "python-3-c2",
+              "type": "choice",
+              "prompt": "Что выведет print(3==3 or 2==1)?",
+              "options": [
+                "True",
+                "False",
+                "3"
+              ],
+              "answer": 0,
+              "explanation": "Одно условие истинно."
+            },
+            {
+              "id": "python-3-c3",
+              "type": "choice",
+              "prompt": "Как проверить, что n отрицательно?",
+              "options": [
+                "n < 0",
+                "n > 0",
+                "n == 0"
+              ],
+              "answer": 0,
+              "explanation": "Отрицательное меньше нуля."
+            },
+            {
+              "id": "python-3-c4",
+              "type": "choice",
+              "prompt": "Что выведет print(not (5==5))?",
+              "options": [
+                "False",
+                "True",
+                "5"
+              ],
+              "answer": 0,
+              "explanation": "Инверсия истины."
+            }
+          ],
+          "retention": [
+            {
+              "id": "python-3-r1",
+              "type": "choice",
+              "prompt": "Что выведет print(7!=7)?",
+              "options": [
+                "False",
+                "True",
+                "7"
+              ],
+              "answer": 0,
+              "explanation": "7 равно 7."
+            },
+            {
+              "id": "python-3-r2",
+              "type": "choice",
+              "prompt": "Как проверить, что n не меньше 10?",
+              "options": [
+                "n >= 10",
+                "n > 10",
+                "n <= 10"
+              ],
+              "answer": 0,
+              "explanation": "Граница включается."
+            },
+            {
+              "id": "python-3-r3",
+              "type": "choice",
+              "prompt": "Что выведет print(2>1 and 3>2)?",
+              "options": [
+                "True",
+                "False",
+                "3"
+              ],
+              "answer": 0,
+              "explanation": "Оба истинны."
+            },
+            {
+              "id": "python-3-r4",
+              "type": "choice",
+              "prompt": "Что выполнит else, если if истинно?",
+              "options": [
+                "Ничего",
+                "Тело else",
+                "Оба блока"
+              ],
+              "answer": 0,
+              "explanation": "Выполняется первая подходящая ветка."
+            }
+          ]
         }
       ]
     },
@@ -1439,7 +2655,79 @@
               "explanation": "8+4+1."
             }
           ],
-          "homework": "Объясни, как записать 19 в двоичной системе и проверить результат."
+          "homework": "Объясни, как записать 19 в двоичной системе и проверить результат.",
+          "control": [
+            {
+              "id": "cs-1-c1",
+              "type": "number",
+              "prompt": "1001₂ в десятичной системе?",
+              "answer": 9,
+              "explanation": "8+1."
+            },
+            {
+              "id": "cs-1-c2",
+              "type": "number",
+              "prompt": "Сколько комбинаций у 5 бит?",
+              "answer": 32,
+              "explanation": "2⁵."
+            },
+            {
+              "id": "cs-1-c3",
+              "type": "number",
+              "prompt": "Сколько бит в 6 байтах?",
+              "answer": 48,
+              "explanation": "6×8."
+            },
+            {
+              "id": "cs-1-c4",
+              "type": "choice",
+              "prompt": "Запиши 10 в двоичной системе.",
+              "options": [
+                "1010",
+                "1001",
+                "1100",
+                "1110"
+              ],
+              "answer": 0,
+              "explanation": "8+2."
+            }
+          ],
+          "retention": [
+            {
+              "id": "cs-1-r1",
+              "type": "number",
+              "prompt": "1110₂ в десятичной системе?",
+              "answer": 14,
+              "explanation": "8+4+2."
+            },
+            {
+              "id": "cs-1-r2",
+              "type": "number",
+              "prompt": "Сколько комбинаций у 6 бит?",
+              "answer": 64,
+              "explanation": "2⁶."
+            },
+            {
+              "id": "cs-1-r3",
+              "type": "number",
+              "prompt": "Сколько байт в 40 битах?",
+              "answer": 5,
+              "explanation": "40/8."
+            },
+            {
+              "id": "cs-1-r4",
+              "type": "choice",
+              "prompt": "Запиши 17 в двоичной системе.",
+              "options": [
+                "10001",
+                "10010",
+                "11000",
+                "10101"
+              ],
+              "answer": 0,
+              "explanation": "16+1."
+            }
+          ]
         },
         {
           "id": "cs-2",
@@ -1493,7 +2781,99 @@
               "explanation": "TRUE AND FALSE."
             }
           ],
-          "homework": "Составь таблицу истинности для выражения A AND NOT B."
+          "homework": "Составь таблицу истинности для выражения A AND NOT B.",
+          "control": [
+            {
+              "id": "cs-2-c1",
+              "type": "choice",
+              "prompt": "FALSE AND TRUE?",
+              "options": [
+                "FALSE",
+                "TRUE"
+              ],
+              "answer": 0,
+              "explanation": "Не оба истинны."
+            },
+            {
+              "id": "cs-2-c2",
+              "type": "choice",
+              "prompt": "FALSE OR FALSE?",
+              "options": [
+                "FALSE",
+                "TRUE"
+              ],
+              "answer": 0,
+              "explanation": "Ни одного истинного."
+            },
+            {
+              "id": "cs-2-c3",
+              "type": "choice",
+              "prompt": "NOT FALSE?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "Инверсия."
+            },
+            {
+              "id": "cs-2-c4",
+              "type": "choice",
+              "prompt": "TRUE AND (NOT FALSE)?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "TRUE AND TRUE."
+            }
+          ],
+          "retention": [
+            {
+              "id": "cs-2-r1",
+              "type": "choice",
+              "prompt": "TRUE OR TRUE?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "Хотя бы один истинный."
+            },
+            {
+              "id": "cs-2-r2",
+              "type": "choice",
+              "prompt": "NOT (TRUE AND FALSE)?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "NOT FALSE."
+            },
+            {
+              "id": "cs-2-r3",
+              "type": "choice",
+              "prompt": "FALSE AND (TRUE OR TRUE)?",
+              "options": [
+                "FALSE",
+                "TRUE"
+              ],
+              "answer": 0,
+              "explanation": "FALSE AND TRUE."
+            },
+            {
+              "id": "cs-2-r4",
+              "type": "choice",
+              "prompt": "NOT (FALSE OR TRUE)?",
+              "options": [
+                "FALSE",
+                "TRUE"
+              ],
+              "answer": 0,
+              "explanation": "NOT TRUE."
+            }
+          ]
         },
         {
           "id": "cs-3",
@@ -1549,7 +2929,82 @@
               "explanation": "У пустого списка нет максимального элемента."
             }
           ],
-          "homework": "Опиши алгоритм поиска минимума и три теста, включая граничный случай."
+          "homework": "Опиши алгоритм поиска минимума и три теста, включая граничный случай.",
+          "control": [
+            {
+              "id": "cs-3-c1",
+              "type": "number",
+              "prompt": "Минимум списка [4,2,7]?",
+              "answer": 2,
+              "explanation": "2 меньше остальных."
+            },
+            {
+              "id": "cs-3-c2",
+              "type": "number",
+              "prompt": "Число сравнений при поиске минимума в списке из 8 элементов с первого?",
+              "answer": 7,
+              "explanation": "Остаётся 7 элементов."
+            },
+            {
+              "id": "cs-3-c3",
+              "type": "choice",
+              "prompt": "Что проверить для алгоритма деления?",
+              "options": [
+                "Нулевой делитель",
+                "Цвет экрана",
+                "Имя файла"
+              ],
+              "answer": 0,
+              "explanation": "Деление на ноль требует отдельной обработки."
+            },
+            {
+              "id": "cs-3-c4",
+              "type": "number",
+              "prompt": "Максимум списка [-6,-9,-3]?",
+              "answer": -3,
+              "explanation": "Наибольшее число −3."
+            }
+          ],
+          "retention": [
+            {
+              "id": "cs-3-r1",
+              "type": "number",
+              "prompt": "Минимум списка [-2,-8,0]?",
+              "answer": -8,
+              "explanation": "−8 меньше остальных."
+            },
+            {
+              "id": "cs-3-r2",
+              "type": "number",
+              "prompt": "Число сравнений при поиске максимума в списке из 1 элемента с первого?",
+              "answer": 0,
+              "explanation": "Других элементов нет."
+            },
+            {
+              "id": "cs-3-r3",
+              "type": "choice",
+              "prompt": "Какой тест обнаружит ошибку начального минимума 0?",
+              "options": [
+                "[5,7]",
+                "[-2,-1]",
+                "[0,2]"
+              ],
+              "answer": 0,
+              "explanation": "Все элементы положительные."
+            },
+            {
+              "id": "cs-3-r4",
+              "type": "choice",
+              "prompt": "Что задаёт условие остановки?",
+              "options": [
+                "Когда алгоритм завершает выполнение",
+                "Какой цвет имеет интерфейс",
+                "Имя переменной"
+              ],
+              "answer": 0,
+              "explanation": "Определяет завершение."
+            }
+          ]
         }
       ]
     }
