@@ -54,3 +54,17 @@ test('offline shell includes each required local resource',()=>{
  }
  const m=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url)));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');
 });
+test('additive course updates preserve old lesson IDs and grades',()=>{
+ const c=courses[0],extended=structuredClone(c);
+ const l=structuredClone(c.lessons[0]);l.id="math-extension";l.title="Новый урок";l.questions.forEach((q,i)=>q.id="math-ext-"+i);
+ extended.lessons=[l];
+ const merged=mergeCourses(courses,[extended]);
+ assert.equal(merged[0].lessons.length,4);assert.deepEqual(merged[0].lessons[0],c.lessons[0]);
+ const s=blank();s.imported=[extended];assert.equal(validateState(s,courses).imported.length,1);
+ const conflict=structuredClone(c);conflict.lessons[0].questions[0].answer=1;assert.throws(()=>mergeCourses(courses,[conflict]));
+});
+test('unfinished drafts survive backup and malformed drafts are rejected',()=>{
+ const s=blank(),c=courses[0],q=c.diagnostic[0];s.drafts[c.id+"/diagnostic"]={[q.id]:"36"};
+ assert.deepEqual(validateState(JSON.parse(JSON.stringify(s)),courses).drafts,s.drafts);
+ s.drafts[c.id+"/missing"]={};assert.throws(()=>validateState(s,courses));
+});

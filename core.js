@@ -71,8 +71,21 @@ export function dailyPlan(s,courses,date=new Date()){
 }
 export function mergeCourses(base,imported){
  const map=new Map(base.map(c=>[c.id,c]));
- for(const c of imported){const old=map.get(c.id);if(old&&JSON.stringify(old)!==JSON.stringify(c))throw new Error("Конфликт ID курса "+c.id+". Используй новый ID для изменённой версии.");map.set(c.id,c)}
- return [...map.values()];
+ for(const c of imported){
+  const old=map.get(c.id);
+  if(!old){map.set(c.id,c);continue;}
+  const conflict=()=>{throw new Error("Конфликт курса "+c.id+": существующие уроки, диагностику и ключи менять нельзя.")};
+  for(const key of ["title","track","minutes","color","diagnostic"])if(JSON.stringify(old[key])!==JSON.stringify(c[key]))conflict();
+  const lessons=new Map(old.lessons.map(l=>[l.id,l]));
+  for(const l of c.lessons){
+   if(lessons.has(l.id)&&JSON.stringify(lessons.get(l.id))!==JSON.stringify(l))conflict();
+   lessons.set(l.id,l);
+  }
+  map.set(c.id,{...old,roadmap:[...new Set([...old.roadmap,...c.roadmap])],lessons:[...lessons.values()]});
+ }
+ const out=[...map.values()];
+ validatePack({format:FORMAT,version:VERSION,courses:out});
+ return out;
 }
 export function validateState(s,base){
  require(s?.version===1&&Array.isArray(s.attempts)&&s.attempts.length<=MAX_ATTEMPTS&&Array.isArray(s.imported),"Некорректная копия");
@@ -83,10 +96,20 @@ export function validateState(s,base){
  for(const a of s.attempts){
   require(typeof a.id==="string"&&!ids.has(a.id)&&Number.isFinite(a.at)&&a.at>0&&Number.isFinite(a.seconds)&&a.seconds>=0,"Некорректная попытка");ids.add(a.id);
   const qs=get(a.course,a.lesson);require(qs&&Array.isArray(a.details)&&a.details.length===qs.length,"Попытка не соответствует курсу");
+  require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200))),"Некорректные ответы попытки");
   const answers=Object.fromEntries(a.details.map(x=>[x.id,x.answer]));
   Object.assign(a,grade(qs,answers));
  }
  for(const k of ["drafts","notes","homework"])require(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])&&Object.keys(s[k]).length<=10000,"Некорректные записи");
+ for(const k of ["notes","homework"])for(const [key,value] of Object.entries(s[k]))require(key.includes("/")&&typeof value==="string"&&value.length<=20000,"Некорректная запись");
+ for(const [key,value] of Object.entries(s.drafts)){
+  const [cid,lid,...extra]=key.split("/"),qs=get(cid,lid);
+  require(extra.length===0&&qs&&value&&typeof value==="object"&&!Array.isArray(value),"Некорректный черновик");
+  for(const [qid,v] of Object.entries(value)){
+   const q=qs.find(x=>x.id===qid);
+   require(q&&(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200),"Некорректный ответ черновика");
+  }
+ }
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
  return s;
 }
