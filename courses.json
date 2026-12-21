@@ -1,0 +1,1557 @@
+{
+  "format": "atlas-courses",
+  "version": 1,
+  "courses": [
+    {
+      "id": "math",
+      "title": "Математика",
+      "track": "Вступительный блок",
+      "minutes": 210,
+      "color": "#9fbbfa",
+      "roadmap": [
+        "Числа, дроби и проценты",
+        "Уравнения и неравенства",
+        "Функции и графики",
+        "Степени, корни и логарифмы",
+        "Тригонометрия",
+        "Планиметрия",
+        "Стереометрия",
+        "Производная и исследование функций",
+        "Комбинаторика и вероятность",
+        "Комплексные варианты ЦТ"
+      ],
+      "diagnostic": [
+        {
+          "id": "math-d1",
+          "type": "number",
+          "prompt": "Сколько составляет 3/4 от 48?",
+          "answer": 36,
+          "explanation": "48 × 3/4 = 36."
+        },
+        {
+          "id": "math-d2",
+          "type": "number",
+          "prompt": "15% от 200?",
+          "answer": 30,
+          "explanation": "200 × 0,15 = 30."
+        },
+        {
+          "id": "math-d3",
+          "type": "number",
+          "prompt": "Реши 3x − 7 = 11.",
+          "answer": 6,
+          "explanation": "3x = 18, x = 6."
+        },
+        {
+          "id": "math-d4",
+          "type": "number",
+          "prompt": "Чему равно √81?",
+          "answer": 9,
+          "explanation": "Арифметический квадратный корень неотрицателен."
+        },
+        {
+          "id": "math-d5",
+          "type": "number",
+          "prompt": "Вычисли 2³ × 2².",
+          "answer": 32,
+          "explanation": "Степени с одинаковым основанием складывают показатели."
+        },
+        {
+          "id": "math-d6",
+          "type": "number",
+          "prompt": "Катеты 6 и 8. Гипотенуза?",
+          "answer": 10,
+          "explanation": "По Пифагору: √(36+64)=10."
+        },
+        {
+          "id": "math-d7",
+          "type": "number",
+          "prompt": "Для y = 2x + 1 найди y при x = 4.",
+          "answer": 9,
+          "explanation": "Подставь x: 8+1=9."
+        },
+        {
+          "id": "math-d8",
+          "type": "choice",
+          "prompt": "Вероятность выпадения 6 на честном кубике?",
+          "options": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "1"
+          ],
+          "answer": 0,
+          "explanation": "Один благоприятный исход из шести."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "math-1",
+          "title": "Дроби: части целого",
+          "theory": "Дробь a/b означает a частей величины, разделённой на b равных частей; b не равно нулю. Чтобы сложить дроби с разными знаменателями, приведи их к общему знаменателю. При умножении перемножай числители и знаменатели, а при делении умножай на обратную ненулевую дробь.",
+          "example": "Пример: 2/3 + 1/4 = 8/12 + 3/12 = 11/12. Для 3/5 от 40 вычисляем 40 × 3/5 = 24.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "math-1-q1",
+              "type": "choice",
+              "prompt": "Вычисли 1/2 + 1/4.",
+              "options": [
+                "3/4",
+                "2/6",
+                "1/6",
+                "1/8"
+              ],
+              "answer": 0,
+              "explanation": "Общий знаменатель 4: 2/4+1/4."
+            },
+            {
+              "id": "math-1-q2",
+              "type": "number",
+              "prompt": "Найди 5/8 от 64.",
+              "answer": 40,
+              "explanation": "64/8×5=40."
+            },
+            {
+              "id": "math-1-q3",
+              "type": "choice",
+              "prompt": "Вычисли 2/3 ÷ 4/5.",
+              "options": [
+                "5/6",
+                "8/15",
+                "6/5",
+                "2/5"
+              ],
+              "answer": 0,
+              "explanation": "2/3 × 5/4 = 5/6."
+            },
+            {
+              "id": "math-1-q4",
+              "type": "choice",
+              "prompt": "Сократи 18/24.",
+              "options": [
+                "3/4",
+                "2/3",
+                "4/5",
+                "6/7"
+              ],
+              "answer": 0,
+              "explanation": "Делим обе части на 6."
+            }
+          ],
+          "homework": "Объясни, почему нельзя складывать числители и знаменатели отдельно."
+        },
+        {
+          "id": "math-2",
+          "title": "Проценты и пропорции",
+          "theory": "Процент — одна сотая. Чтобы найти p% от числа N, умножь N на p/100. После повышения на p% новая величина равна N(1+p/100); после скидки — N(1−p/100). Последовательные изменения применяются к новой базе, а не складываются автоматически.",
+          "example": "Товар стоил 80, скидка 25%: 80×0,75=60. Цена 100 выросла на 20% и упала на 20%: 100×1,2×0,8=96.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "math-2-q1",
+              "type": "number",
+              "prompt": "12% от 150?",
+              "answer": 18,
+              "explanation": "150×0,12=18."
+            },
+            {
+              "id": "math-2-q2",
+              "type": "number",
+              "prompt": "Цена 240, скидка 15%. Новая цена?",
+              "answer": 204,
+              "explanation": "240×0,85=204."
+            },
+            {
+              "id": "math-2-q3",
+              "type": "number",
+              "prompt": "Число выросло с 50 до 65. На сколько процентов?",
+              "answer": 30,
+              "explanation": "(65−50)/50×100=30."
+            },
+            {
+              "id": "math-2-q4",
+              "type": "number",
+              "prompt": "После скидки 20% цена 80. Исходная цена?",
+              "answer": 100,
+              "explanation": "80/0,8=100."
+            }
+          ],
+          "homework": "Составь и реши свою задачу на две последовательные скидки."
+        },
+        {
+          "id": "math-3",
+          "title": "Линейные уравнения",
+          "theory": "Уравнение — равенство с неизвестным. Сохраняй равносильность: прибавляй одно и то же к обеим частям, умножай или дели на одинаковое ненулевое число. Раскрывай скобки и собирай подобные слагаемые. Проверь подстановкой.",
+          "example": "2(x+3)=14 → 2x+6=14 → 2x=8 → x=4. Проверка: 2(4+3)=14.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "math-3-q1",
+              "type": "number",
+              "prompt": "5x−9=16. x?",
+              "answer": 5,
+              "explanation": "5x=25."
+            },
+            {
+              "id": "math-3-q2",
+              "type": "number",
+              "prompt": "3(x−2)=12. x?",
+              "answer": 6,
+              "explanation": "x−2=4."
+            },
+            {
+              "id": "math-3-q3",
+              "type": "number",
+              "prompt": "7x+2=3x+18. x?",
+              "answer": 4,
+              "explanation": "4x=16."
+            },
+            {
+              "id": "math-3-q4",
+              "type": "choice",
+              "prompt": "2x+4=2x+5. Сколько решений?",
+              "options": [
+                "Ни одного",
+                "Одно",
+                "Два",
+                "Бесконечно много"
+              ],
+              "answer": 0,
+              "explanation": "После вычитания 2x получаем 4=5."
+            }
+          ],
+          "homework": "Реши 4(2x−1)=3x+11 с объяснением каждого преобразования."
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Физика",
+      "track": "Вступительный блок",
+      "minutes": 150,
+      "color": "#efb982",
+      "roadmap": [
+        "Единицы СИ и измерения",
+        "Кинематика",
+        "Динамика",
+        "Импульс и энергия",
+        "Молекулярная физика",
+        "Термодинамика",
+        "Электростатика",
+        "Постоянный ток",
+        "Магнетизм и индукция",
+        "Колебания и волны",
+        "Оптика",
+        "Квантовая и ядерная физика",
+        "Комплексные варианты ЦТ"
+      ],
+      "diagnostic": [
+        {
+          "id": "physics-d1",
+          "type": "number",
+          "prompt": "72 км/ч в м/с?",
+          "answer": 20,
+          "explanation": "72/3,6=20."
+        },
+        {
+          "id": "physics-d2",
+          "type": "number",
+          "prompt": "Путь 150 м за 30 с. Скорость, м/с?",
+          "answer": 5,
+          "explanation": "v=s/t."
+        },
+        {
+          "id": "physics-d3",
+          "type": "number",
+          "prompt": "Масса 3 кг, ускорение 2 м/с². Сила, Н?",
+          "answer": 6,
+          "explanation": "F=ma."
+        },
+        {
+          "id": "physics-d4",
+          "type": "number",
+          "prompt": "Работа силы 10 Н вдоль перемещения 4 м, Дж?",
+          "answer": 40,
+          "explanation": "A=Fs."
+        },
+        {
+          "id": "physics-d5",
+          "type": "number",
+          "prompt": "Напряжение 12 В, сопротивление 4 Ом. Ток, А?",
+          "answer": 3,
+          "explanation": "I=U/R."
+        },
+        {
+          "id": "physics-d6",
+          "type": "number",
+          "prompt": "1,5 кДж в Дж?",
+          "answer": 1500,
+          "explanation": "1 кДж=1000 Дж."
+        },
+        {
+          "id": "physics-d7",
+          "type": "number",
+          "prompt": "При постоянной скорости ускорение равно чему?",
+          "answer": 0,
+          "explanation": "Скорость не меняется."
+        },
+        {
+          "id": "physics-d8",
+          "type": "choice",
+          "prompt": "Единица мощности в СИ?",
+          "options": [
+            "Ватт",
+            "Джоуль",
+            "Ньютон",
+            "Паскаль"
+          ],
+          "answer": 0,
+          "explanation": "Вт=Дж/с."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "physics-1",
+          "title": "Единицы СИ и размерности",
+          "theory": "Физическая величина состоит из числа и единицы. В механике используем метры, секунды, килограммы. Перед подстановкой в формулу преобразуем все данные. Приставки: кило = 1000, санти = 0,01, милли = 0,001. Скорость из км/ч в м/с переводим делением на 3,6.",
+          "example": "54 км/ч = 54000 м / 3600 с = 15 м/с. 250 г = 0,25 кг. При проверке формулы v=s/t размерность — м/с.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "physics-1-q1",
+              "type": "number",
+              "prompt": "2,4 км в м?",
+              "answer": 2400,
+              "explanation": "2,4×1000."
+            },
+            {
+              "id": "physics-1-q2",
+              "type": "number",
+              "prompt": "450 г в кг?",
+              "answer": 0.45,
+              "explanation": "450/1000."
+            },
+            {
+              "id": "physics-1-q3",
+              "type": "number",
+              "prompt": "90 км/ч в м/с?",
+              "answer": 25,
+              "explanation": "90/3,6."
+            },
+            {
+              "id": "physics-1-q4",
+              "type": "number",
+              "prompt": "3 минуты 20 секунд в секундах?",
+              "answer": 200,
+              "explanation": "3×60+20."
+            }
+          ],
+          "homework": "Переведи 1,2 часа, 7 см и 18 км/ч в СИ; запиши единицы."
+        },
+        {
+          "id": "physics-2",
+          "title": "Равномерное движение",
+          "theory": "При равномерном прямолинейном движении скорость постоянна. Путь s = vt, если v — модуль скорости. Средняя путевая скорость равна всему пути, делённому на всё время, включая остановки. Координата x=x₀+vt, здесь v может быть отрицательной.",
+          "example": "Автобус проехал 60 км за 1 ч, стоял 0,5 ч, затем ещё 30 км за 0,5 ч. Средняя скорость = 90/2=45 км/ч.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "physics-2-q1",
+              "type": "number",
+              "prompt": "v=6 м/с, t=15 с. Путь, м?",
+              "answer": 90,
+              "explanation": "6×15."
+            },
+            {
+              "id": "physics-2-q2",
+              "type": "number",
+              "prompt": "Путь 360 м, скорость 12 м/с. Время, с?",
+              "answer": 30,
+              "explanation": "360/12."
+            },
+            {
+              "id": "physics-2-q3",
+              "type": "number",
+              "prompt": "Путь 100 км за 2 ч, затем 60 км за 2 ч. Средняя скорость, км/ч?",
+              "answer": 40,
+              "explanation": "160/4."
+            },
+            {
+              "id": "physics-2-q4",
+              "type": "number",
+              "prompt": "x₀=10 м, v=−2 м/с, t=3 с. Координата, м?",
+              "answer": 4,
+              "explanation": "10−6=4."
+            }
+          ],
+          "homework": "Нарисуй график x(t) для x₀=2 м, v=3 м/с на интервале от 0 до 5 с."
+        },
+        {
+          "id": "physics-3",
+          "title": "Ускорение и законы Ньютона",
+          "theory": "Ускорение показывает изменение скорости за время: a=(v−v₀)/t при постоянном ускорении. Равнодействующая сил F=ma для тела постоянной массы в инерциальной системе отсчёта. Если равнодействующая нулевая, скорость постоянна. Сила и ускорение — векторы.",
+          "example": "Тело массой 4 кг разгоняется от 2 до 10 м/с за 4 с: a=2 м/с²; F=8 Н.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "physics-3-q1",
+              "type": "number",
+              "prompt": "v₀=0, v=12 м/с, t=4 с. Ускорение?",
+              "answer": 3,
+              "explanation": "12/4."
+            },
+            {
+              "id": "physics-3-q2",
+              "type": "number",
+              "prompt": "m=5 кг, a=2 м/с². Равнодействующая, Н?",
+              "answer": 10,
+              "explanation": "5×2."
+            },
+            {
+              "id": "physics-3-q3",
+              "type": "number",
+              "prompt": "F=18 Н, m=6 кг. Ускорение?",
+              "answer": 3,
+              "explanation": "18/6."
+            },
+            {
+              "id": "physics-3-q4",
+              "type": "number",
+              "prompt": "Силы 8 Н вправо и 5 Н влево. Равнодействующая, Н, вправо?",
+              "answer": 3,
+              "explanation": "8−5."
+            }
+          ],
+          "homework": "Объясни, почему движущееся тело может иметь нулевую равнодействующую."
+        }
+      ]
+    },
+    {
+      "id": "russian",
+      "title": "Русский язык",
+      "track": "Вступительный блок",
+      "minutes": 90,
+      "color": "#df9fbd",
+      "roadmap": [
+        "Орфография корней",
+        "Приставки и суффиксы",
+        "Части речи",
+        "Н и НН",
+        "НЕ и НИ",
+        "Словосочетание и предложение",
+        "Обособление и сложное предложение",
+        "Лексика и нормы",
+        "Комплексные варианты ЦТ"
+      ],
+      "diagnostic": [
+        {
+          "id": "russian-d1",
+          "type": "choice",
+          "prompt": "Вставь букву: г...ра (возвышенность).",
+          "options": [
+            "о",
+            "а",
+            "и",
+            "е"
+          ],
+          "answer": 0,
+          "explanation": "Го́ры — проверочное слово."
+        },
+        {
+          "id": "russian-d2",
+          "type": "choice",
+          "prompt": "Выбери нормативное сочетание.",
+          "options": [
+            "надеть пальто",
+            "одеть пальто",
+            "ложить книгу",
+            "ихний дом"
+          ],
+          "answer": 0,
+          "explanation": "Надеть предмет одежды."
+        },
+        {
+          "id": "russian-d3",
+          "type": "choice",
+          "prompt": "Укажи наречие.",
+          "options": [
+            "быстро",
+            "быстрый",
+            "быстрота",
+            "ускорить"
+          ],
+          "answer": 0,
+          "explanation": "Наречие отвечает на вопрос как?"
+        },
+        {
+          "id": "russian-d4",
+          "type": "choice",
+          "prompt": "Нужна ли запятая: Когда стемнело мы вернулись?",
+          "options": [
+            "Да, после «стемнело»",
+            "Нет",
+            "После «мы»",
+            "Перед «стемнело»"
+          ],
+          "answer": 0,
+          "explanation": "Придаточное отделяется запятой."
+        },
+        {
+          "id": "russian-d5",
+          "type": "choice",
+          "prompt": "Выбери правильное написание.",
+          "options": [
+            "приехать",
+            "преехать",
+            "прийехать",
+            "преихать"
+          ],
+          "answer": 0,
+          "explanation": "При- обозначает приближение."
+        },
+        {
+          "id": "russian-d6",
+          "type": "choice",
+          "prompt": "В каком слове пишется Ь?",
+          "options": [
+            "ноч...",
+            "камыш...",
+            "врач...",
+            "плащ..."
+          ],
+          "answer": 0,
+          "explanation": "Ночь — женский род, третье склонение."
+        },
+        {
+          "id": "russian-d7",
+          "type": "choice",
+          "prompt": "Выбери написание с НЕ раздельно.",
+          "options": [
+            "не знал",
+            "незнал",
+            "не-знал",
+            "нез нал"
+          ],
+          "answer": 0,
+          "explanation": "Не с глаголом обычно раздельно."
+        },
+        {
+          "id": "russian-d8",
+          "type": "choice",
+          "prompt": "Укажи грамматическую основу: «На столе лежала книга».",
+          "options": [
+            "книга лежала",
+            "на столе",
+            "лежала на столе",
+            "столе книга"
+          ],
+          "answer": 0,
+          "explanation": "Подлежащее книга, сказуемое лежала."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "russian-1",
+          "title": "Проверяемая гласная корня",
+          "theory": "Чтобы проверить безударную гласную в корне, подбери однокоренное слово или форму слова, в которой эта гласная под ударением. Проверка должна сохранять значение корня. Чередующиеся и непроверяемые гласные требуют отдельных правил.",
+          "example": "Лесной — лес; трава — травы; вода — воды. Не заменяй проверку случайным похожим словом.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "russian-1-q1",
+              "type": "choice",
+              "prompt": "Проверочное слово к «морской»?",
+              "options": [
+                "море",
+                "моряк",
+                "морщина",
+                "мороз"
+              ],
+              "answer": 0,
+              "explanation": "Мо́ре — ударение на О."
+            },
+            {
+              "id": "russian-1-q2",
+              "type": "choice",
+              "prompt": "Вставь букву: тр...ва.",
+              "options": [
+                "а",
+                "о",
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Тра́вы."
+            },
+            {
+              "id": "russian-1-q3",
+              "type": "choice",
+              "prompt": "Вставь букву: л...сной.",
+              "options": [
+                "е",
+                "и",
+                "а",
+                "о"
+              ],
+              "answer": 0,
+              "explanation": "Лес."
+            },
+            {
+              "id": "russian-1-q4",
+              "type": "choice",
+              "prompt": "Проверочное слово к «холодный» для первой О?",
+              "options": [
+                "холод",
+                "холодок",
+                "холодильник",
+                "холоднее"
+              ],
+              "answer": 0,
+              "explanation": "Хо́лод."
+            }
+          ],
+          "homework": "Подбери проверочные слова к «зимовать», «полевой», «снежок»."
+        },
+        {
+          "id": "russian-2",
+          "title": "Приставки ПРЕ и ПРИ",
+          "theory": "При- часто означает приближение, присоединение, близость либо неполное действие. Пре- часто близка по значению к «очень» или к пере-. Есть слова, где написание определяется значением или словарём, а не простым правилом.",
+          "example": "Приехать — приблизиться; пришить — присоединить; приоткрыть — открыть немного. Прекрасный — очень красивый.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "russian-2-q1",
+              "type": "choice",
+              "prompt": "Вставь: пр...шить пуговицу.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Присоединение."
+            },
+            {
+              "id": "russian-2-q2",
+              "type": "choice",
+              "prompt": "Вставь: пр...открыть окно.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Неполнота."
+            },
+            {
+              "id": "russian-2-q3",
+              "type": "choice",
+              "prompt": "Вставь: пр...красный день.",
+              "options": [
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Очень красивый."
+            },
+            {
+              "id": "russian-2-q4",
+              "type": "choice",
+              "prompt": "Вставь: пр...ехать домой.",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Приближение."
+            }
+          ],
+          "homework": "Составь четыре предложения, показав разные значения приставки при-."
+        },
+        {
+          "id": "russian-3",
+          "title": "Грамматическая основа и запятая",
+          "theory": "Подлежащее называет того, о ком говорится; сказуемое сообщает действие или признак. В сложном предложении несколько предикативных частей. Между главной и придаточной частями ставится запятая. Не всякое предложение с союзом «и» сложное: союз может соединять однородные члены.",
+          "example": "«Когда дождь закончился, мы вышли». Основы: дождь закончился; мы вышли. «Мы вышли и пошли домой» — одна основа с однородными сказуемыми.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "russian-3-q1",
+              "type": "choice",
+              "prompt": "Основа: «В саду растут яблони».",
+              "options": [
+                "яблони растут",
+                "в саду растут",
+                "в саду яблони",
+                "сад растут"
+              ],
+              "answer": 0,
+              "explanation": "Кто? яблони. Что делают? растут."
+            },
+            {
+              "id": "russian-3-q2",
+              "type": "choice",
+              "prompt": "Где запятая: «Я знаю что он придёт»?",
+              "options": [
+                "Перед что",
+                "Перед он",
+                "После знаю и после что",
+                "Не нужна"
+              ],
+              "answer": 0,
+              "explanation": "Граница главного и придаточного."
+            },
+            {
+              "id": "russian-3-q3",
+              "type": "number",
+              "prompt": "Сколько предикативных частей: «Солнце взошло, и птицы запели»?",
+              "answer": 2,
+              "explanation": "Солнце взошло; птицы запели."
+            },
+            {
+              "id": "russian-3-q4",
+              "type": "choice",
+              "prompt": "Нужна ли запятая: «Он читал и записывал»?",
+              "options": [
+                "Нет",
+                "Да, перед и"
+              ],
+              "answer": 0,
+              "explanation": "Однородные сказуемые при одном подлежащем."
+            }
+          ],
+          "homework": "Напиши два сложных и два простых предложения с союзом «и», объясни пунктуацию."
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "title": "Английский",
+      "track": "Языковой блок",
+      "minutes": 180,
+      "color": "#79d7c0",
+      "roadmap": [
+        "A1: знакомство и базовые фразы",
+        "A1: настоящее время",
+        "A1: вопросы, отрицания, числа",
+        "A2: прошедшее и будущее",
+        "A2: повседневные ситуации",
+        "B1: связная речь и времена",
+        "B1: чтение и аудирование",
+        "B2: аргументация и сложные тексты",
+        "Технический английский"
+      ],
+      "diagnostic": [
+        {
+          "id": "english-d1",
+          "type": "choice",
+          "prompt": "I ___ a student.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": 0,
+          "explanation": "I am."
+        },
+        {
+          "id": "english-d2",
+          "type": "choice",
+          "prompt": "She ___ coffee every morning.",
+          "options": [
+            "drinks",
+            "drink",
+            "drinking",
+            "drank"
+          ],
+          "answer": 0,
+          "explanation": "Present Simple, третье лицо."
+        },
+        {
+          "id": "english-d3",
+          "type": "choice",
+          "prompt": "Yesterday we ___ to the shop.",
+          "options": [
+            "went",
+            "go",
+            "gone",
+            "going"
+          ],
+          "answer": 0,
+          "explanation": "Past Simple, went."
+        },
+        {
+          "id": "english-d4",
+          "type": "choice",
+          "prompt": "What does «file» mean in IT?",
+          "options": [
+            "файл",
+            "папка",
+            "клавиша",
+            "экран"
+          ],
+          "answer": 0,
+          "explanation": "File — файл."
+        },
+        {
+          "id": "english-d5",
+          "type": "choice",
+          "prompt": "I have lived here ___ 2020.",
+          "options": [
+            "since",
+            "for",
+            "at",
+            "during"
+          ],
+          "answer": 0,
+          "explanation": "Since с начальным моментом."
+        },
+        {
+          "id": "english-d6",
+          "type": "choice",
+          "prompt": "Choose the correct question.",
+          "options": [
+            "Where do you live?",
+            "Where you live?",
+            "Where does you live?",
+            "Where are you live?"
+          ],
+          "answer": 0,
+          "explanation": "Do + you + base verb."
+        },
+        {
+          "id": "english-d7",
+          "type": "choice",
+          "prompt": "If I had time, I ___ help.",
+          "options": [
+            "would",
+            "will",
+            "am",
+            "did"
+          ],
+          "answer": 0,
+          "explanation": "Second conditional."
+        },
+        {
+          "id": "english-d8",
+          "type": "choice",
+          "prompt": "The report was ___ yesterday.",
+          "options": [
+            "written",
+            "wrote",
+            "write",
+            "writing"
+          ],
+          "answer": 0,
+          "explanation": "Passive voice: was + past participle."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "english-1",
+          "title": "A1 · Знакомство и to be",
+          "theory": "To be связывает подлежащее с состоянием или характеристикой: I am, he/she/it is, you/we/they are. Отрицание: am not, is not, are not. В вопросе ставим форму to be перед подлежащим. Слова: name — имя, student — учащийся, city — город, ready — готовый.",
+          "example": "I am a student. She is ready. We are not tired. Are you ready? Yes, I am. My name is Alex.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "english-1-q1",
+              "type": "choice",
+              "prompt": "I ___ ready.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 0,
+              "explanation": "I am."
+            },
+            {
+              "id": "english-1-q2",
+              "type": "choice",
+              "prompt": "They ___ students.",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 0,
+              "explanation": "They are."
+            },
+            {
+              "id": "english-1-q3",
+              "type": "choice",
+              "prompt": "Выбери вопрос.",
+              "options": [
+                "Are you ready?",
+                "You are ready?",
+                "Do you are ready?"
+              ],
+              "answer": 0,
+              "explanation": "Are перед you."
+            },
+            {
+              "id": "english-1-q4",
+              "type": "choice",
+              "prompt": "Вставь пропуск: He ___ not tired.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 0,
+              "explanation": "He is not."
+            }
+          ],
+          "homework": "Представься на английском в 4–5 предложениях. Можно использовать вымышленное имя."
+        },
+        {
+          "id": "english-2",
+          "title": "A1 · Present Simple",
+          "theory": "Настоящее простое время описывает привычки, факты и регулярные действия. I/you/we/they work; he/she/it works. После does или doesn't смысловой глагол идёт без -s. В вопросах используем do/does. Частые слова: every day, usually, often, sometimes.",
+          "example": "I study English every day. She studies Python. Does she study Python? She doesn't study French.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "english-2-q1",
+              "type": "choice",
+              "prompt": "He ___ books every day.",
+              "options": [
+                "reads",
+                "read",
+                "reading"
+              ],
+              "answer": 0,
+              "explanation": "He reads."
+            },
+            {
+              "id": "english-2-q2",
+              "type": "choice",
+              "prompt": "She doesn't ___ coffee.",
+              "options": [
+                "drink",
+                "drinks",
+                "drinking"
+              ],
+              "answer": 0,
+              "explanation": "После doesn't — базовая форма."
+            },
+            {
+              "id": "english-2-q3",
+              "type": "choice",
+              "prompt": "___ you work here?",
+              "options": [
+                "Do",
+                "Does",
+                "Is"
+              ],
+              "answer": 0,
+              "explanation": "Do you."
+            },
+            {
+              "id": "english-2-q4",
+              "type": "choice",
+              "prompt": "Вставь: My sister ___ English.",
+              "options": [
+                "studies",
+                "study",
+                "studys"
+              ],
+              "answer": 0,
+              "explanation": "Study → studies."
+            }
+          ],
+          "homework": "Напиши пять предложений о своих привычках и два вопроса к собеседнику."
+        },
+        {
+          "id": "english-3",
+          "title": "A1 · Чтение и базовый IT-словарь",
+          "theory": "Сначала прочитай короткий текст целиком, затем выдели глаголы и знакомые слова. File — файл, folder — папка, save — сохранить, open — открыть, run — запустить, error — ошибка. Императив начинается с базовой формы глагола: Open the file. Don't close the window.",
+          "example": "Text: Maya studies Python. She opens a file, writes a program and saves it. Then she runs the program. It shows an error. Maya reads the message and fixes the code.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "english-3-q1",
+              "type": "choice",
+              "prompt": "What does Maya study?",
+              "options": [
+                "Python",
+                "Physics",
+                "French"
+              ],
+              "answer": 0,
+              "explanation": "She studies Python."
+            },
+            {
+              "id": "english-3-q2",
+              "type": "choice",
+              "prompt": "What happens when she runs the program?",
+              "options": [
+                "It shows an error",
+                "It opens a browser",
+                "It deletes the file"
+              ],
+              "answer": 0,
+              "explanation": "It shows an error."
+            },
+            {
+              "id": "english-3-q3",
+              "type": "choice",
+              "prompt": "Переведи «Save the file».",
+              "options": [
+                "Сохрани файл",
+                "Удали файл",
+                "Открой папку"
+              ],
+              "answer": 0,
+              "explanation": "Save = сохранить."
+            },
+            {
+              "id": "english-3-q4",
+              "type": "choice",
+              "prompt": "Что Maya делает после сообщения об ошибке?",
+              "options": [
+                "Fixes the code",
+                "Closes the computer",
+                "Deletes Python"
+              ],
+              "answer": 0,
+              "explanation": "She fixes the code."
+            }
+          ],
+          "homework": "Напиши короткую инструкцию из четырёх шагов: как открыть, изменить, сохранить и запустить программу."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "track": "Профессиональный блок",
+      "minutes": 150,
+      "color": "#a9d77d",
+      "roadmap": [
+        "Переменные и типы",
+        "Ввод, вывод и операции",
+        "Условия",
+        "Циклы",
+        "Строки и коллекции",
+        "Функции",
+        "Файлы и исключения",
+        "Модули и пакеты",
+        "ООП",
+        "Тестирование",
+        "SQL и API",
+        "Проект"
+      ],
+      "diagnostic": [
+        {
+          "id": "python-d1",
+          "type": "number",
+          "prompt": "Что выведет print(2+3*4)?",
+          "answer": 14,
+          "explanation": "Умножение раньше сложения."
+        },
+        {
+          "id": "python-d2",
+          "type": "choice",
+          "prompt": "Тип значения '5'?",
+          "options": [
+            "str",
+            "int",
+            "float",
+            "bool"
+          ],
+          "answer": 0,
+          "explanation": "Кавычки создают строку."
+        },
+        {
+          "id": "python-d3",
+          "type": "number",
+          "prompt": "Что выведет print(7//2)?",
+          "answer": 3,
+          "explanation": "Целочисленное деление вниз."
+        },
+        {
+          "id": "python-d4",
+          "type": "number",
+          "prompt": "Что выведет print(len([1,2,3]))?",
+          "answer": 3,
+          "explanation": "Длина списка 3."
+        },
+        {
+          "id": "python-d5",
+          "type": "choice",
+          "prompt": "Что выведет print(2==3)?",
+          "options": [
+            "False",
+            "True",
+            "2",
+            "3"
+          ],
+          "answer": 0,
+          "explanation": "Равенство ложно."
+        },
+        {
+          "id": "python-d6",
+          "type": "number",
+          "prompt": "Что выведет print(sum(range(4)))?",
+          "answer": 6,
+          "explanation": "0+1+2+3."
+        },
+        {
+          "id": "python-d7",
+          "type": "choice",
+          "prompt": "Как объявить функцию?",
+          "options": [
+            "def f():",
+            "function f():",
+            "func f()",
+            "define f()"
+          ],
+          "answer": 0,
+          "explanation": "Ключевое слово def."
+        },
+        {
+          "id": "python-d8",
+          "type": "choice",
+          "prompt": "Что выведет print('a'+'b')?",
+          "options": [
+            "ab",
+            "a+b",
+            "ошибку",
+            "ba"
+          ],
+          "answer": 0,
+          "explanation": "Конкатенация."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "python-1",
+          "title": "Переменные и типы",
+          "theory": "Переменная — имя, связанное с объектом. Присваивание использует =. Типы: int — целое число, float — вещественное, str — строка, bool — логическое значение. Имена чувствительны к регистру. print выводит результат. Кавычки отличают строку от числа.",
+          "example": "age = 25\nname = 'Ada'\nprint(age + 1)  # 26\nprint(name)     # Ada\nprint(type(age)) # <class 'int'>",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "python-1-q1",
+              "type": "number",
+              "prompt": "Что выведет x=7; print(x+2)?",
+              "answer": 9,
+              "explanation": "x+2=9."
+            },
+            {
+              "id": "python-1-q2",
+              "type": "choice",
+              "prompt": "Тип значения 3.5?",
+              "options": [
+                "float",
+                "int",
+                "str",
+                "bool"
+              ],
+              "answer": 0,
+              "explanation": "Десятичное число — float."
+            },
+            {
+              "id": "python-1-q3",
+              "type": "choice",
+              "prompt": "Что выведет print('2'+'3')?",
+              "options": [
+                "23",
+                "5",
+                "6",
+                "ошибку"
+              ],
+              "answer": 0,
+              "explanation": "Строки соединяются."
+            },
+            {
+              "id": "python-1-q4",
+              "type": "choice",
+              "prompt": "Какое имя переменной допустимо?",
+              "options": [
+                "total_price",
+                "2price",
+                "total-price",
+                "class"
+              ],
+              "answer": 0,
+              "explanation": "Имя не начинается цифрой, не содержит дефис и не является ключевым словом."
+            }
+          ],
+          "homework": "Напиши программу, которая хранит название книги, число страниц и печатает сообщение о книге."
+        },
+        {
+          "id": "python-2",
+          "title": "Ввод и арифметика",
+          "theory": "input() возвращает строку, даже если пользователь вводит число. Для целого используй int(input()), для дробного float(input()). Операции: +, -, *, /, //, %, **. Скобки задают порядок. Остаток % полезен для проверки делимости.",
+          "example": "minutes = 135\nhours = minutes // 60\nrest = minutes % 60\nprint(hours, rest)  # 2 15",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "python-2-q1",
+              "type": "number",
+              "prompt": "Что выведет print(17%5)?",
+              "answer": 2,
+              "explanation": "17=3×5+2."
+            },
+            {
+              "id": "python-2-q2",
+              "type": "number",
+              "prompt": "Что выведет print(2**4)?",
+              "answer": 16,
+              "explanation": "2 в четвёртой степени."
+            },
+            {
+              "id": "python-2-q3",
+              "type": "choice",
+              "prompt": "Как превратить строку '42' в целое?",
+              "options": [
+                "int('42')",
+                "str('42')",
+                "bool('42')",
+                "len('42')"
+              ],
+              "answer": 0,
+              "explanation": "int преобразует строку."
+            },
+            {
+              "id": "python-2-q4",
+              "type": "number",
+              "prompt": "Что выведет print((2+3)*4)?",
+              "answer": 20,
+              "explanation": "Сначала скобки."
+            }
+          ],
+          "homework": "Напиши программу перевода количества секунд в минуты и оставшиеся секунды."
+        },
+        {
+          "id": "python-3",
+          "title": "Условия и логические выражения",
+          "theory": "if выполняет блок, когда условие истинно. elif проверяет следующее условие, else выполняется при отсутствии истинных условий. Отступы обязательны. Сравнения: ==, !=, <, <=, >, >=. Логика and, or, not. Не путай = (присваивание) и == (сравнение).",
+          "example": "score = 72\nif score >= 80:\n    print('excellent')\nelif score >= 60:\n    print('pass')\nelse:\n    print('retry')\n# pass",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "python-3-q1",
+              "type": "choice",
+              "prompt": "Что выведет print(5>3 and 2<1)?",
+              "options": [
+                "False",
+                "True",
+                "5",
+                "ошибка"
+              ],
+              "answer": 0,
+              "explanation": "Для and оба условия должны быть истинными."
+            },
+            {
+              "id": "python-3-q2",
+              "type": "choice",
+              "prompt": "Что выведет if x>0: print('yes') при x=0?",
+              "options": [
+                "Ничего",
+                "yes",
+                "0",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "0>0 ложно."
+            },
+            {
+              "id": "python-3-q3",
+              "type": "choice",
+              "prompt": "Оператор сравнения на равенство?",
+              "options": [
+                "==",
+                "=",
+                "!=",
+                "=>"
+              ],
+              "answer": 0,
+              "explanation": "== сравнивает."
+            },
+            {
+              "id": "python-3-q4",
+              "type": "choice",
+              "prompt": "Как проверить чётность n?",
+              "options": [
+                "n % 2 == 0",
+                "n / 2 == 0",
+                "n % 2 == 1",
+                "n == 2"
+              ],
+              "answer": 0,
+              "explanation": "Остаток при делении на 2 равен нулю."
+            }
+          ],
+          "homework": "Напиши программу: ввод целого числа, вывод «positive», «zero» или «negative»."
+        }
+      ]
+    },
+    {
+      "id": "cs",
+      "title": "Информатика",
+      "track": "Профессиональный блок",
+      "minutes": 60,
+      "color": "#7bc6dc",
+      "roadmap": [
+        "Информация и двоичная система",
+        "Логика",
+        "Алгоритмы",
+        "Структуры данных",
+        "Архитектура компьютеров",
+        "Операционные системы",
+        "Сети и HTTP",
+        "Git",
+        "Основы безопасности",
+        "Базы данных"
+      ],
+      "diagnostic": [
+        {
+          "id": "cs-d1",
+          "type": "number",
+          "prompt": "Сколько бит в байте?",
+          "answer": 8,
+          "explanation": "8 бит."
+        },
+        {
+          "id": "cs-d2",
+          "type": "number",
+          "prompt": "Двоичное 1010 в десятичной системе?",
+          "answer": 10,
+          "explanation": "8+2."
+        },
+        {
+          "id": "cs-d3",
+          "type": "number",
+          "prompt": "Сколько различных комбинаций у 3 бит?",
+          "answer": 8,
+          "explanation": "2³."
+        },
+        {
+          "id": "cs-d4",
+          "type": "choice",
+          "prompt": "Результат TRUE AND FALSE?",
+          "options": [
+            "FALSE",
+            "TRUE",
+            "NULL",
+            "1"
+          ],
+          "answer": 0,
+          "explanation": "AND требует обе истины."
+        },
+        {
+          "id": "cs-d5",
+          "type": "choice",
+          "prompt": "Что такое алгоритм?",
+          "options": [
+            "Конечная последовательность шагов для решения задачи",
+            "Любой файл",
+            "Только язык программирования",
+            "Случайные действия"
+          ],
+          "answer": 0,
+          "explanation": "Алгоритм задаёт порядок решения."
+        },
+        {
+          "id": "cs-d6",
+          "type": "choice",
+          "prompt": "Что обычно делает DNS?",
+          "options": [
+            "Преобразует доменные имена в адреса",
+            "Шифрует каждый файл",
+            "Хранит изображения",
+            "Компилирует код"
+          ],
+          "answer": 0,
+          "explanation": "DNS разрешает имена."
+        },
+        {
+          "id": "cs-d7",
+          "type": "choice",
+          "prompt": "Что хранит оперативная память?",
+          "options": [
+            "Данные и инструкции работающих программ",
+            "Только постоянные резервные копии",
+            "Только пароли",
+            "Только сетевые адреса"
+          ],
+          "answer": 0,
+          "explanation": "RAM используется во время работы."
+        },
+        {
+          "id": "cs-d8",
+          "type": "choice",
+          "prompt": "Что означает HTTP 404?",
+          "options": [
+            "Ресурс не найден",
+            "Успех",
+            "Внутренняя ошибка сервера",
+            "Перенаправление"
+          ],
+          "answer": 0,
+          "explanation": "404 Not Found."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "cs-1",
+          "title": "Биты, байты и двоичная запись",
+          "theory": "Бит принимает 0 или 1. Байт содержит 8 бит. n бит кодируют 2ⁿ различных комбинаций. В двоичной записи разряды соответствуют степеням двух справа налево: 1, 2, 4, 8, 16. Не путай десятичный килобайт (1000 байт) и кибибайт (1024 байта).",
+          "example": "1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11₁₀.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "cs-1-q1",
+              "type": "number",
+              "prompt": "Двоичное 110₂ в десятичной?",
+              "answer": 6,
+              "explanation": "4+2."
+            },
+            {
+              "id": "cs-1-q2",
+              "type": "number",
+              "prompt": "Сколько комбинаций у 4 бит?",
+              "answer": 16,
+              "explanation": "2⁴."
+            },
+            {
+              "id": "cs-1-q3",
+              "type": "number",
+              "prompt": "Сколько бит в 3 байтах?",
+              "answer": 24,
+              "explanation": "3×8."
+            },
+            {
+              "id": "cs-1-q4",
+              "type": "choice",
+              "prompt": "Запиши 13 в двоичной системе.",
+              "options": [
+                "1101",
+                "1011",
+                "1110",
+                "1001"
+              ],
+              "answer": 0,
+              "explanation": "8+4+1."
+            }
+          ],
+          "homework": "Объясни, как записать 19 в двоичной системе и проверить результат."
+        },
+        {
+          "id": "cs-2",
+          "title": "Логика: AND, OR, NOT",
+          "theory": "Логическое высказывание имеет значение истина или ложь. AND истинно, только если истинны оба операнда; OR — если хотя бы один истинный; NOT меняет значение на противоположное. В программировании эти операции помогают строить условия.",
+          "example": "Доступ к странице: пользователь вошёл AND имеет право доступа. Если вошёл, но прав нет, итог — ложь.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "cs-2-q1",
+              "type": "choice",
+              "prompt": "TRUE AND TRUE?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "Оба истинны."
+            },
+            {
+              "id": "cs-2-q2",
+              "type": "choice",
+              "prompt": "FALSE OR TRUE?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "Хотя бы один истинный."
+            },
+            {
+              "id": "cs-2-q3",
+              "type": "choice",
+              "prompt": "NOT TRUE?",
+              "options": [
+                "FALSE",
+                "TRUE"
+              ],
+              "answer": 0,
+              "explanation": "Инверсия."
+            },
+            {
+              "id": "cs-2-q4",
+              "type": "choice",
+              "prompt": "(TRUE OR FALSE) AND FALSE?",
+              "options": [
+                "FALSE",
+                "TRUE"
+              ],
+              "answer": 0,
+              "explanation": "TRUE AND FALSE."
+            }
+          ],
+          "homework": "Составь таблицу истинности для выражения A AND NOT B."
+        },
+        {
+          "id": "cs-3",
+          "title": "Алгоритм и тестовые случаи",
+          "theory": "Алгоритм — точная конечная последовательность действий для решения задачи. Важно сформулировать вход, выход, шаги и условия остановки. Тестовые случаи включают обычные, граничные и ошибочные входы. Прежде чем писать код, проверь идею на простых данных.",
+          "example": "Поиск максимума в непустом списке: взять первый элемент как максимум, затем сравнить с каждым следующим и обновлять максимум при большем значении. Для [-5,-2,-7] ответ -2, поэтому нельзя начинать с 0.",
+          "minutes": 25,
+          "questions": [
+            {
+              "id": "cs-3-q1",
+              "type": "choice",
+              "prompt": "С какого значения лучше начинать поиск максимума непустого списка?",
+              "options": [
+                "Первый элемент",
+                "Всегда 0",
+                "Всегда 1",
+                "Последний индекс"
+              ],
+              "answer": 0,
+              "explanation": "Первый элемент гарантированно принадлежит списку."
+            },
+            {
+              "id": "cs-3-q2",
+              "type": "choice",
+              "prompt": "Какой тест обнаружит ошибку начального максимума 0?",
+              "options": [
+                "[-4,-2]",
+                "[3,5]",
+                "[0,2]",
+                "[1]"
+              ],
+              "answer": 0,
+              "explanation": "Все элементы отрицательные."
+            },
+            {
+              "id": "cs-3-q3",
+              "type": "number",
+              "prompt": "Сколько сравнений с текущим максимумом для 5 элементов при старте с первого?",
+              "answer": 4,
+              "explanation": "Остаются 4 элемента."
+            },
+            {
+              "id": "cs-3-q4",
+              "type": "choice",
+              "prompt": "Что нужно определить для пустого списка?",
+              "options": [
+                "Отдельное поведение или ошибку",
+                "Всегда ответ 0",
+                "Всегда ответ 1",
+                "Ничего"
+              ],
+              "answer": 0,
+              "explanation": "У пустого списка нет максимального элемента."
+            }
+          ],
+          "homework": "Опиши алгоритм поиска минимума и три теста, включая граничный случай."
+        }
+      ]
+    }
+  ]
+}

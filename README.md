@@ -1,0 +1,22 @@
+# ATLAS Academy — Alpha 01
+
+A local-first Russian-language personal academy PWA. Public source and original teaching materials only; no personal student records are published. Static site, no account, tracking, server database, API keys or external JS dependencies.
+
+## Implemented
+- 6 subjects, 6 short diagnostic assessments, 18 real introductory lessons, 120 automatically keyed questions and 18 written assignments. The remaining subject roadmaps are planned, not complete courses.
+- Dashboard with next step, weekly schedule (25-minute blocks), course view, automatic numeric/multiple-choice grading with feedback after submission, persistent drafts, notes, written homework, gradebook and a simple review queue.
+- Import new courses in versioned JSON format; conflicts rejected rather than overwriting old grade keys. Export full backup and student report; restore validates courses and recalculates scores. Backup replaces local data only after confirmation.
+- Installable responsive PWA manifest and offline shell. Initial launch requires network; after caching, lesson/quiz features can run offline. Browser can evict storage; keep backups. Data does not sync across devices.
+- Python lessons teach syntax, code reading and writing; this alpha does not execute arbitrary Python, auto-grade open work, certify CEFR, simulate official timed CT, or contain the complete admission syllabus.
+
+## Run and test
+`npm test` (Node 20+), `python3 -m http.server 8080`. Use localhost for service workers. The deployment uses GitHub Pages (HTTPS). On Android Chrome choose Install app / Add to home screen; desktop supported browsers offer install from the address bar. No APK signing.
+
+## Curriculum
+Original explanations and exercises, not copied from copyrighted textbooks. Reference orientation: Belarus national education portal https://adu.by/ and school texts https://e-padruchnik.adu.by/; entrance-exam specifications https://rikc.by/ (year and applicant category must be confirmed); Python Tutorial https://docs.python.org/3/tutorial/; Council of Europe CEFR global scale https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale. This is a preliminary topic map, not a fully verified crosswalk to the 2027 exam specifications. Short diagnostics are not placement certificates or predicted CT scores.
+
+## Course schema
+`courses.json` is a complete example: format atlas-courses, version 1, array of courses, each with a unique id, title, track, minutes, color, roadmap, diagnostic questions, lessons. Lesson includes id, title, theory, example, minutes, questions and homework. Question type choice uses zero-based answer index; number uses a finite numeric answer. Explanations appear after submission. Course imports are inert JSON, never executable code or HTML. IDs cannot be reused for altered courses. All records remain in browser localStorage.
+
+## Roadmap
+Expand admission curriculum in full, calibrate diagnostics with official specifications, add independent question variants and timed mocks, add speech/audio and vocabulary practice, sandboxed Python runtime and tests, teacher feedback import, accessibility and real-device testing. Public repository contains no user progress or private manuscripts.

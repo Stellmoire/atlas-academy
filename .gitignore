@@ -1,0 +1,4 @@
+node_modules/
+ATLAS-report-*.json
+ATLAS-backup-*.json
+.env
