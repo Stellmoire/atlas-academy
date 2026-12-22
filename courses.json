@@ -413,6 +413,248 @@
             }
           ]
         }
+      ],
+      "diagnosticBlocks": [
+        {
+          "id": "diag-arithmetic",
+          "title": "Арифметика и порядок действий",
+          "remedy": "Порядок действий, отрицательные числа, делимость",
+          "questions": [
+            {
+              "id": "math-diag-arithmetic-1",
+              "type": "number",
+              "prompt": "48 − 6 × 5",
+              "answer": 18,
+              "explanation": "48−30=18."
+            },
+            {
+              "id": "math-diag-arithmetic-2",
+              "type": "number",
+              "prompt": "−7 + 12 − 9",
+              "answer": -4,
+              "explanation": "5−9=−4."
+            },
+            {
+              "id": "math-diag-arithmetic-3",
+              "type": "number",
+              "prompt": "144 ÷ 12",
+              "answer": 12,
+              "explanation": "12×12=144."
+            },
+            {
+              "id": "math-diag-arithmetic-4",
+              "type": "number",
+              "prompt": "НОД чисел 18 и 24?",
+              "answer": 6,
+              "explanation": "Общие делители 1, 2, 3, 6."
+            }
+          ]
+        },
+        {
+          "id": "diag-fractions",
+          "title": "Обыкновенные дроби",
+          "remedy": "Сложение, умножение, деление и сравнение дробей",
+          "questions": [
+            {
+              "id": "math-diag-fractions-1",
+              "type": "choice",
+              "prompt": "2/3 + 1/6",
+              "options": [
+                "5/6",
+                "3/9",
+                "1/2",
+                "3/6"
+              ],
+              "answer": 0,
+              "explanation": "4/6+1/6=5/6."
+            },
+            {
+              "id": "math-diag-fractions-2",
+              "type": "choice",
+              "prompt": "3/5 × 10/9",
+              "options": [
+                "2/3",
+                "30/14",
+                "3/2",
+                "1/3"
+              ],
+              "answer": 0,
+              "explanation": "30/45=2/3."
+            },
+            {
+              "id": "math-diag-fractions-3",
+              "type": "number",
+              "prompt": "3/4 ÷ 1/2 (десятичный ответ)",
+              "answer": 1.5,
+              "explanation": "3/4×2=3/2."
+            },
+            {
+              "id": "math-diag-fractions-4",
+              "type": "choice",
+              "prompt": "Какая дробь наибольшая?",
+              "options": [
+                "5/6",
+                "3/4",
+                "2/3",
+                "1/2"
+              ],
+              "answer": 0,
+              "explanation": "10/12 больше 9/12, 8/12 и 6/12."
+            }
+          ]
+        },
+        {
+          "id": "diag-decimal",
+          "title": "Десятичные числа и проценты",
+          "remedy": "Десятичные дроби, проценты и пропорции",
+          "questions": [
+            {
+              "id": "math-diag-decimal-1",
+              "type": "number",
+              "prompt": "0,6 × 0,4",
+              "answer": 0.24,
+              "explanation": "6×4=24; два десятичных знака."
+            },
+            {
+              "id": "math-diag-decimal-2",
+              "type": "number",
+              "prompt": "120 увеличили на 15%. Результат?",
+              "answer": 138,
+              "explanation": "120×1,15."
+            },
+            {
+              "id": "math-diag-decimal-3",
+              "type": "number",
+              "prompt": "После скидки 20% цена 64. Исходная цена?",
+              "answer": 80,
+              "explanation": "64/0,8."
+            },
+            {
+              "id": "math-diag-decimal-4",
+              "type": "number",
+              "prompt": "4 кг стоят 18. Цена 6 кг при той же цене за кг?",
+              "answer": 27,
+              "explanation": "18/4×6."
+            }
+          ]
+        },
+        {
+          "id": "diag-geometry",
+          "title": "Величины и геометрия",
+          "remedy": "Периметр, площадь, объём и размерности",
+          "questions": [
+            {
+              "id": "math-diag-geometry-1",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 7×3 см, в см?",
+              "answer": 20,
+              "explanation": "2×(7+3)."
+            },
+            {
+              "id": "math-diag-geometry-2",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 8 см, высота 5 см. В см²?",
+              "answer": 20,
+              "explanation": "8×5/2."
+            },
+            {
+              "id": "math-diag-geometry-3",
+              "type": "number",
+              "prompt": "Объём куба с ребром 3 см, в см³?",
+              "answer": 27,
+              "explanation": "3³."
+            },
+            {
+              "id": "math-diag-geometry-4",
+              "type": "number",
+              "prompt": "2,5 м² в см²?",
+              "answer": 25000,
+              "explanation": "1 м²=10000 см²."
+            }
+          ]
+        },
+        {
+          "id": "diag-algebra",
+          "title": "Выражения и уравнения",
+          "remedy": "Подобные слагаемые, уравнения, степени",
+          "questions": [
+            {
+              "id": "math-diag-algebra-1",
+              "type": "choice",
+              "prompt": "Упрости 3a + 2a − a.",
+              "options": [
+                "4a",
+                "6a",
+                "4a²",
+                "5a"
+              ],
+              "answer": 0,
+              "explanation": "(3+2−1)a."
+            },
+            {
+              "id": "math-diag-algebra-2",
+              "type": "number",
+              "prompt": "4(x−2)=20. x?",
+              "answer": 7,
+              "explanation": "x−2=5."
+            },
+            {
+              "id": "math-diag-algebra-3",
+              "type": "number",
+              "prompt": "(−3)²",
+              "answer": 9,
+              "explanation": "(−3)×(−3)."
+            },
+            {
+              "id": "math-diag-algebra-4",
+              "type": "choice",
+              "prompt": "Реши x²=16 над действительными числами.",
+              "options": [
+                "−4 и 4",
+                "Только 4",
+                "−8 и 8",
+                "Только −4"
+              ],
+              "answer": 0,
+              "explanation": "Оба корня дают 16."
+            }
+          ]
+        },
+        {
+          "id": "diag-functions",
+          "title": "Функции и старшая школа",
+          "remedy": "Функции, логарифмы, вероятность",
+          "questions": [
+            {
+              "id": "math-diag-functions-1",
+              "type": "number",
+              "prompt": "y=−2x+3. y при x=−1?",
+              "answer": 5,
+              "explanation": "2+3."
+            },
+            {
+              "id": "math-diag-functions-2",
+              "type": "number",
+              "prompt": "При каком x функция y=3x−12 равна нулю?",
+              "answer": 4,
+              "explanation": "3x=12."
+            },
+            {
+              "id": "math-diag-functions-3",
+              "type": "number",
+              "prompt": "log₂ 8",
+              "answer": 3,
+              "explanation": "2³=8."
+            },
+            {
+              "id": "math-diag-functions-4",
+              "type": "number",
+              "prompt": "В мешке 3 красных и 7 синих шаров. Вероятность случайно достать красный (десятичный ответ)?",
+              "answer": 0.3,
+              "explanation": "3/10."
+            }
+          ]
+        }
       ]
     },
     {
@@ -792,6 +1034,201 @@
               "prompt": "Равнодействующая на тело постоянной массы равна нулю. Ускорение?",
               "answer": 0,
               "explanation": "a=F/m=0."
+            }
+          ]
+        }
+      ],
+      "diagnosticBlocks": [
+        {
+          "id": "diag-units",
+          "title": "Единицы измерения",
+          "remedy": "Перевод единиц",
+          "questions": [
+            {
+              "id": "physics-diag-units-1",
+              "type": "number",
+              "prompt": "0,8 км в м?",
+              "answer": 800,
+              "explanation": "0,8×1000."
+            },
+            {
+              "id": "physics-diag-units-2",
+              "type": "number",
+              "prompt": "250 г в кг?",
+              "answer": 0.25,
+              "explanation": "250/1000."
+            },
+            {
+              "id": "physics-diag-units-3",
+              "type": "number",
+              "prompt": "54 км/ч в м/с?",
+              "answer": 15,
+              "explanation": "54/3,6."
+            },
+            {
+              "id": "physics-diag-units-4",
+              "type": "number",
+              "prompt": "2,5 мин в секундах?",
+              "answer": 150,
+              "explanation": "2,5×60."
+            }
+          ]
+        },
+        {
+          "id": "diag-mechanics",
+          "title": "Движение и силы",
+          "remedy": "Скорость, ускорение, второй закон Ньютона",
+          "questions": [
+            {
+              "id": "physics-diag-mechanics-1",
+              "type": "number",
+              "prompt": "120 м за 20 с. Средняя путевая скорость, м/с?",
+              "answer": 6,
+              "explanation": "120/20."
+            },
+            {
+              "id": "physics-diag-mechanics-2",
+              "type": "number",
+              "prompt": "Скорость вдоль оси выросла с 3 до 11 м/с за 4 с. Среднее ускорение, м/с²?",
+              "answer": 2,
+              "explanation": "(11−3)/4."
+            },
+            {
+              "id": "physics-diag-mechanics-3",
+              "type": "number",
+              "prompt": "Масса 8 кг, ускорение 2 м/с². Модуль равнодействующей, Н?",
+              "answer": 16,
+              "explanation": "F=ma."
+            },
+            {
+              "id": "physics-diag-mechanics-4",
+              "type": "number",
+              "prompt": "9 Н вправо, 12 Н влево. Модуль равнодействующей, Н?",
+              "answer": 3,
+              "explanation": "12−9."
+            }
+          ]
+        },
+        {
+          "id": "diag-energy",
+          "title": "Работа, энергия, давление",
+          "remedy": "Работа, мощность, энергия, давление",
+          "questions": [
+            {
+              "id": "physics-diag-energy-1",
+              "type": "number",
+              "prompt": "Сила 15 Н вдоль перемещения 2 м. Работа, Дж?",
+              "answer": 30,
+              "explanation": "A=Fs."
+            },
+            {
+              "id": "physics-diag-energy-2",
+              "type": "number",
+              "prompt": "Работа 600 Дж за 20 с. Средняя мощность, Вт?",
+              "answer": 30,
+              "explanation": "P=A/t."
+            },
+            {
+              "id": "physics-diag-energy-3",
+              "type": "number",
+              "prompt": "Масса 2 кг, скорость 3 м/с. Кинетическая энергия, Дж?",
+              "answer": 9,
+              "explanation": "mv²/2."
+            },
+            {
+              "id": "physics-diag-energy-4",
+              "type": "number",
+              "prompt": "Сила 100 Н равномерно действует перпендикулярно площадке 0,5 м². Давление, Па?",
+              "answer": 200,
+              "explanation": "p=F/S."
+            }
+          ]
+        },
+        {
+          "id": "diag-thermal",
+          "title": "Тепловые явления",
+          "remedy": "Фазовые переходы, теплопередача, нагрев",
+          "questions": [
+            {
+              "id": "physics-diag-thermal-1",
+              "type": "choice",
+              "prompt": "При таянии чистого льда при нормальном давлении температура смеси льда и воды?",
+              "options": [
+                "0 °C",
+                "100 °C",
+                "−10 °C",
+                "50 °C"
+              ],
+              "answer": 0,
+              "explanation": "При таянии чистого льда температура постоянна."
+            },
+            {
+              "id": "physics-diag-thermal-2",
+              "type": "choice",
+              "prompt": "Как энергия Солнца передаётся через вакуум?",
+              "options": [
+                "Излучением",
+                "Конвекцией",
+                "Теплопроводностью газа",
+                "Диффузией"
+              ],
+              "answer": 0,
+              "explanation": "Излучение распространяется в вакууме."
+            },
+            {
+              "id": "physics-diag-thermal-3",
+              "type": "number",
+              "prompt": "Нагрев 2 кг воды на 3 °C, c=4200 Дж/(кг·°C), без потерь. Энергия, Дж?",
+              "answer": 25200,
+              "explanation": "Q=cmΔT."
+            },
+            {
+              "id": "physics-diag-thermal-4",
+              "type": "choice",
+              "prompt": "Как меняется средняя кинетическая энергия поступательного движения молекул идеального газа при росте температуры?",
+              "options": [
+                "Растёт",
+                "Уменьшается",
+                "Всегда нулевая",
+                "Не меняется"
+              ],
+              "answer": 0,
+              "explanation": "Средняя энергия пропорциональна абсолютной температуре."
+            }
+          ]
+        },
+        {
+          "id": "diag-electric",
+          "title": "Электричество, волны, оптика",
+          "remedy": "Закон Ома, мощность, период, отражение",
+          "questions": [
+            {
+              "id": "physics-diag-electric-1",
+              "type": "number",
+              "prompt": "Резистор 6 Ом, напряжение 18 В. Ток, А?",
+              "answer": 3,
+              "explanation": "I=U/R."
+            },
+            {
+              "id": "physics-diag-electric-2",
+              "type": "number",
+              "prompt": "U=5 В, I=2 А. Мощность, Вт?",
+              "answer": 10,
+              "explanation": "P=UI."
+            },
+            {
+              "id": "physics-diag-electric-3",
+              "type": "number",
+              "prompt": "Частота 5 Гц. Период, с?",
+              "answer": 0.2,
+              "explanation": "T=1/f."
+            },
+            {
+              "id": "physics-diag-electric-4",
+              "type": "number",
+              "prompt": "Угол падения луча к нормали 35°. Угол отражения к нормали, в градусах?",
+              "answer": 35,
+              "explanation": "Углы равны."
             }
           ]
         }
@@ -1376,6 +1813,293 @@
               ],
               "answer": 0,
               "explanation": "Однородные сказуемые."
+            }
+          ]
+        }
+      ],
+      "diagnosticBlocks": [
+        {
+          "id": "diag-roots",
+          "title": "Правописание корней",
+          "remedy": "Проверяемые, словарные, чередующиеся гласные",
+          "questions": [
+            {
+              "id": "russian-diag-roots-1",
+              "type": "choice",
+              "prompt": "гр...за",
+              "options": [
+                "о",
+                "а",
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Гро́зы."
+            },
+            {
+              "id": "russian-diag-roots-2",
+              "type": "choice",
+              "prompt": "р...стение",
+              "options": [
+                "а",
+                "о",
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Раст/ращ/рос: перед ст пишется а, кроме исключений."
+            },
+            {
+              "id": "russian-diag-roots-3",
+              "type": "choice",
+              "prompt": "с...бака",
+              "options": [
+                "о",
+                "а",
+                "е",
+                "и"
+              ],
+              "answer": 0,
+              "explanation": "Словарное слово."
+            },
+            {
+              "id": "russian-diag-roots-4",
+              "type": "choice",
+              "prompt": "Проверочное слово для первой гласной «вода»?",
+              "options": [
+                "во́ды",
+                "водяно́й",
+                "води́ца",
+                "водопа́д"
+              ],
+              "answer": 0,
+              "explanation": "Во́ды."
+            }
+          ]
+        },
+        {
+          "id": "diag-prefix",
+          "title": "Приставки и разделительные знаки",
+          "remedy": "З/С, ПРЕ/ПРИ, Ь/Ъ",
+          "questions": [
+            {
+              "id": "russian-diag-prefix-1",
+              "type": "choice",
+              "prompt": "бе...шумный",
+              "options": [
+                "с",
+                "з",
+                "ц",
+                "щ"
+              ],
+              "answer": 0,
+              "explanation": "Перед глухим ш пишется с."
+            },
+            {
+              "id": "russian-diag-prefix-2",
+              "type": "choice",
+              "prompt": "пр...близиться",
+              "options": [
+                "и",
+                "е"
+              ],
+              "answer": 0,
+              "explanation": "Приближение."
+            },
+            {
+              "id": "russian-diag-prefix-3",
+              "type": "choice",
+              "prompt": "Нормативное написание?",
+              "options": [
+                "подъезд",
+                "подьезд",
+                "подезд",
+                "подъездь"
+              ],
+              "answer": 0,
+              "explanation": "Ъ после приставки перед е."
+            },
+            {
+              "id": "russian-diag-prefix-4",
+              "type": "choice",
+              "prompt": "Нормативное написание?",
+              "options": [
+                "ночь",
+                "ноч",
+                "ночъ",
+                "ночьь"
+              ],
+              "answer": 0,
+              "explanation": "Ь у существительных 3-го склонения."
+            }
+          ]
+        },
+        {
+          "id": "diag-morphology",
+          "title": "Морфология",
+          "remedy": "Части речи, НЕ, Н/НН и падежи",
+          "questions": [
+            {
+              "id": "russian-diag-morphology-1",
+              "type": "choice",
+              "prompt": "Часть речи «вчера» в «Вчера мы встретились»?",
+              "options": [
+                "Наречие",
+                "Прилагательное",
+                "Существительное",
+                "Союз"
+              ],
+              "answer": 0,
+              "explanation": "Обозначает время действия."
+            },
+            {
+              "id": "russian-diag-morphology-2",
+              "type": "choice",
+              "prompt": "Нормативное написание?",
+              "options": [
+                "не пришёл",
+                "непришёл",
+                "не-пршёл",
+                "непрешёл"
+              ],
+              "answer": 0,
+              "explanation": "Не с глаголом обычно раздельно."
+            },
+            {
+              "id": "russian-diag-morphology-3",
+              "type": "choice",
+              "prompt": "Нормативное написание?",
+              "options": [
+                "деревянный",
+                "деревяный",
+                "деревяннный",
+                "деревяныйй"
+              ],
+              "answer": 0,
+              "explanation": "Исключение с НН."
+            },
+            {
+              "id": "russian-diag-morphology-4",
+              "type": "choice",
+              "prompt": "Согласно ...",
+              "options": [
+                "расписанию",
+                "расписания",
+                "расписанием",
+                "расписание"
+              ],
+              "answer": 0,
+              "explanation": "Дательный падеж."
+            }
+          ]
+        },
+        {
+          "id": "diag-syntax",
+          "title": "Синтаксис и пунктуация",
+          "remedy": "Основы предложения, однородные члены, придаточные",
+          "questions": [
+            {
+              "id": "russian-diag-syntax-1",
+              "type": "choice",
+              "prompt": "Основа: «В комнате горела лампа».",
+              "options": [
+                "лампа горела",
+                "в комнате",
+                "горела в комнате",
+                "комнате лампа"
+              ],
+              "answer": 0,
+              "explanation": "Подлежащее и сказуемое."
+            },
+            {
+              "id": "russian-diag-syntax-2",
+              "type": "choice",
+              "prompt": "Где запятая: «Я заметил что свет погас»?",
+              "options": [
+                "Перед что",
+                "После что",
+                "После свет",
+                "Не нужна"
+              ],
+              "answer": 0,
+              "explanation": "Граница главного и придаточного."
+            },
+            {
+              "id": "russian-diag-syntax-3",
+              "type": "number",
+              "prompt": "Сколько основ: «Солнце село, и стало холодно»?",
+              "answer": 2,
+              "explanation": "Солнце село; стало холодно."
+            },
+            {
+              "id": "russian-diag-syntax-4",
+              "type": "choice",
+              "prompt": "Запятая перед «и»: «Она читала и записывала»?",
+              "options": [
+                "Нет",
+                "Да"
+              ],
+              "answer": 0,
+              "explanation": "Однородные сказуемые."
+            }
+          ]
+        },
+        {
+          "id": "diag-speech",
+          "title": "Лексика и нормы",
+          "remedy": "Сочетаемость, формы слов, антонимы, паронимы",
+          "questions": [
+            {
+              "id": "russian-diag-speech-1",
+              "type": "choice",
+              "prompt": "Нормативное сочетание?",
+              "options": [
+                "оплатить проезд",
+                "оплатить за проезд",
+                "уплатить проезд",
+                "оплатить о проезде"
+              ],
+              "answer": 0,
+              "explanation": "Оплатить что? проезд."
+            },
+            {
+              "id": "russian-diag-speech-2",
+              "type": "choice",
+              "prompt": "Нормативная форма?",
+              "options": [
+                "их документы",
+                "ихние документы",
+                "ихный документ",
+                "ихняя папка"
+              ],
+              "answer": 0,
+              "explanation": "Их неизменяемо."
+            },
+            {
+              "id": "russian-diag-speech-3",
+              "type": "choice",
+              "prompt": "Антоним к «расширять»?",
+              "options": [
+                "сужать",
+                "увеличивать",
+                "удлинять",
+                "добавлять"
+              ],
+              "answer": 0,
+              "explanation": "Сужать."
+            },
+            {
+              "id": "russian-diag-speech-4",
+              "type": "choice",
+              "prompt": "Получатель письма?",
+              "options": [
+                "адресат",
+                "адресант",
+                "отправитель",
+                "редактор"
+              ],
+              "answer": 0,
+              "explanation": "Адресат получает письмо."
             }
           ]
         }
@@ -1979,6 +2703,301 @@
             }
           ]
         }
+      ],
+      "diagnosticBlocks": [
+        {
+          "id": "diag-a1",
+          "title": "A1 · основы предложения",
+          "remedy": "To be, артикли, множественное число",
+          "questions": [
+            {
+              "id": "english-diag-a1-1",
+              "type": "choice",
+              "prompt": "We ___ at home.",
+              "options": [
+                "are",
+                "am",
+                "is"
+              ],
+              "answer": 0,
+              "explanation": "We are."
+            },
+            {
+              "id": "english-diag-a1-2",
+              "type": "choice",
+              "prompt": "Choose the question.",
+              "options": [
+                "Is she ready?",
+                "She is ready?",
+                "Does she is ready?"
+              ],
+              "answer": 0,
+              "explanation": "Is before she."
+            },
+            {
+              "id": "english-diag-a1-3",
+              "type": "choice",
+              "prompt": "This is ___ apple.",
+              "options": [
+                "an",
+                "a",
+                "many",
+                "two"
+              ],
+              "answer": 0,
+              "explanation": "An before a vowel sound."
+            },
+            {
+              "id": "english-diag-a1-4",
+              "type": "choice",
+              "prompt": "One book, two ___.",
+              "options": [
+                "books",
+                "book",
+                "bookes",
+                "book's"
+              ],
+              "answer": 0,
+              "explanation": "Regular plural -s."
+            }
+          ]
+        },
+        {
+          "id": "diag-a2",
+          "title": "A1–A2 · времена и вопросы",
+          "remedy": "Present Simple, Past Simple, будущее, вопросы",
+          "questions": [
+            {
+              "id": "english-diag-a2-1",
+              "type": "choice",
+              "prompt": "He ___ to work every day.",
+              "options": [
+                "goes",
+                "go",
+                "going",
+                "gone"
+              ],
+              "answer": 0,
+              "explanation": "Third person singular."
+            },
+            {
+              "id": "english-diag-a2-2",
+              "type": "choice",
+              "prompt": "We ___ the film yesterday.",
+              "options": [
+                "watched",
+                "watch",
+                "watching",
+                "watches"
+              ],
+              "answer": 0,
+              "explanation": "Past Simple."
+            },
+            {
+              "id": "english-diag-a2-3",
+              "type": "choice",
+              "prompt": "Look at those clouds! It ___ rain.",
+              "options": [
+                "is going to",
+                "has",
+                "did",
+                "was"
+              ],
+              "answer": 0,
+              "explanation": "Be going to: evidence-based prediction."
+            },
+            {
+              "id": "english-diag-a2-4",
+              "type": "choice",
+              "prompt": "Where ___ you live?",
+              "options": [
+                "do",
+                "does",
+                "is",
+                "has"
+              ],
+              "answer": 0,
+              "explanation": "Do + you."
+            }
+          ]
+        },
+        {
+          "id": "diag-b1",
+          "title": "B1 · грамматика",
+          "remedy": "Perfect, Continuous, модальность, условие",
+          "questions": [
+            {
+              "id": "english-diag-b1-1",
+              "type": "choice",
+              "prompt": "She has worked here ___ three years.",
+              "options": [
+                "for",
+                "since",
+                "at",
+                "by"
+              ],
+              "answer": 0,
+              "explanation": "For + duration."
+            },
+            {
+              "id": "english-diag-b1-2",
+              "type": "choice",
+              "prompt": "I ___ dinner when the phone rang.",
+              "options": [
+                "was cooking",
+                "cook",
+                "am cooking",
+                "have cooked"
+              ],
+              "answer": 0,
+              "explanation": "Past Continuous."
+            },
+            {
+              "id": "english-diag-b1-3",
+              "type": "choice",
+              "prompt": "You ___ wear a seat belt. It is required by law.",
+              "options": [
+                "must",
+                "may",
+                "might",
+                "could"
+              ],
+              "answer": 0,
+              "explanation": "Obligation."
+            },
+            {
+              "id": "english-diag-b1-4",
+              "type": "choice",
+              "prompt": "If it rains tomorrow, we ___ at home.",
+              "options": [
+                "will stay",
+                "stayed",
+                "would have stayed",
+                "had stayed"
+              ],
+              "answer": 0,
+              "explanation": "First conditional."
+            }
+          ]
+        },
+        {
+          "id": "diag-reading",
+          "title": "Чтение и понимание",
+          "remedy": "Причина, время, контраст, смысл",
+          "questions": [
+            {
+              "id": "english-diag-reading-1",
+              "type": "choice",
+              "prompt": "Nina takes a bus because her car is being repaired. Why?",
+              "options": [
+                "Her car is being repaired.",
+                "She misses the train.",
+                "She works on the bus.",
+                "She bought a new car."
+              ],
+              "answer": 0,
+              "explanation": "Because introduces the reason."
+            },
+            {
+              "id": "english-diag-reading-2",
+              "type": "choice",
+              "prompt": "The meeting was moved from Monday to Thursday. When is it now?",
+              "options": [
+                "Thursday",
+                "Monday",
+                "Tuesday",
+                "Friday"
+              ],
+              "answer": 0,
+              "explanation": "Moved to Thursday."
+            },
+            {
+              "id": "english-diag-reading-3",
+              "type": "choice",
+              "prompt": "Leo expected the task to be easy, but it took all afternoon. What surprised him?",
+              "options": [
+                "It took longer than expected.",
+                "It was cancelled.",
+                "He finished before lunch.",
+                "It was not his task."
+              ],
+              "answer": 0,
+              "explanation": "But signals contrast."
+            },
+            {
+              "id": "english-diag-reading-4",
+              "type": "choice",
+              "prompt": "Although the device is expensive, it uses less energy. What is its advantage?",
+              "options": [
+                "Lower energy use",
+                "Lower purchase price",
+                "Larger size",
+                "Faster delivery"
+              ],
+              "answer": 0,
+              "explanation": "Uses less energy."
+            }
+          ]
+        },
+        {
+          "id": "diag-b2",
+          "title": "B2 и IT · предварительная проверка",
+          "remedy": "Пассив, условные конструкции, документация",
+          "questions": [
+            {
+              "id": "english-diag-b2-1",
+              "type": "choice",
+              "prompt": "The file has been ___ successfully.",
+              "options": [
+                "saved",
+                "save",
+                "saving",
+                "saves"
+              ],
+              "answer": 0,
+              "explanation": "Present perfect passive."
+            },
+            {
+              "id": "english-diag-b2-2",
+              "type": "choice",
+              "prompt": "If I had known, I ___ earlier.",
+              "options": [
+                "would have called",
+                "will call",
+                "call",
+                "would call yesterday"
+              ],
+              "answer": 0,
+              "explanation": "Third conditional."
+            },
+            {
+              "id": "english-diag-b2-3",
+              "type": "choice",
+              "prompt": "The update is optional. What does optional mean?",
+              "options": [
+                "Not required",
+                "Always required",
+                "Unavailable",
+                "Already deleted"
+              ],
+              "answer": 0,
+              "explanation": "Not compulsory."
+            },
+            {
+              "id": "english-diag-b2-4",
+              "type": "choice",
+              "prompt": "The application failed to connect because the server was unavailable. What caused the failure?",
+              "options": [
+                "The server was unavailable.",
+                "The application updated.",
+                "The file was saved.",
+                "The password was changed."
+              ],
+              "answer": 0,
+              "explanation": "Because marks the cause."
+            }
+          ]
+        }
       ]
     },
     {
@@ -2504,6 +3523,202 @@
             }
           ]
         }
+      ],
+      "diagnosticBlocks": [
+        {
+          "id": "diag-basics",
+          "title": "Чтение кода и типы",
+          "remedy": "Присваивание, типы, арифметика",
+          "questions": [
+            {
+              "id": "python-diag-basics-1",
+              "type": "number",
+              "prompt": "Что выведет x=4; x=x+3; print(x)?",
+              "answer": 7,
+              "explanation": "x получает 7."
+            },
+            {
+              "id": "python-diag-basics-2",
+              "type": "choice",
+              "prompt": "Тип значения 4.0?",
+              "options": [
+                "float",
+                "int",
+                "str",
+                "bool"
+              ],
+              "answer": 0,
+              "explanation": "Десятичная точка."
+            },
+            {
+              "id": "python-diag-basics-3",
+              "type": "choice",
+              "prompt": "Что выведет print('4'+'5')?",
+              "options": [
+                "45",
+                "9",
+                "20",
+                "Ошибка"
+              ],
+              "answer": 0,
+              "explanation": "Конкатенация."
+            },
+            {
+              "id": "python-diag-basics-4",
+              "type": "number",
+              "prompt": "Что выведет print(19 % 4)?",
+              "answer": 3,
+              "explanation": "19=4×4+3."
+            }
+          ]
+        },
+        {
+          "id": "diag-branches",
+          "title": "Условия и циклы",
+          "remedy": "Булевы операции, range, остаток",
+          "questions": [
+            {
+              "id": "python-diag-branches-1",
+              "type": "choice",
+              "prompt": "print(7 > 2 and 3 == 4)",
+              "options": [
+                "False",
+                "True",
+                "7",
+                "4"
+              ],
+              "answer": 0,
+              "explanation": "Второе условие ложно."
+            },
+            {
+              "id": "python-diag-branches-2",
+              "type": "choice",
+              "prompt": "print(list(range(3)))",
+              "options": [
+                "[0, 1, 2]",
+                "[1, 2, 3]",
+                "[0, 1, 2, 3]",
+                "[3]"
+              ],
+              "answer": 0,
+              "explanation": "Конечная граница исключается."
+            },
+            {
+              "id": "python-diag-branches-3",
+              "type": "number",
+              "prompt": "Сколько раз выполнится тело for i in range(2, 6), без break?",
+              "answer": 4,
+              "explanation": "2,3,4,5."
+            },
+            {
+              "id": "python-diag-branches-4",
+              "type": "choice",
+              "prompt": "Условие делимости n на 3?",
+              "options": [
+                "n % 3 == 0",
+                "n / 3 == 0",
+                "n == 3",
+                "n % 3 == 1"
+              ],
+              "answer": 0,
+              "explanation": "Остаток ноль."
+            }
+          ]
+        },
+        {
+          "id": "diag-collections",
+          "title": "Коллекции и функции",
+          "remedy": "Индекс, длина, словарь, return",
+          "questions": [
+            {
+              "id": "python-diag-collections-1",
+              "type": "number",
+              "prompt": "print([8, 5, 2][1])",
+              "answer": 5,
+              "explanation": "Индексация с нуля."
+            },
+            {
+              "id": "python-diag-collections-2",
+              "type": "number",
+              "prompt": "print(len('atlas'))",
+              "answer": 5,
+              "explanation": "Пять символов."
+            },
+            {
+              "id": "python-diag-collections-3",
+              "type": "number",
+              "prompt": "print({'a': 3, 'b': 7}['b'])",
+              "answer": 7,
+              "explanation": "Ключ b."
+            },
+            {
+              "id": "python-diag-collections-4",
+              "type": "number",
+              "prompt": "Что выведет программа?\ndef f(x):\n    return x * 2\nprint(f(6))",
+              "answer": 12,
+              "explanation": "Удвоенное значение."
+            }
+          ]
+        },
+        {
+          "id": "diag-debug",
+          "title": "Ошибки и тестирование",
+          "remedy": "Типы ошибок, input, граничные случаи",
+          "questions": [
+            {
+              "id": "python-diag-debug-1",
+              "type": "choice",
+              "prompt": "Тип ошибки int('abc')?",
+              "options": [
+                "ValueError",
+                "NameError",
+                "ZeroDivisionError",
+                "SyntaxError"
+              ],
+              "answer": 0,
+              "explanation": "Строка не представляет целое."
+            },
+            {
+              "id": "python-diag-debug-2",
+              "type": "choice",
+              "prompt": "Что вернёт input(), если введено 42?",
+              "options": [
+                "Строку '42'",
+                "Число 42",
+                "Вещественное 42.0",
+                "True"
+              ],
+              "answer": 0,
+              "explanation": "input возвращает str."
+            },
+            {
+              "id": "python-diag-debug-3",
+              "type": "choice",
+              "prompt": "Какой вход проверяет исключительную ситуацию при делении a/b?",
+              "options": [
+                "b=0",
+                "b=1",
+                "b=2",
+                "b=3"
+              ],
+              "answer": 0,
+              "explanation": "Нулевой делитель."
+            },
+            {
+              "id": "python-diag-debug-4",
+              "type": "choice",
+              "prompt": "Что делает return в функции?",
+              "options": [
+                "Завершает вызов и возвращает значение",
+                "Обязательно печатает результат",
+                "Запускает цикл",
+                "Создаёт файл"
+              ],
+              "answer": 0,
+              "explanation": "Возвращает управление вызывающему коду."
+            }
+          ]
+        }
       ]
     },
     {
@@ -3003,6 +4218,210 @@
               ],
               "answer": 0,
               "explanation": "Определяет завершение."
+            }
+          ]
+        }
+      ],
+      "diagnosticBlocks": [
+        {
+          "id": "diag-representation",
+          "title": "Данные и системы счисления",
+          "remedy": "Биты, байты, разряды",
+          "questions": [
+            {
+              "id": "cs-diag-representation-1",
+              "type": "number",
+              "prompt": "10101₂ в десятичной системе?",
+              "answer": 21,
+              "explanation": "16+4+1."
+            },
+            {
+              "id": "cs-diag-representation-2",
+              "type": "number",
+              "prompt": "Бит в 5 байтах?",
+              "answer": 40,
+              "explanation": "5×8."
+            },
+            {
+              "id": "cs-diag-representation-3",
+              "type": "number",
+              "prompt": "Комбинаций у 7 бит?",
+              "answer": 128,
+              "explanation": "2⁷."
+            },
+            {
+              "id": "cs-diag-representation-4",
+              "type": "number",
+              "prompt": "Максимальное беззнаковое число из 8 бит?",
+              "answer": 255,
+              "explanation": "2⁸−1."
+            }
+          ]
+        },
+        {
+          "id": "diag-logic",
+          "title": "Логика и алгоритмы",
+          "remedy": "Логические операции и граничные случаи",
+          "questions": [
+            {
+              "id": "cs-diag-logic-1",
+              "type": "choice",
+              "prompt": "NOT (TRUE AND FALSE)?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "NOT FALSE."
+            },
+            {
+              "id": "cs-diag-logic-2",
+              "type": "choice",
+              "prompt": "TRUE AND (FALSE OR TRUE)?",
+              "options": [
+                "TRUE",
+                "FALSE"
+              ],
+              "answer": 0,
+              "explanation": "TRUE AND TRUE."
+            },
+            {
+              "id": "cs-diag-logic-3",
+              "type": "number",
+              "prompt": "Сколько сравнений при поиске максимума 10 чисел, начиная с первого?",
+              "answer": 9,
+              "explanation": "С оставшимися 9."
+            },
+            {
+              "id": "cs-diag-logic-4",
+              "type": "choice",
+              "prompt": "Какой тест проверяет отсутствие элементов?",
+              "options": [
+                "Пустой список",
+                "Список из 20 чисел",
+                "Список из одного числа",
+                "Список из двух чисел"
+              ],
+              "answer": 0,
+              "explanation": "Пустой список не имеет элементов."
+            }
+          ]
+        },
+        {
+          "id": "diag-systems",
+          "title": "Компьютер и ОС",
+          "remedy": "Процессор, память, процессы, пути",
+          "questions": [
+            {
+              "id": "cs-diag-systems-1",
+              "type": "choice",
+              "prompt": "Что делает CPU?",
+              "options": [
+                "Выполняет инструкции",
+                "Хранит файлы после отключения питания",
+                "Назначает доменные имена",
+                "Заменяет операционную систему"
+              ],
+              "answer": 0,
+              "explanation": "Исполняет инструкции."
+            },
+            {
+              "id": "cs-diag-systems-2",
+              "type": "choice",
+              "prompt": "Какая память обычно энергозависима?",
+              "options": [
+                "RAM",
+                "SSD",
+                "HDD",
+                "Флеш-память"
+              ],
+              "answer": 0,
+              "explanation": "Обычная RAM теряет содержимое."
+            },
+            {
+              "id": "cs-diag-systems-3",
+              "type": "choice",
+              "prompt": "Что такое процесс в ОС?",
+              "options": [
+                "Выполняющийся экземпляр программы",
+                "Только исходный код",
+                "Пароль",
+                "Сетевая карта"
+              ],
+              "answer": 0,
+              "explanation": "Имеет состояние и ресурсы."
+            },
+            {
+              "id": "cs-diag-systems-4",
+              "type": "choice",
+              "prompt": "Что означает относительный путь к файлу?",
+              "options": [
+                "Путь относительно каталога или указанной базы",
+                "Всегда путь от корня диска",
+                "IP-адрес",
+                "Хеш файла"
+              ],
+              "answer": 0,
+              "explanation": "Зависит от базы."
+            }
+          ]
+        },
+        {
+          "id": "diag-net",
+          "title": "Сети, веб, Git",
+          "remedy": "DNS, HTTP, HTTPS, версии",
+          "questions": [
+            {
+              "id": "cs-diag-net-1",
+              "type": "choice",
+              "prompt": "Назначение DNS?",
+              "options": [
+                "Разрешение доменных имён",
+                "Хранение версий кода",
+                "Выполнение Python",
+                "Создание интерфейсов"
+              ],
+              "answer": 0,
+              "explanation": "Имена связываются с сетевыми записями."
+            },
+            {
+              "id": "cs-diag-net-2",
+              "type": "choice",
+              "prompt": "HTTP 200?",
+              "options": [
+                "Запрос успешно обработан",
+                "Ресурс не найден",
+                "Ошибка сервера",
+                "Доступ запрещён"
+              ],
+              "answer": 0,
+              "explanation": "200 OK."
+            },
+            {
+              "id": "cs-diag-net-3",
+              "type": "choice",
+              "prompt": "Что добавляет HTTPS к HTTP?",
+              "options": [
+                "Защищённое TLS-соединение",
+                "Резервное копирование",
+                "Бесплатный доступ",
+                "Сжатие всех файлов"
+              ],
+              "answer": 0,
+              "explanation": "TLS."
+            },
+            {
+              "id": "cs-diag-net-4",
+              "type": "choice",
+              "prompt": "Назначение Git?",
+              "options": [
+                "Управление версиями",
+                "Выполнение SQL",
+                "Замена ОС",
+                "Подключение сети"
+              ],
+              "answer": 0,
+              "explanation": "История изменений."
             }
           ]
         }

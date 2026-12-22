@@ -1,3 +1,4 @@
+import {diagnosticStage,pendingDiagnostic} from "./diagnostics.js";
 // Mastery policy. Practice and certification are separate, and old results remain intact.
 import {latest} from "./core.js";
 export const DAY=86400000;
@@ -6,7 +7,7 @@ export function parseStage(id){
  return m?{id:m[1],stage:m[2]}:{id,stage:"practice"};
 }
 export function questionSet(c,id){
- if(id==="diagnostic")return c.diagnostic;
+ const diagnostic=diagnosticStage(c,id);if(diagnostic)return diagnostic.questions;
  const p=parseStage(id),l=c.lessons.find(x=>x.id===p.id);
  return p.stage==="practice"?l?.questions:l?.[p.stage];
 }
@@ -27,7 +28,7 @@ export function evidence(s,c,l,now=Date.now()){
  return {practice,control,retention,written,approved,practiced,controlled,retained,ready,closed:ready&&approved,dueAt,phase,hasChecks};
 }
 export function access(s,c,l,stage="practice",now=Date.now()){
- if(!latest(s,c.id,"diagnostic"))return {ok:false,reason:"Сначала пройди входную диагностику."};
+ if(pendingDiagnostic(s,c))return {ok:false,reason:"Сначала пройди все блоки входной диагностики этого предмета."};
  const i=c.lessons.findIndex(x=>x.id===l.id);
  if(i<0)return {ok:false,reason:"Урок не найден."};
  for(let j=0;j<i;j++){
@@ -44,7 +45,7 @@ export function access(s,c,l,stage="practice",now=Date.now()){
  return {ok:true};
 }
 export function stepFor(s,c,now=Date.now()){
- if(!latest(s,c.id,"diagnostic"))return {id:"diagnostic",label:"Входная диагностика"};
+ const pending=pendingDiagnostic(s,c);if(pending)return {id:pending.id,label:"Диагностика · "+pending.title};
  for(const l of c.lessons){
   const e=evidence(s,c,l,now);
   if(e.ready)continue;

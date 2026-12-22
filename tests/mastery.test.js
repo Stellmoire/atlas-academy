@@ -9,7 +9,7 @@ function attempt(s,id,at,pass=true){
  const qs=questionSet(c,id),a=pass?Object.fromEntries(qs.map(q=>[q.id,q.type==="number"?String(q.answer):q.answer])):{};
  s.attempts.push({id:"a"+s.attempts.length,course:c.id,lesson:id,at,seconds:10,...grade(qs,a)});
 }
-function prepared(){const s=blank();attempt(s,"diagnostic",t);attempt(s,l.id,t+1);s.homework[key]="Моё решение";return s}
+function prepared(){const s=blank();attempt(s,"diagnostic",t);for(const b of c.diagnosticBlocks)attempt(s,b.id,t);attempt(s,l.id,t+1);s.homework[key]="Моё решение";return s}
 function completed(){const s=prepared();attempt(s,l.id+"~control",t+2);attempt(s,l.id+"~retention",t+2+DAY);return s}
 function feedback(s,status="accepted"){return {format:"atlas-teacher-review",version:1,reviews:[{course:c.id,lesson:l.id,response:s.homework[key],status,feedback:"Проверено"}]}}
 test("144 additional questions, distinct IDs, correct keys",()=>{
@@ -19,7 +19,7 @@ test("144 additional questions, distinct IDs, correct keys",()=>{
  }assert.equal(count,144);
 });
 test("diagnostic and previous topics cannot be skipped",()=>{
- const s=blank();assert.equal(access(s,c,l).ok,false);attempt(s,"diagnostic",t,false);
+ const s=blank();assert.equal(access(s,c,l).ok,false);attempt(s,"diagnostic",t,false);assert.equal(access(s,c,l).ok,false);for(const b of c.diagnosticBlocks)attempt(s,b.id,t,false);
  assert.equal(access(s,c,l).ok,true);assert.equal(access(s,c,c.lessons[1]).ok,false);
  assert.equal(access(s,c,l,"control").ok,false);
 });
@@ -54,7 +54,7 @@ test("early retention does not certify; wrong control forces practice",()=>{
  assert.equal(stepFor(s,c,t+DAY+5).id,l.id);assert.equal(access(s,c,l,"control",t+DAY+5).ok,false);
 });
 test("stage attempts survive backup and legacy lessons preserve checks",()=>{
- const s=completed(),r=validateState(JSON.parse(JSON.stringify(s)),courses);assert.equal(r.attempts.length,4);
+ const s=completed(),r=validateState(JSON.parse(JSON.stringify(s)),courses);assert.equal(r.attempts.length,4+c.diagnosticBlocks.length);
  assert.equal(evidence(r,c,l,t+DAY+3).ready,true);
  const legacy=structuredClone(c);for(const l of legacy.lessons){delete l.control;delete l.retention}
  assert.equal(mergeCourses(courses,[legacy])[0].lessons[0].control.length,4);

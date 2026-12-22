@@ -1,3 +1,4 @@
+import {diagnosticStage} from "./diagnostics.js";
 import {shiftPlan,validateShift} from "./schedule.js";
 export const FORMAT="atlas-courses",VERSION=1,MAX_ATTEMPTS=5000;
 const validId=x=>typeof x==="string"&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(x);
@@ -22,8 +23,14 @@ export function validatePack(p){
    }
   };
   questions(c.diagnostic);
+  if(c.diagnosticBlocks!==undefined){
+   require(Array.isArray(c.diagnosticBlocks)&&c.diagnosticBlocks.length<=40,"Некорректные блоки диагностики");
+   for(const b of c.diagnosticBlocks){
+    require(b&&validId(b.id)&&b.id.startsWith("diag-")&&!lessonIds.has(b.id)&&str(b.title,200)&&str(b.remedy,500),"Некорректный блок диагностики");lessonIds.add(b.id);questions(b.questions);
+   }
+  }
   for(const l of c.lessons){
-   require(validId(l.id)&&!lessonIds.has(l.id)&&str(l.title,200)&&str(l.theory)&&str(l.example)&&str(l.homework)&&Number.isInteger(l.minutes)&&l.minutes>=5&&l.minutes<=180,"Некорректный урок");lessonIds.add(l.id);questions(l.questions);if(l.control!==undefined||l.retention!==undefined){questions(l.control);questions(l.retention);}
+   require(validId(l.id)&&l.id!=="diagnostic"&&!l.id.startsWith("diag-")&&!lessonIds.has(l.id)&&str(l.title,200)&&str(l.theory)&&str(l.example)&&str(l.homework)&&Number.isInteger(l.minutes)&&l.minutes>=5&&l.minutes<=180,"Некорректный урок");lessonIds.add(l.id);questions(l.questions);if(l.control!==undefined||l.retention!==undefined){questions(l.control);questions(l.retention);}
   }
  }
  return p;
@@ -31,6 +38,8 @@ export function validatePack(p){
 export function normalizeNumber(value){
  if(typeof value!=="string"&&typeof value!=="number")return NaN;
  const s=String(value).trim().replace(/−/g,"-").replace(",",".");
+ const fraction=/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(s);
+ if(fraction){const a=Number(fraction[1]),b=Number(fraction[2]);return Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&b!==0?a/b:NaN;}
  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))return NaN;
  return Number(s);
 }
@@ -43,7 +52,7 @@ export function grade(questions,answers){
  const correct=details.filter(d=>d.correct).length,total=questions.length;
  return {correct,total,percent:Math.round(100*correct/total),details};
 }
-export function blank(){return {version:1,attempts:[],drafts:{},notes:{},homework:{},imported:[],weeklyMinutes:840,studyDays:6,teacherReviews:{},scheduleMode:"shift",shiftAnchor:"",shiftMinutes:150}}
+export function blank(){return {version:1,attempts:[],drafts:{},notes:{},homework:{},imported:[],weeklyMinutes:840,studyDays:6,teacherReviews:{},diagnosticFlags:{},scheduleMode:"shift",shiftAnchor:"",shiftMinutes:150}}
 export function latest(s,cid,lid){return s.attempts.filter(x=>x.course===cid&&x.lesson===lid).at(-1)}
 export function best(s,cid,lid){return Math.max(0,...s.attempts.filter(x=>x.course===cid&&x.lesson===lid).map(x=>x.percent))}
 export function mastered(s,cid,lid){return best(s,cid,lid)>=80}
@@ -87,7 +96,9 @@ export function mergeCourses(base,imported){
     lessons.set(l.id,{...prev,...l});
    }else lessons.set(l.id,l);
   }
-  map.set(c.id,{...old,roadmap:[...new Set([...old.roadmap,...c.roadmap])],lessons:[...lessons.values()]});
+  const blocks=new Map((old.diagnosticBlocks||[]).map(b=>[b.id,b]));
+  for(const b of c.diagnosticBlocks||[]){if(blocks.has(b.id)&&JSON.stringify(blocks.get(b.id))!==JSON.stringify(b))conflict();blocks.set(b.id,b)}
+  map.set(c.id,{...old,...(blocks.size?{diagnosticBlocks:[...blocks.values()]}:{}),roadmap:[...new Set([...old.roadmap,...c.roadmap])],lessons:[...lessons.values()]});
  }
  const out=[...map.values()];
  validatePack({format:FORMAT,version:VERSION,courses:out});
@@ -97,7 +108,7 @@ export function validateState(s,base){
  require(s?.version===1&&Array.isArray(s.attempts)&&s.attempts.length<=MAX_ATTEMPTS&&Array.isArray(s.imported),"Некорректная копия");
  if(s.imported.length)validatePack({format:FORMAT,version:1,courses:s.imported});
  const courses=mergeCourses(base,s.imported);
- const get=(cid,lid)=>{const c=courses.find(x=>x.id===cid);if(lid==="diagnostic")return c?.diagnostic;const [id,stage,...rest]=lid.split("~");const l=c?.lessons.find(x=>x.id===id);return rest.length?undefined:stage==="control"?l?.control:stage==="retention"?l?.retention:stage===undefined?l?.questions:undefined};
+ const get=(cid,lid)=>{const c=courses.find(x=>x.id===cid);if(!c||typeof lid!=="string")return undefined;const diagnostic=diagnosticStage(c,lid);if(diagnostic)return diagnostic.questions;const [id,stage,...rest]=lid.split("~");const l=c?.lessons.find(x=>x.id===id);return rest.length?undefined:stage==="control"?l?.control:stage==="retention"?l?.retention:stage===undefined?l?.questions:undefined};
  const ids=new Set();
  for(const a of s.attempts){
   require(typeof a.id==="string"&&!ids.has(a.id)&&Number.isFinite(a.at)&&a.at>0&&Number.isFinite(a.seconds)&&a.seconds>=0,"Некорректная попытка");ids.add(a.id);
@@ -105,6 +116,7 @@ export function validateState(s,base){
   require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200))),"Некорректные ответы попытки");
   const answers=Object.fromEntries(a.details.map(x=>[x.id,x.answer]));
   Object.assign(a,grade(qs,answers));
+  if(a.guessIds!==undefined)require(diagnosticStage(courses.find(c=>c.id===a.course),a.lesson)&&Array.isArray(a.guessIds)&&new Set(a.guessIds).size===a.guessIds.length&&a.guessIds.every(id=>a.details.some(d=>d.id===id&&d.answer!==null)),"Некорректные отметки уверенности");
  }
  for(const k of ["drafts","notes","homework"])require(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])&&Object.keys(s[k]).length<=10000,"Некорректные записи");
  for(const k of ["notes","homework"])for(const [key,value] of Object.entries(s[k]))require(key.includes("/")&&typeof value==="string"&&value.length<=20000,"Некорректная запись");
@@ -115,6 +127,12 @@ export function validateState(s,base){
    const q=qs.find(x=>x.id===qid);
    require(q&&(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200),"Некорректный ответ черновика");
   }
+ }
+ s.diagnosticFlags??={};
+ require(s.diagnosticFlags&&typeof s.diagnosticFlags==="object"&&!Array.isArray(s.diagnosticFlags)&&Object.keys(s.diagnosticFlags).length<=10000,"Некорректные отметки диагностики");
+ for(const [key,flags] of Object.entries(s.diagnosticFlags)){
+  const [cid,lid,...rest]=key.split("/"),c=courses.find(x=>x.id===cid),block=c&&diagnosticStage(c,lid);
+  require(!rest.length&&block&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>block.questions.some(q=>q.id===id)),"Некорректные отметки диагностики");
  }
  s.teacherReviews??={};
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
