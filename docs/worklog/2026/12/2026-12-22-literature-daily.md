@@ -1,8 +1,8 @@
 # Ежедневное чтение
 Схема: 2
 Компоненты: ATLAS Literature, daily log, PWA
-Приёмка: pending
-PR: pending
+Приёмка: local PASS; CI exact-head pending
+PR: #6
 Связанные issues: #5
 Связанные записи: 2026-12-22-literature-texts
 
@@ -16,3 +16,4 @@ PR: pending
 | Step | Описание | Проверки |
 | --- | --- | --- |
 | C01 | Дневной план и журнал | 52/52, Playwright PASS |
+| C02 | Фиксация PR и результатов | docs-only, повтор exact-head CI |
