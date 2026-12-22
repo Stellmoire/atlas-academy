@@ -1,6 +1,7 @@
 // Original public-domain text: A. S. Pushkin, 1834. Source: ilibrary.ru, edition credited to RVB.
 // Editorial footnotes and website markup omitted; paragraph boundaries and epigraphs retained.
 import {makeTask} from "./literature.js";
+import {chapterGlossary} from "./literature-glossary.js";
 export const texts = {
   "pushkin-queen-spades-1": {
     "author": "Александр Пушкин",
@@ -59,5 +60,5 @@ export function bundledText(c){
 export function readyTask(c,options={}){
  const record=bundledText(c);
  if(!record)throw Error("Для этой главы пока нет встроенного текста");
- return makeTask(c,{...options,text:record.text});
+ return makeTask(c,{...options,text:record.text,glossary:chapterGlossary(c.id)});
 }
