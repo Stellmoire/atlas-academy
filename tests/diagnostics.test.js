@@ -54,6 +54,6 @@ test("numeric fractions accepted, invalid expressions rejected",()=>{
  assert.ok(Number.isNaN(normalizeNumber("1/0")));assert.ok(Number.isNaN(normalizeNumber("1+2")));
 });
 test("offline update includes diagnostic module and fresh cache",()=>{
- const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");assert.match(sw,/atlas-alpha04-v1/);assert.match(sw,/diagnostics\.js/);assert.match(sw,/cache:"reload"/);
+ const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");assert.match(sw,/atlas-alpha05-v2/);assert.match(sw,/diagnostics\.js/);assert.match(sw,/cache:"reload"/);
 });
 
