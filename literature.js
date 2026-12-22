@@ -50,11 +50,19 @@ function checkDefinition(c){
  fail(c&&id(c.id)&&str(c.author,200)&&str(c.book,200)&&str(c.chapter,200),"Некорректная книга или глава");
  fail(Array.isArray(c.questions)&&c.questions.length<=20&&c.questions.every(q=>str(q,3000)),"Допустимо до 20 непустых вопросов");
 }
-export function makeTask(c,{text="",mode="Immersion",wpm=250}={}){
+export function makeTask(c,{text="",mode="Immersion",wpm=250,glossary=[]}={}){
  checkDefinition(c);
  fail(c.questions.length>0,"Сначала добавь вопросы");
  fail(str(text,500000,true)&&["Focus","Immersion"].includes(mode)&&integer(wpm,200,550)&&wpm%25===0,"Некорректный текст или режим чтения");
  const task={format:"focus-lab",version:1,id:"atlas-lit-"+c.id,title:(c.book+" · "+c.chapter).slice(0,200),text,genre:"fiction",recallPolicy:"none",reading:{mode,wpm,autoBreaks:false},questions:c.questions.map((prompt,i)=>({id:"q"+(i+1),type:"open",prompt}))};
+ fail(Array.isArray(glossary)&&glossary.length<=200,"Некорректный словарь");
+ if(glossary.length){
+  const seen=new Set();
+  task.glossary=glossary.map(e=>{
+   fail(e&&str(e.term,200)&&str(e.label,200)&&str(e.definition,1000)&&!seen.has(e.term.toLowerCase()),"Некорректная статья словаря");
+   seen.add(e.term.toLowerCase());return {term:e.term,label:e.label,definition:e.definition};
+  });
+ }
  fail(new TextEncoder().encode(JSON.stringify(task,null,2)).length<=2*1024*1024,"Задание превышает лимит FOCUS 2 МБ");
  return task;
 }
