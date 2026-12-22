@@ -5,3 +5,5 @@
 .confidence{font-size:14px;color:var(--muted);border-style:dashed}.confidence input{min-height:20px}
 
 .lit-check{display:flex;align-items:center;gap:8px}.lit-check input[type=checkbox]{width:auto;margin:0;accent-color:var(--accent)}
+
+.lit-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px}.lit-day{display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:8px;text-align:center}

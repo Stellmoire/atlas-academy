@@ -1,7 +1,13 @@
-import {RUBRIC,starter,blankClub,validateClub,addChapter,saveReading,makeTask,importFocus,reviewRequest,applyReview,importChapterPack,saveRecall} from "./literature.js";
+import {RUBRIC,starter,blankClub,validateClub,addChapter,saveReading,makeTask,importFocus,reviewRequest,applyReview,importChapterPack,saveRecall,dailyReading,saveDailyReading,setDailyTarget} from "./literature.js";
 import {catalog} from "./literature-catalog.js";
 import {bundledText,readyTask} from "./literature-texts.js";
 const KEY="atlas-literature-v1";
+export function dailyHome(){
+ try{
+  const raw=localStorage.getItem(KEY),s=raw===null?blankClub():validateClub(JSON.parse(raw)),d=dailyReading(s);
+  return '<div class="card"><div class="eyebrow">ЛИТЕРАТУРА · КАЖДЫЙ ДЕНЬ</div><h2>Чтение сегодня</h2><p>'+d.today.minutes+' / '+d.target+' мин · минимум '+d.minimum+' мин</p><p class="muted">'+(d.today.targetMet?'Цель выполнена':d.today.minimumMet?'Минимум выполнен; ещё '+d.today.remainingTarget+' мин до цели':'До минимума '+d.today.remainingMinimum+' мин')+' · независимо от графика учёбы</p><a class="button primary" href="#literature">Открыть литературный клуб</a></div>';
+ }catch{return '<div class="card"><h2>Литература · каждый день</h2><p>Архив требует проверки.</p><a class="button" href="#literature">Открыть клуб</a></div>'}
+}
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function download(value,name,raw=false){
  const url=URL.createObjectURL(new Blob([raw?value:JSON.stringify(value,null,2)],{type:"application/json"}));
@@ -26,15 +32,16 @@ export function mountLiterature(root,notify){
  const draw=()=>{
   if(location.hash!=="#literature")return;
   const read=state.chapters.filter(c=>c.read),graded=state.chapters.filter(c=>c.review);
-  const recent=new Set(read.filter(c=>c.readAt&&Date.now()-c.readAt>=0&&Date.now()-c.readAt<7*86400000).map(c=>new Date(c.readAt).toDateString())).size;
+  const daily=dailyReading(state),today=daily.today, recent=daily.readingDays;
   const completed=[...new Set(catalog.map(c=>c.book))].filter(book=>catalog.filter(c=>c.book===book).every(c=>read.some(r=>r.id===c.id))).length;
   const measured=state.chapters.reduce((sum,c)=>sum+(c.focusReading?.active??0),0);
   const remaining=catalog.filter(c=>!state.chapters.some(x=>x.id===c.id));
   const recallDue=read.filter(c=>c.readAt&&!c.recall&&Date.now()>=c.readAt+86400000).length;
   const average=graded.length?(graded.reduce((a,c)=>a+c.review.total,0)/graded.length).toFixed(1):"—";
   root.innerHTML='<div class="eyebrow">ХОББИ · СВОБОДНАЯ ПРОГРАММА</div><h1>Русская литература</h1><p class="muted">Читай в FOCUS или на бумаге. Без сроков, задолженностей и обязательных контрольных. Этот клуб не влияет на учебное расписание и зачётку.</p>'+
+   '<div class="card hero"><div class="eyebrow">ЕЖЕДНЕВНО · НЕЗАВИСИМО ОТ 2/2</div><h2>Чтение сегодня</h2><div class="number">'+today.minutes+' / '+daily.target+' мин</div><div class="bar" role="progressbar" aria-label="Дневная цель чтения" aria-valuenow="'+Math.min(100,Math.round(today.minutes/daily.target*100))+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+Math.min(100,today.minutes/daily.target*100)+'%"></span></div><p>'+(today.targetMet?'Цель выполнена.':today.minimumMet?'Минимум выполнен. До рекомендуемой цели '+today.remainingTarget+' мин.':'Минимум '+daily.minimum+' мин; осталось '+today.remainingMinimum+' мин. До цели '+today.remainingTarget+' мин.')+'</p><p class="muted">Читай каждый день, даже на работе в перерыв или перед сном. Цель — время чтения, не количество глав. Не нужно наверстывать пропущенные дни.</p><form id="lit-daily"><label>Дата<input type="date" name="date" value="'+today.date+'" max="'+today.date+'" required></label><label>Всего минут чтения за эту дату<input type="number" name="minutes" min="0" max="1440" value="'+today.minutes+'" required></label><button class="primary">Сохранить дневной итог</button><button type="button" id="lit-daily-auto">Убрать ручной итог · учесть FOCUS</button></form><p class="muted">Ручной итог заменяет, а не прибавляет данные FOCUS за дату. Если читала несколько дней, отметь каждый отдельно. Старые суммарные минуты главы сюда не переносятся.</p><details><summary>Настроить дневную цель</summary><form id="lit-target"><label>Рекомендуемая цель, мин (10–120)<input name="target" type="number" min="10" max="120" value="'+daily.target+'" required></label><button>Сохранить цель</button></form></details><h3>Последние 7 календарных дней · минимум '+daily.minimumDays+'/7</h3><div class="lit-days">'+daily.days.map(d=>'<div class="lit-day"><small>'+d.date.slice(8)+'.'+d.date.slice(5,7)+'</small><strong>'+d.minutes+' мин</strong><small>'+(d.targetMet?'Цель':d.minimumMet?'Минимум':d.minutes?'Начато':'—')+'</small></div>').join("")+'</div></div>'+
    '<div class="grid"><div class="card"><small>Прочитано глав</small><div class="number">'+read.length+'</div></div><div class="card"><small>Время · вручную</small><div class="number">'+state.chapters.reduce((a,c)=>a+c.minutes,0)+' мин</div></div><div class="card"><small>Оценка за разбор</small><div class="number">'+average+(graded.length?"/10":"")+'</div><small>Проверено '+graded.length+'</small></div></div>'+
-   '<div class="grid"><div class="card"><small>Книги маршрута</small><div class="number">'+completed+'/10</div></div><div class="card"><small>Дней чтения за последние 7 суток</small><div class="number">'+recent+'</div><small>Ориентир: 3–4, не обязанность</small></div><div class="card"><small>Время FOCUS · активное</small><div class="number">'+Math.round(measured/60000)+' мин</div><small>Не суммируется с ручным учётом</small></div></div>'+
+   '<div class="grid"><div class="card"><small>Книги маршрута</small><div class="number">'+completed+'/10</div></div><div class="card"><small>Дней чтения за последние 7 дней</small><div class="number">'+recent+'</div><small>Ориентир: ежедневно</small></div><div class="card"><small>Время FOCUS · активное</small><div class="number">'+Math.round(measured/60000)+' мин</div><small>Не суммируется с ручным учётом</small></div></div>'+
    (recallDue?'<p class="muted">Доступно добровольных повторений: '+recallDue+'</p>':'')+
    (broken?'<div class="card bad">Архив повреждён или недоступен. Сохрани исходный файл и восстанови резервную копию.</div>':'')+
    '<div class="card"><h2>Как заниматься</h2><p>1. Выбери главу из маршрута или добавь свою. 2. Читай в FOCUS, на бумаге или отправь текст главы вместе с вопросами в Reading Lab. 3. Отметь прогресс. 4. Импортируй отчёт FOCUS. 5. Отправь запрос на проверку преподавателю и импортируй рецензию.</p><p class="muted">Ответы открытые, автоматически не оцениваются. Обмен файлами или через явное копирование и вставку JSON. Без отправки данных на сервер.</p><a class="button" href="https://github.com/Stellmoire/focus-android" target="_blank" rel="noopener noreferrer">FOCUS</a></div>'+
@@ -44,6 +51,16 @@ export function mountLiterature(root,notify){
    '<div class="card"><h2>Добавить свою главу</h2><form id="lit-add"><label>Автор<input name="author" required maxlength="200"></label><label>Произведение<input name="book" required maxlength="200"></label><label>Глава / рассказ<input name="chapter" required maxlength="200"></label><label>Вопросы по прочитанному (необязательно, каждый с новой строки)<textarea name="questions" maxlength="60000" rows="5"></textarea></label><button class="primary">Добавить в дневник</button></form><div class="row"><button id="lit-pack">Импорт пакета глав и вопросов</button><input hidden type="file" id="lit-pack-file" accept=".json,application/json"></div></div>'+
    '<div class="card"><h2>Маршрут для свободного чтения</h2><p class="muted">16 готовых разборов: вся «Пиковая дама» по главам и итоговые вопросы по девяти другим книгам. Добавляй главы в любом порядке. Вопросы скрыты до раскрытия.</p><form id="lit-catalog"><label>Выбрать произведение или главу<select name="chapter" '+(remaining.length?'':'disabled')+'>'+remaining.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.author+' — '+c.book+' · '+c.chapter)+'</option>').join("")+'</select></label><button '+(remaining.length?'':'disabled')+'>Добавить выбранное</button></form><p><a href="https://rvb.ru/pushkin/01text/06prose/01prose/0866.htm" target="_blank" rel="noopener noreferrer">Пиковая дама · текст в Русской виртуальной библиотеке</a></p><p class="muted">Для всех частей «Пиковой дамы» оригинальный текст уже встроен. Другие произведения пока можно читать по собственному изданию.</p></div>'+
    '<div class="card"><h2>Резервная копия клуба</h2><p>Отдельна от обычного архива ATLAS. Содержит личные заметки и ответы; не публикуй её.</p><div class="row"><button id="lit-backup">Экспорт</button><button id="lit-restore">Восстановить</button></div><input hidden type="file" id="lit-file" accept=".json,application/json"></div>';
+  const dailyForm=root.querySelector("#lit-daily");
+  dailyForm.elements.date.onchange=()=>{
+   const date=dailyForm.elements.date.value;
+   const manual=state.dailyLog.find(x=>x.date===date);
+   const active=state.chapters.filter(c=>c.focusDay===date).reduce((sum,c)=>sum+(c.focusReading?.active??0),0);
+   dailyForm.elements.minutes.value=manual?.minutes??Math.min(1440,Math.floor(active/60000));
+  };
+  dailyForm.onsubmit=e=>{e.preventDefault();run(()=>{save(saveDailyReading(state,dailyForm.elements.date.value,Number(dailyForm.elements.minutes.value)));notify("Дневной итог сохранён");draw()})};
+  root.querySelector("#lit-daily-auto").onclick=()=>run(()=>{save(saveDailyReading(state,dailyForm.elements.date.value,null));notify("Ручной итог удалён");draw()});
+  root.querySelector("#lit-target").onsubmit=e=>{e.preventDefault();run(()=>{save(setDailyTarget(state,Number(e.currentTarget.elements.target.value)));notify("Цель сохранена");draw()})};
   const list=root.querySelector("#lit-chapters");
   for(const c of state.chapters){
    const el=document.createElement("section");el.className="card";

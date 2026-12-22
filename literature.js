@@ -12,7 +12,40 @@ const id=v=>typeof v==="string"&&/^[a-z0-9][a-z0-9-]{0,69}$/.test(v);
 const uuid=v=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-export const blankClub=()=>({format:"atlas-literature",version:1,chapters:[]});
+export const DAILY_MINIMUM=10, DEFAULT_DAILY_TARGET=20;
+export const blankClub=()=>({format:"atlas-literature",version:1,chapters:[],dailyTarget:DEFAULT_DAILY_TARGET,dailyLog:[]});
+export function localDay(now=Date.now()){
+ const d=new Date(now);
+ return [String(d.getFullYear()).padStart(4,"0"),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+const validDay=v=>{
+ if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+ const d=new Date(v+"T12:00:00");return Number.isFinite(d.getTime())&&localDay(d)===v;
+};
+function reportDay(r,now){
+ const a=r.startedAt,b=r.completedAt;
+ return integer(a,1,now)&&integer(b,a,now)&&localDay(a)===localDay(b)&&validDay(localDay(b))?localDay(b):null;
+}
+export function dailyReading(s,now=Date.now()){
+ const today=localDay(now),target=s.dailyTarget??DEFAULT_DAILY_TARGET,manual=new Map((s.dailyLog??[]).map(x=>[x.date,x.minutes]));
+ const measured=new Map();
+ for(const c of s.chapters)if(c.focusDay&&c.focusReading)measured.set(c.focusDay,(measured.get(c.focusDay)??0)+c.focusReading.active);
+ const days=Array.from({length:7},(_,i)=>{
+  const d=new Date(now);d.setDate(d.getDate()-6+i);
+  const date=localDay(d),source=manual.has(date)?"manual":measured.has(date)?"focus":null;
+  const minutes=manual.has(date)?manual.get(date):Math.min(1440,Math.floor((measured.get(date)??0)/60000));
+  return {date,minutes,source,minimumMet:minutes>=DAILY_MINIMUM,targetMet:minutes>=target,remainingMinimum:Math.max(0,DAILY_MINIMUM-minutes),remainingTarget:Math.max(0,target-minutes)};
+ });
+ return {minimum:DAILY_MINIMUM,target,today:days[6],days,minimumDays:days.filter(d=>d.minimumMet).length,readingDays:days.filter(d=>d.minutes>0).length};
+}
+export function saveDailyReading(s,date,minutes,now=Date.now()){
+ fail(validDay(date)&&date<=localDay(now),"Выбери сегодняшнюю или прошедшую дату");
+ fail(minutes===null||integer(minutes,0,1440),"Некорректное время за день");
+ const dailyLog=(s.dailyLog??[]).filter(x=>x.date!==date);
+ if(minutes!==null)dailyLog.push({date,minutes});
+ return validateClub({...s,dailyLog});
+}
+export function setDailyTarget(s,target){return validateClub({...s,dailyTarget:target});}
 function checkDefinition(c){
  fail(c&&id(c.id)&&str(c.author,200)&&str(c.book,200)&&str(c.chapter,200),"Некорректная книга или глава");
  fail(Array.isArray(c.questions)&&c.questions.length<=20&&c.questions.every(q=>str(q,3000)),"Допустимо до 20 непустых вопросов");
@@ -51,7 +84,7 @@ export function validateClub(s){
   checkDefinition(c);
   fail(!ids.has(c.id),"Повтор главы");ids.add(c.id);
   fail(typeof c.read==="boolean"&&integer(c.minutes,0,100000)&&str(c.notes,20000,true),"Некорректная отметка чтения");
-  const out={id:c.id,author:c.author,book:c.book,chapter:c.chapter,questions:[...c.questions],read:c.read,minutes:c.minutes,notes:c.notes,resultId:null,answers:[],review:null,readAt:c.readAt??null,focusReading:null,recall:null};
+  const out={id:c.id,author:c.author,book:c.book,chapter:c.chapter,questions:[...c.questions],read:c.read,minutes:c.minutes,notes:c.notes,resultId:null,answers:[],review:null,readAt:c.readAt??null,focusReading:null,focusDay:c.focusDay??null,recall:null};
   fail(out.readAt===null||integer(out.readAt,1,8640000000000000),"Некорректная дата чтения");
   fail(c.read||out.readAt===null,"Дата без отметки чтения");
   if(c.recall!=null){
@@ -62,10 +95,18 @@ export function validateClub(s){
    fail(uuid(c.resultId)&&!results.has(c.resultId),"Некорректный или повторный ID результата");results.add(c.resultId);
    out.resultId=c.resultId;out.answers=checkedAnswers(c,c.answers);out.focusReading=checkedReading(c.focusReading);
   }else fail(Array.isArray(c.answers)&&c.answers.length===0&&c.focusReading==null,"Ответы или метрики без результата");
+  fail(out.focusDay===null||(validDay(out.focusDay)&&out.focusReading!==null),"Некорректная дата FOCUS");
   if(c.review!==null)out.review=checkedReview(out,c.review);
   return out;
  });
- const out={...blankClub(),chapters};
+ const dailyTarget=s.dailyTarget??DEFAULT_DAILY_TARGET,log=s.dailyLog??[],dates=new Set();
+ fail(integer(dailyTarget,DAILY_MINIMUM,120),"Цель от 10 до 120 минут");
+ fail(Array.isArray(log)&&log.length<=10000,"Некорректный дневной журнал");
+ const dailyLog=log.map(x=>{
+  fail(x&&validDay(x.date)&&!dates.has(x.date)&&integer(x.minutes,0,1440),"Некорректная или повторная дата чтения");
+  dates.add(x.date);return {date:x.date,minutes:x.minutes};
+ }).sort((a,b)=>a.date.localeCompare(b.date));
+ const out={...blankClub(),chapters,dailyTarget,dailyLog};
  fail(new TextEncoder().encode(JSON.stringify(out)).length<=4*1024*1024,"Архив литературы превышает 4 МБ");
  return out;
 }
@@ -107,7 +148,7 @@ export function importChapterPack(s,p){
  }
  return validateClub(next);
 }
-export function importFocus(s,key,r){
+export function importFocus(s,key,r,now=Date.now()){
  return update(s,key,c=>{
   const task=makeTask(c);
   fail(r?.format==="focus-lab-result"&&r.version===1&&r.taskId===task.id&&r.title===task.title&&uuid(r.resultId)&&r.score?.total===0&&r.score?.correct===0,"Нужен оригинальный отчёт FOCUS для этой главы");
@@ -116,7 +157,7 @@ export function importFocus(s,key,r){
    fail(c.resultId===r.resultId&&same(c.answers,answers)&&same(c.focusReading,focusReading),"У главы уже есть ответы; перезапись запрещена");
    return c;
   }
-  return {...c,resultId:r.resultId,answers,focusReading};
+  return {...c,resultId:r.resultId,answers,focusReading,focusDay:focusReading?reportDay(r,now):null};
  });
 }
 export function reviewRequest(s,key){
