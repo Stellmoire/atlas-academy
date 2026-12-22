@@ -3,3 +3,5 @@
 .preserve{white-space:pre-line}.textbook section{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.fraction-strip{display:flex;gap:3px;margin:12px 0}.fraction-strip span{height:36px;flex:1;background:#344054;border-radius:4px}.fraction-strip .filled{background:var(--accent)}.bit[aria-pressed=true]{background:var(--accent);color:var(--bg)}input[type=range]{padding:0;accent-color:var(--accent)}[hidden]{display:none!important}
 
 .confidence{font-size:14px;color:var(--muted);border-style:dashed}.confidence input{min-height:20px}
+
+.lit-check{display:flex;align-items:center;gap:8px}.lit-check input[type=checkbox]{width:auto;margin:0;accent-color:var(--accent)}
