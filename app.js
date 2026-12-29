@@ -141,7 +141,7 @@ function coursePage(c){
  const session=sessionForDate(state,c,courses),current=(session.items[0]||optionalCourseAction(state,c))?.lessonId;
  return header(c.track,c.title,"Следующий шаг, учебная программа и результаты.")+
  '<div class="row"><button id="subject-report" type="button">Экспорт предмета для преподавателя</button><small class="muted">Только этот предмет · JSON</small></div>'+progressPanel(c)+
- guidedSession(c,session)+(c.id==="english"?englishExtras():"")+reviewQueue(c)+diagnosticPanel(c)+mathRoutePanel(c)+foundationPanel(c)+'<h2>Учебная программа</h2>'+
+ guidedSession(c,session)+reviewQueue(c)+diagnosticPanel(c)+mathRoutePanel(c)+foundationPanel(c)+(c.id==="english"?englishExtras()+correctionJournal(c):"")+'<h2>Учебная программа</h2>'+
  curriculumGroups(c).map(g=>'<details class="card course-fold curriculum-group"'+(g.lessons.some(l=>l.id===current)||!["math","physics","english"].includes(c.id)?" open":"")+'><summary><span><strong>'+esc(g.title)+'</strong><small>'+g.lessons.filter(l=>evidence(state,c,l).practiced).length+' / '+g.lessons.length+' практик пройдено</small></span></summary>'+g.lessons.map(l=>{
  const e=evidence(state,c,l),key=c.id+"/"+l.id,feedback=state.teacherReviews?.[key];
  return '<div class="lesson curriculum-lesson'+(l.id===current?" current-lesson":"")+'"><span class="dot" style="background:'+(e.closed?"#9ad5b2":e.controlled?"#e8c287":e.practiced?c.color:"#566070")+'"></span><div class="label"><strong>'+esc(l.title)+'</strong><br><small>'+esc(phaseName(e))+' · '+l.minutes+' мин'+(l.id===current?" · следующий шаг":"")+'</small>'+lessonStages(e)+(feedback?'<p class="muted">'+esc(feedback.feedback)+'</p>':"")+'</div>'+actionFor(c,l)+'</div>';
@@ -185,6 +185,11 @@ function reviewHistory(key){
  const rows=state.teacherReviewHistory?.[key]||[];
  return rows.length?'<details class="card course-fold"><summary>История проверок · '+rows.length+'</summary>'+[...rows].reverse().map(r=>'<details class="review-history-entry"><summary>'+esc(dateTime(r.at))+' · '+(r.status==="accepted"?"Принято":"На доработку")+'</summary>'+correctionView(r)+'</details>').join("")+'</details>':"";
 }
+function correctionJournal(c){
+ const reviewed=c.lessons.filter(l=>state.teacherReviews?.[c.id+"/"+l.id]);
+ if(!reviewed.length)return "";
+ return '<details class="card course-fold"><summary><span><strong>Журнал исправлений</strong><small>'+reviewed.length+' проверенных работ · включая принятые</small></span></summary>'+reviewed.map(l=>{const key=c.id+"/"+l.id,r=state.teacherReviews[key];return '<div class="lesson"><div class="label"><strong>'+esc(l.title)+'</strong><p class="muted">'+esc(reviewStatus(state,c,l))+' · '+(r.corrections?.length||0)+' исправлений · '+(state.teacherReviewHistory?.[key]?.length||0)+' предыдущих проверок</p></div>'+button("Разобрать исправления","#written/"+c.id+"/"+l.id)+'</div>';}).join("")+'</details>';
+}
 function englishExtras(){
  const q=vocabularyQueue(state);
  return '<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение, аудирование, письменная речь и разговорная практика будут расширяться; это не полный IELTS-курс.</p></section>';
@@ -192,8 +197,8 @@ function englishExtras(){
 let vocabGroup="all";
 function vocabularyPage(c){
  const q=vocabularyQueue(state,vocabGroup);
- return button("‹ "+c.title,"#course/english")+header("АНГЛИЙСКИЙ · СЛОВАРЬ","Активный словарь","Вспоминай слово самостоятельно, не выбирая из вариантов. Ошибки не влияют на зачёт курса.")+
- '<section class="card"><label>Тема<select id="vocab-group"><option value="all"'+(vocabGroup==="all"?" selected":"")+'>Все темы</option>'+vocabularyGroups.map(g=>'<option value="'+g.id+'"'+(vocabGroup===g.id?" selected":"")+'>'+esc(g.title)+'</option>').join("")+'</select></label><p>'+q.seen+' / '+q.total+' изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются</p></section><section id="vocab-card" class="card"></section><details class="card course-fold"><summary>Словарь темы · справочник</summary>'+vocabularyCards.filter(x=>vocabGroup==="all"||x.group===vocabGroup).map(x=>'<div class="vocab-reference"><strong>'+esc(x.word)+'</strong> — '+esc(x.meaning)+'<p class="muted">'+esc(x.example)+'</p></div>').join("")+'</details>';
+ return button("‹ "+c.title,"#course/english")+header("АНГЛИЙСКИЙ · СЛОВАРЬ","Активный словарь","Вспоминай изученное английское выражение самостоятельно, не выбирая из вариантов. Другие правильные переводы здесь не оцениваются. Ошибки не влияют на зачёт курса.")+
+ '<section class="card"><label>Тема<select id="vocab-group"><option value="all"'+(vocabGroup==="all"?" selected":"")+'>Все темы</option>'+vocabularyGroups.map(g=>'<option value="'+g.id+'"'+(vocabGroup===g.id?" selected":"")+'>'+esc(g.title)+'</option>').join("")+'</select></label><p>'+q.seen+' / '+q.total+' начато · '+q.due.length+' к повторению · '+q.learned+' закрепляются</p></section><section id="vocab-card" class="card"></section><details class="card course-fold"><summary>Словарь темы · справочник</summary>'+vocabularyCards.filter(x=>vocabGroup==="all"||x.group===vocabGroup).map(x=>'<div class="vocab-reference"><strong>'+esc(x.word)+'</strong> — '+esc(x.meaning)+'<p class="muted">'+esc(x.example)+'</p></div>').join("")+'</details>';
 }
 function bindVocabulary(){
  const group=document.querySelector("#vocab-group"),root=document.querySelector("#vocab-card");
