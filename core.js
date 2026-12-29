@@ -135,6 +135,12 @@ export function validateState(s,base){
   const qs=block?.questions||(cid==="math"?get(cid,lid):undefined);
   require(!rest.length&&qs&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>qs.some(q=>q.id===id)),"Некорректные отметки диагностики");
  }
+ s.mathRecall??={};
+ require(s.mathRecall&&typeof s.mathRecall==="object"&&!Array.isArray(s.mathRecall)&&Object.keys(s.mathRecall).length<=150,"Некорректное повторение математики");
+ for(const [lid,r] of Object.entries(s.mathRecall)){
+  const a=s.attempts.find(a=>a.id===r?.retentionId&&a.course==="math"&&a.lesson===lid+"~retention");
+  require(a&&a.correct===a.total&&a.total>0&&!(a.guessIds||[]).length&&Number.isInteger(r.done)&&r.done>=0&&r.done<=4&&Number.isFinite(r.lastAt)&&r.lastAt>=a.at&&Number.isFinite(r.retryAt)&&(r.retryAt===0||r.retryAt>=r.lastAt),"Некорректная запись повторения");
+ }
  s.teacherReviews??={};
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
  for(const [key,r] of Object.entries(s.teacherReviews))require(key.includes("/")&&r&&["accepted","revise"].includes(r.status)&&typeof r.response==="string"&&r.response.length<=20000&&typeof r.feedback==="string"&&r.feedback.length<=20000&&Number.isFinite(r.at),"Некорректный отзыв");

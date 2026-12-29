@@ -1,5 +1,6 @@
 import {mathRecommendations} from "./math-route.js";
 import {bindMathDemo} from "./math-demos.js";
+import {dueMathRecall,finishMathRecall} from "./math-review.js";
 import {mountLiterature,dailyHome} from "./literature-ui.js";
 import {diagnosticStages,diagnosticStage,isDiagnostic,diagnosticSummary,pendingDiagnostic} from "./diagnostics.js";
 import {shiftDay,validateShift} from "./schedule.js";
@@ -9,6 +10,7 @@ const KEY="atlas-state-v1", app=document.querySelector("#app"), toast=document.q
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const button=(label,href,primary=false)=>'<a class="button '+(primary?"primary":"")+'" href="'+esc(href)+'">'+esc(label)+'</a>';
 const route=(c,l)=>"#study/"+c.id+"/"+l;
+const theoryRoute=(c,l)=>"#theory/"+c.id+"/"+l;
 let textbook={},base=[],courses=[],state=blank(),installPrompt,noticeTimer,clockStart=Date.now(),storageBroken=false;
 function notify(msg){toast.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>toast.textContent="",4500)}
 function persist(next=state){
@@ -23,10 +25,10 @@ function verified(c){return c.lessons.filter(l=>evidence(state,c,l).ready).lengt
 function phaseName(e){return ({practice:"Практика не закрыта",homework:"Нужна письменная работа / исправление",control:"Допуск к контрольной",waiting:"Ожидает проверки через сутки",retention:"Допуск к отложенной проверке",teacher:"Проверки пройдены · ждёт преподавателя",closed:"Тема закрыта",unavailable:"Контрольные ещё не готовы"})[e.phase]}
 function actionFor(c,l){
  const e=evidence(state,c,l),id=l.id+(e.phase==="control"?"~control":e.phase==="retention"?"~retention":"");
- if(e.phase==="waiting")return '<small>С '+esc(dateTime(e.dueAt))+'</small>'+(c.id==="math"?button("Повторить теорию",route(c,l.id)):"");
+ if(e.phase==="waiting")return '<small>С '+esc(dateTime(e.dueAt))+'</small>'+(c.id==="math"?button("Повторить теорию",theoryRoute(c,l.id)):"");
  if(e.phase==="unavailable")return '<small>Ожидает учебных материалов</small>';
  const allowed=access(state,c,l,parseStage(id).stage);
- return allowed.ok?button(e.phase==="closed"?"Открыть":e.phase==="teacher"?"Работа":"Продолжить",route(c,id)):c.id==="math"&&!pendingDiagnostic(state,c)?button("Теория и практика",route(c,l.id)):'<small>Закрыто до предыдущей темы</small>';
+ return allowed.ok?button(e.phase==="closed"?"Открыть":e.phase==="teacher"?"Работа":"Продолжить",route(c,id))+(c.id==="math"?button("Теория",theoryRoute(c,l.id)):""):c.id==="math"&&!pendingDiagnostic(state,c)?button("Теория и практика",route(c,l.id)):'<small>Закрыто до предыдущей темы</small>';
 }
 function bar(n,d){return '<div class="bar" role="progressbar" aria-valuenow="'+Math.round(100*n/Math.max(1,d))+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+Math.min(100,100*n/Math.max(1,d))+'%"></span></div>'}
 function dateTime(v){return new Date(v).toLocaleString("ru-RU",{dateStyle:"short",timeStyle:"short"})}
@@ -43,7 +45,7 @@ function home(){
  const options=[...planned.map(x=>x.course),...courses].map(c=>({c,step:stepFor(state,c)})).filter(x=>x.step);
  if(off){html+=cycle===null?'<h2>Настрой график 2/2</h2><p>Укажи дату первого из двух выходных. Рабочие дни будут свободны.</p>'+button("Настроить","#settings",true):'<h2>Сегодня рабочий день</h2><p>Обязательных занятий нет. Отложенные проверки дождутся выходного.</p>'}
  else if(saved){const [cid,id]=saved[0].split("/"),c=courses.find(x=>x.id===cid);html+='<h2>Продолжи незавершённое занятие</h2><p>'+esc(c.title)+'</p>'+button("Продолжить",route(c,id),true)}
- else if(diag.length){const c=planned.map(x=>x.course).find(x=>pendingDiagnostic(state,x))||diag[0],block=pendingDiagnostic(state,c);html+='<h2>Диагностика · '+esc(c.title)+'</h2><p>'+esc(block.title)+' · осталось '+(diagTotal-diagDone)+' тематических блоков. Не угадывай: пропуск лучше случайного ответа.</p>'+button("Начать диагностику",route(c,block.id),true)}
+ else if(diag.length&&!planned.some(x=>!pendingDiagnostic(state,x.course)&&stepFor(state,x.course))){const c=planned.map(x=>x.course).find(x=>pendingDiagnostic(state,x))||diag[0],block=pendingDiagnostic(state,c);html+='<h2>Диагностика · '+esc(c.title)+'</h2><p>'+esc(block.title)+' · осталось '+(diagTotal-diagDone)+' тематических блоков. Не угадывай: пропуск лучше случайного ответа.</p>'+button("Начать диагностику",route(c,block.id),true)}
  else if(options.length){const {c,step}=options[0];html+='<h2>'+esc(step.label)+'</h2><p>'+esc(c.title)+'</p>'+button("Начать",route(c,step.id),true)}
  else html+='<h2>Нет доступного следующего этапа</h2><p>Проверь расписание отложенных работ и статус проверки преподавателем. Не нужно проходить тесты ради количества.</p>'+button("Контроль пробелов","#review",true);
  html+='</div><div class="grid"><div class="card"><small>Темы закрыты полностью</small><div class="number">'+done+' / '+total+'</div>'+bar(done,total)+'</div><div class="card"><small>Самостоятельные проверки пройдены</small><div class="number">'+passed+' / '+total+'</div>'+bar(passed,total)+'</div><div class="card"><small>Входные проверки</small><div class="number">'+diagDone+' / '+diagTotal+'</div>'+bar(diagDone,diagTotal)+'</div></div><h2>План на сегодня</h2>';
@@ -97,6 +99,7 @@ function bindDemo(){
  }
 }
 
+function theoryPage(c,lid){const l=c.lessons.find(x=>x.id===lid);if(!l||c.id!=="math"||pendingDiagnostic(state,c))return missing();return button("‹ "+c.title,"#course/"+c.id)+header("ТЕОРИЯ · БЕЗ ИЗМЕНЕНИЯ ОЦЕНКИ",l.title,"Повторение главы не сбрасывает контрольную или отложенную проверку.")+renderTextbook(l);}
 function study(c,lid){
  const diagnostic=diagnosticStage(c,lid),diag=!!diagnostic,stage=parseStage(lid),l=diag?null:c.lessons.find(x=>x.id===stage.id);if(!diag&&!l)return missing();
  if(l){const gate=access(state,c,l,stage.stage);if(!gate.ok)return header(c.title,"Этап пока закрыт",gate.reason)+button("Вернуться к курсу","#course/"+c.id,true)}
@@ -122,6 +125,8 @@ function study(c,lid){
 function review(){
  let html=header("КОНТРОЛЬ ПРОБЕЛОВ","Повторение","Неправильный ответ — это конкретная тема для работы. Отложенная проверка открывается через 24 часа после успешной контрольной.");
  let n=0;
+ const math=courses.find(c=>c.id==="math"),recalls=math?dueMathRecall(state,math):[];
+ if(recalls.length){n++;html+='<section class="card"><h2>Математика · интервальное повторение</h2><p>Добровольная самопроверка после зачёта, отдельно от оценки. Сначала реши самостоятельно, затем открой ответ. Вспоминаем на 3, 7, 14 и 30-й день после контрольной; если не получилось — завтра.</p>'+recalls.slice(0,8).map(r=>{const q=r.lesson.retention[r.index%r.lesson.retention.length];return '<div class="lesson"><div class="label"><strong>'+esc(r.lesson.title)+' · день '+r.day+'</strong><p>'+esc(q.prompt)+'</p><details><summary>Показать ответ</summary><p>'+esc(q.type==="choice"?q.options[q.answer]:q.answer)+'</p><p>'+esc(q.explanation)+'</p><div class="row"><button type="button" class="recall-result" data-lesson="'+esc(r.lesson.id)+'" data-result="yes">Вспомнила</button><button type="button" class="recall-result" data-lesson="'+esc(r.lesson.id)+'" data-result="no">Повторить завтра</button></div></details></div>'+button("Теория",theoryRoute(math,r.lesson.id))+'</div>'}).join("")+(recalls.length>8?'<p>Осталось ещё '+(recalls.length-8)+' тем.</p>':"")+'</section>';}
  for(const c of courses){
   const diagnosticMisses=diagnosticSummary(state,c).filter(b=>b.completed&&b.status!=="strong"),misses=gaps(state,c),pending=c.lessons.filter(l=>{const e=evidence(state,c,l);return !!e.practice&&!e.closed});
   if(!pending.length&&!misses.length&&!diagnosticMisses.length)continue;n++;
@@ -136,7 +141,7 @@ function grades(){const rows=[...state.attempts].reverse();return header("РЕЗ
 function settings(){return header("УПРАВЛЕНИЕ","Сервис","Локальные данные не отправляются на сервер. У браузерного хранения есть ограничения: делай резервные копии.")+'<div class="card"><h2>Расписание</h2><form id="schedule"><label>Режим<select name="mode"><option value="shift" '+(state.scheduleMode==="shift"?"selected":"")+'>2 рабочих / 2 выходных</option><option value="weekly" '+(state.scheduleMode==="weekly"?"selected":"")+'>Обычная неделя</option></select></label><div id="shift-settings"><label>Дата первого из двух выходных<input type="date" name="anchor" value="'+esc(state.shiftAnchor)+'"></label><label>Минут учёбы в выходной<select name="shiftMinutes">'+[60,90,120,150,180,210,240,270,300].map(m=>'<option value="'+m+'" '+(state.shiftMinutes===m?"selected":"")+'>'+m+'</option>').join("")+'</select></label><p class="muted">Дата — первый выходной, не первый рабочий день. Цикл повторяется автоматически.</p></div><div id="weekly-settings"><label>Часов в неделю<input type="number" min="3" max="35" step="0.5" name="hours" value="'+state.weeklyMinutes/60+'" required></label><label>Учебных дней (с понедельника)<select name="days">'+[3,4,5,6,7].map(d=>'<option '+(state.studyDays===d?"selected":"")+'>'+d+'</option>').join("")+'</select></label></div><button class="primary">Сохранить</button></form></div><div class="card"><h2>Курсы и данные</h2><p>Импорт нового курса добавляет дисциплину. Новые уроки можно добавлять в существующий курс. Старые задания и ключи не перезаписываются.</p><div class="row"><button id="import-course">Импорт курса</button><button id="report">Экспорт отчёта</button><button id="backup">Резервная копия</button><button id="restore">Восстановить копию</button><button id="teacher-import">Импорт проверки преподавателя</button></div><input hidden type="file" id="file" accept=".json,application/json"></div><div class="card"><h2>Установка и обновления</h2><p class="muted">Текущая версия: ATLAS Alpha 06 · 0.6.0</p><p>В Chrome на Android: меню ⋮ → «Добавить на главный экран» или «Установить приложение». На ПК — значок установки в адресной строке (если доступен). После первого успешного кеширования учебные материалы работают офлайн.</p><p id="offline-state" class="muted"></p><button id="update">Проверить обновления</button></div><div class="card"><h2>Учебные ориентиры</h2><p>Авторские материалы. Программа не является официальным курсом ЦТ; спецификации конкретного года надо сверять отдельно.</p><ul class="source-list"><li><a href="https://adu.by/" target="_blank" rel="noopener noreferrer">Национальный образовательный портал Беларуси</a></li><li><a href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener noreferrer">Электронные школьные учебники</a></li><li><a href="https://rikc.by/" target="_blank" rel="noopener noreferrer">РИКЗ: экзамены и репетиционное тестирование</a></li><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Официальный Python Tutorial</a></li><li><a href="https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" target="_blank" rel="noopener noreferrer">CEFR: уровни английского</a></li></ul></div>'}
 function missing(){return header("ATLAS","Раздел не найден","Вернись к списку курсов.")+button("Курсы","#courses")}
 function exportFile(type){
- const payload=type==="backup"?{format:"atlas-backup",version:1,exportedAt:Date.now(),state}:{format:"atlas-report",version:1,exportedAt:Date.now(),attempts:state.attempts,homework:state.homework,notes:state.notes,reviewableHomework:courses.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),teacherReviews:state.teacherReviews,questionCatalog:courses.flatMap(c=>[...diagnosticStages(c).flatMap(b=>b.questions),...c.lessons.flatMap(l=>[...l.questions,...(l.control||[]),...(l.retention||[])])].map(q=>({course:c.id,...q}))),subjects:courses.map(c=>({id:c.id,title:c.title,mastered:progress(c),verified:verified(c),coverage:c.lessons.map(l=>({id:l.id,phase:evidence(state,c,l).phase})),available:c.lessons.length,diagnostic:latest(state,c.id,"diagnostic")||null,diagnosticProfile:diagnosticSummary(state,c)}))};
+ const payload=type==="backup"?{format:"atlas-backup",version:1,exportedAt:Date.now(),state}:{format:"atlas-report",version:1,exportedAt:Date.now(),attempts:state.attempts,homework:state.homework,notes:state.notes,reviewableHomework:courses.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),teacherReviews:state.teacherReviews,mathRecall:state.mathRecall||{},questionCatalog:courses.flatMap(c=>[...diagnosticStages(c).flatMap(b=>b.questions),...c.lessons.flatMap(l=>[...l.questions,...(l.control||[]),...(l.retention||[])])].map(q=>({course:c.id,...q}))),subjects:courses.map(c=>({id:c.id,title:c.title,mastered:progress(c),verified:verified(c),coverage:c.lessons.map(l=>({id:l.id,phase:evidence(state,c,l).phase})),available:c.lessons.length,diagnostic:latest(state,c.id,"diagnostic")||null,diagnosticProfile:diagnosticSummary(state,c)}))};
  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));a.href=url;a.download="ATLAS-"+type+"-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 function bindStudy(c,lid){
@@ -203,12 +208,14 @@ function bindSettings(){
 }
 function render(){
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
- document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"?"courses":page)?"page":"false"));
+ document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"?"courses":page)?"page":"false"));
  if(page==="literature"){mountLiterature(app,notify);window.scrollTo(0,0);return;}
  const c=courses.find(x=>x.id===cid);clockStart=Date.now();
- app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
+ app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
  if(storageBroken)app.insertAdjacentHTML("afterbegin",'<div class="card bad">Локальные данные не удалось прочитать. Не перезаписываем их автоматически. В сервисе можно восстановить копию.</div>');
  if(page==="study"&&c&&lid){bindStudy(c,lid);bindDemo();}
+ if(page==="theory"&&c&&lid)bindDemo();
+ if(page==="review"){const math=courses.find(c=>c.id==="math");for(const el of document.querySelectorAll(".recall-result"))el.onclick=()=>{try{if(change(s=>finishMathRecall(s,math,el.dataset.lesson,el.dataset.result==="yes")))render()}catch(e){notify(e.message)}};}
  if(page==="settings")bindSettings();
  document.querySelector("#report")?.addEventListener("click",()=>exportFile("report"));
  window.scrollTo(0,0);
