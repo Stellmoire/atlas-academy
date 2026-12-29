@@ -9,15 +9,19 @@
       "minutes": 210,
       "color": "#9fbbfa",
       "roadmap": [
-        "Числа, дроби и проценты",
-        "Уравнения и неравенства",
-        "Функции и графики",
-        "Степени, корни и логарифмы",
+        "Арифметика и отрицательные числа",
+        "Делимость, НОД и НОК",
+        "Обыкновенные дроби",
+        "Десятичные числа, отношения и проценты",
+        "Выражения, уравнения, степени и корни",
+        "Геометрия: длина, площадь, объём, теорема Пифагора",
+        "Функции, логарифмы и вероятность (введение)",
+        "Неравенства и системы",
+        "Функции и графики (продолжение)",
         "Тригонометрия",
-        "Планиметрия",
-        "Стереометрия",
+        "Планиметрия и стереометрия (продолжение)",
         "Производная и исследование функций",
-        "Комбинаторика и вероятность",
+        "Комбинаторика и вероятность (продолжение)",
         "Комплексные варианты ЦТ"
       ],
       "diagnostic": [
@@ -85,6 +89,1672 @@
         }
       ],
       "lessons": [
+        {
+          "id": "math-f-place-value",
+          "title": "Числа и разряды",
+          "theory": "Цифра — знак от 0 до 9, число выражает количество. Справа налево идут единицы, десятки, сотни, тысячи. 352 = 300 + 50 + 2. Ноль сохраняет пустой разряд: 305 не равно 35.",
+          "example": "Сколько полных сотен в 352?: Отбрось десятки и единицы: 3 сотен.\nЗапиши 3 сотен, 5 десятков, 2 единиц.: 3×100+5×10+2=352.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-place-value-q1",
+              "type": "number",
+              "prompt": "Сколько полных сотен в 481?",
+              "answer": 4,
+              "explanation": "Отбрось десятки и единицы: 4 сотен."
+            },
+            {
+              "id": "math-f-place-value-q2",
+              "type": "number",
+              "prompt": "Запиши 4 сотен, 0 десятков, 8 единиц.",
+              "answer": 408,
+              "explanation": "4×100+0×10+8=408."
+            },
+            {
+              "id": "math-f-place-value-q3",
+              "type": "number",
+              "prompt": "Сколько полных сотен в 719?",
+              "answer": 7,
+              "explanation": "Отбрось десятки и единицы: 7 сотен."
+            },
+            {
+              "id": "math-f-place-value-q4",
+              "type": "number",
+              "prompt": "Запиши 2 сотен, 7 десятков, 6 единиц.",
+              "answer": 276,
+              "explanation": "2×100+7×10+6=276."
+            }
+          ],
+          "homework": "Почему 305 и 350 различаются? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-place-value-c1",
+              "type": "number",
+              "prompt": "Сколько полных сотен в 642?",
+              "answer": 6,
+              "explanation": "Отбрось десятки и единицы: 6 сотен."
+            },
+            {
+              "id": "math-f-place-value-c2",
+              "type": "number",
+              "prompt": "Запиши 9 сотен, 1 десятков, 3 единиц.",
+              "answer": 913,
+              "explanation": "9×100+1×10+3=913."
+            },
+            {
+              "id": "math-f-place-value-c3",
+              "type": "number",
+              "prompt": "Сколько полных сотен в 935?",
+              "answer": 9,
+              "explanation": "Отбрось десятки и единицы: 9 сотен."
+            },
+            {
+              "id": "math-f-place-value-c4",
+              "type": "number",
+              "prompt": "Запиши 6 сотен, 4 десятков, 0 единиц.",
+              "answer": 640,
+              "explanation": "6×100+4×10+0=640."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-place-value-r1",
+              "type": "number",
+              "prompt": "Сколько полных сотен в 206?",
+              "answer": 2,
+              "explanation": "Отбрось десятки и единицы: 2 сотен."
+            },
+            {
+              "id": "math-f-place-value-r2",
+              "type": "number",
+              "prompt": "Запиши 5 сотен, 2 десятков, 9 единиц.",
+              "answer": 529,
+              "explanation": "5×100+2×10+9=529."
+            },
+            {
+              "id": "math-f-place-value-r3",
+              "type": "number",
+              "prompt": "Сколько полных сотен в 873?",
+              "answer": 8,
+              "explanation": "Отбрось десятки и единицы: 8 сотен."
+            },
+            {
+              "id": "math-f-place-value-r4",
+              "type": "number",
+              "prompt": "Запиши 8 сотен, 0 десятков, 1 единиц.",
+              "answer": 801,
+              "explanation": "8×100+0×10+1=801."
+            }
+          ]
+        },
+        {
+          "id": "math-f-operations",
+          "title": "Четыре арифметических действия",
+          "theory": "Сложение объединяет количества, вычитание находит разность, умножение заменяет повторяющееся сложение, деление распределяет поровну. Деление обратно умножению, вычитание обратно сложению. Делить на ноль нельзя.",
+          "example": "18 + 7: 18+7=25; проверка 25−7=18.\n12 ÷ 3: 4×3=12.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-operations-q1",
+              "type": "number",
+              "prompt": "26 + 9",
+              "answer": 35,
+              "explanation": "26+9=35; проверка 35−9=26."
+            },
+            {
+              "id": "math-f-operations-q2",
+              "type": "number",
+              "prompt": "24 ÷ 4",
+              "answer": 6,
+              "explanation": "6×4=24."
+            },
+            {
+              "id": "math-f-operations-q3",
+              "type": "number",
+              "prompt": "35 + 16",
+              "answer": 51,
+              "explanation": "35+16=51; проверка 51−16=35."
+            },
+            {
+              "id": "math-f-operations-q4",
+              "type": "number",
+              "prompt": "35 ÷ 5",
+              "answer": 7,
+              "explanation": "7×5=35."
+            }
+          ],
+          "homework": "Как проверить частное без повторного деления? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-operations-c1",
+              "type": "number",
+              "prompt": "42 + 8",
+              "answer": 50,
+              "explanation": "42+8=50; проверка 50−8=42."
+            },
+            {
+              "id": "math-f-operations-c2",
+              "type": "number",
+              "prompt": "42 ÷ 6",
+              "answer": 7,
+              "explanation": "7×6=42."
+            },
+            {
+              "id": "math-f-operations-c3",
+              "type": "number",
+              "prompt": "56 + 19",
+              "answer": 75,
+              "explanation": "56+19=75; проверка 75−19=56."
+            },
+            {
+              "id": "math-f-operations-c4",
+              "type": "number",
+              "prompt": "56 ÷ 7",
+              "answer": 8,
+              "explanation": "8×7=56."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-operations-r1",
+              "type": "number",
+              "prompt": "63 + 24",
+              "answer": 87,
+              "explanation": "63+24=87; проверка 87−24=63."
+            },
+            {
+              "id": "math-f-operations-r2",
+              "type": "number",
+              "prompt": "72 ÷ 8",
+              "answer": 9,
+              "explanation": "9×8=72."
+            },
+            {
+              "id": "math-f-operations-r3",
+              "type": "number",
+              "prompt": "81 + 37",
+              "answer": 118,
+              "explanation": "81+37=118; проверка 118−37=81."
+            },
+            {
+              "id": "math-f-operations-r4",
+              "type": "number",
+              "prompt": "81 ÷ 9",
+              "answer": 9,
+              "explanation": "9×9=81."
+            }
+          ]
+        },
+        {
+          "id": "math-f-order",
+          "title": "Порядок действий и скобки",
+          "theory": "Сначала вычисляют скобки, затем степени, умножение и деление, затем сложение и вычитание. Действия равного приоритета выполняются слева направо. Скобки меняют порядок.",
+          "example": "2+3×4: Сначала 3×4=12, затем 2+12=14.\n(2+3)×4: Сначала 5, затем 5×4=20.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-order-q1",
+              "type": "number",
+              "prompt": "9+2×5",
+              "answer": 19,
+              "explanation": "Сначала 2×5=10, затем 9+10=19."
+            },
+            {
+              "id": "math-f-order-q2",
+              "type": "number",
+              "prompt": "(6+2)×3",
+              "answer": 24,
+              "explanation": "Сначала 8, затем 8×3=24."
+            },
+            {
+              "id": "math-f-order-q3",
+              "type": "number",
+              "prompt": "7+4×3",
+              "answer": 19,
+              "explanation": "Сначала 4×3=12, затем 7+12=19."
+            },
+            {
+              "id": "math-f-order-q4",
+              "type": "number",
+              "prompt": "(8+1)×5",
+              "answer": 45,
+              "explanation": "Сначала 9, затем 9×5=45."
+            }
+          ],
+          "homework": "Чем отличается 2+3×4 от (2+3)×4? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-order-c1",
+              "type": "number",
+              "prompt": "8+5×2",
+              "answer": 18,
+              "explanation": "Сначала 5×2=10, затем 8+10=18."
+            },
+            {
+              "id": "math-f-order-c2",
+              "type": "number",
+              "prompt": "(4+7)×2",
+              "answer": 22,
+              "explanation": "Сначала 11, затем 11×2=22."
+            },
+            {
+              "id": "math-f-order-c3",
+              "type": "number",
+              "prompt": "12+3×6",
+              "answer": 30,
+              "explanation": "Сначала 3×6=18, затем 12+18=30."
+            },
+            {
+              "id": "math-f-order-c4",
+              "type": "number",
+              "prompt": "(3+9)×4",
+              "answer": 48,
+              "explanation": "Сначала 12, затем 12×4=48."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-order-r1",
+              "type": "number",
+              "prompt": "5+7×4",
+              "answer": 33,
+              "explanation": "Сначала 7×4=28, затем 5+28=33."
+            },
+            {
+              "id": "math-f-order-r2",
+              "type": "number",
+              "prompt": "(5+6)×3",
+              "answer": 33,
+              "explanation": "Сначала 11, затем 11×3=33."
+            },
+            {
+              "id": "math-f-order-r3",
+              "type": "number",
+              "prompt": "11+2×8",
+              "answer": 27,
+              "explanation": "Сначала 2×8=16, затем 11+16=27."
+            },
+            {
+              "id": "math-f-order-r4",
+              "type": "number",
+              "prompt": "(7+8)×2",
+              "answer": 30,
+              "explanation": "Сначала 15, затем 15×2=30."
+            }
+          ]
+        },
+        {
+          "id": "math-f-number-line",
+          "title": "Числовая прямая",
+          "theory": "На числовой прямой равномерные деления идут от нуля вправо и влево. Правее — больше, левее — меньше. Прибавление положительного числа означает движение вправо; вычитание — влево.",
+          "example": "От -3 сделай 5 шагов вправо. Где окажешься?: -3+5=2.\nОт 3 сделай 7 шагов влево. Где окажешься?: 3−7=-4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-number-line-q1",
+              "type": "number",
+              "prompt": "От -5 сделай 7 шагов вправо. Где окажешься?",
+              "answer": 2,
+              "explanation": "-5+7=2."
+            },
+            {
+              "id": "math-f-number-line-q2",
+              "type": "number",
+              "prompt": "От 5 сделай 8 шагов влево. Где окажешься?",
+              "answer": -3,
+              "explanation": "5−8=-3."
+            },
+            {
+              "id": "math-f-number-line-q3",
+              "type": "number",
+              "prompt": "От -2 сделай 6 шагов вправо. Где окажешься?",
+              "answer": 4,
+              "explanation": "-2+6=4."
+            },
+            {
+              "id": "math-f-number-line-q4",
+              "type": "number",
+              "prompt": "От 2 сделай 9 шагов влево. Где окажешься?",
+              "answer": -7,
+              "explanation": "2−9=-7."
+            }
+          ],
+          "homework": "Почему −2 больше −5? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-number-line-c1",
+              "type": "number",
+              "prompt": "От -8 сделай 4 шагов вправо. Где окажешься?",
+              "answer": -4,
+              "explanation": "-8+4=-4."
+            },
+            {
+              "id": "math-f-number-line-c2",
+              "type": "number",
+              "prompt": "От -1 сделай 4 шагов влево. Где окажешься?",
+              "answer": -5,
+              "explanation": "-1−4=-5."
+            },
+            {
+              "id": "math-f-number-line-c3",
+              "type": "number",
+              "prompt": "От 2 сделай 5 шагов вправо. Где окажешься?",
+              "answer": 7,
+              "explanation": "2+5=7."
+            },
+            {
+              "id": "math-f-number-line-c4",
+              "type": "number",
+              "prompt": "От 6 сделай 2 шагов влево. Где окажешься?",
+              "answer": 4,
+              "explanation": "6−2=4."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-number-line-r1",
+              "type": "number",
+              "prompt": "От -7 сделай 9 шагов вправо. Где окажешься?",
+              "answer": 2,
+              "explanation": "-7+9=2."
+            },
+            {
+              "id": "math-f-number-line-r2",
+              "type": "number",
+              "prompt": "От 1 сделай 6 шагов влево. Где окажешься?",
+              "answer": -5,
+              "explanation": "1−6=-5."
+            },
+            {
+              "id": "math-f-number-line-r3",
+              "type": "number",
+              "prompt": "От -6 сделай 3 шагов вправо. Где окажешься?",
+              "answer": -3,
+              "explanation": "-6+3=-3."
+            },
+            {
+              "id": "math-f-number-line-r4",
+              "type": "number",
+              "prompt": "От -3 сделай 5 шагов влево. Где окажешься?",
+              "answer": -8,
+              "explanation": "-3−5=-8."
+            }
+          ]
+        },
+        {
+          "id": "math-f-signed",
+          "title": "Отрицательные числа",
+          "theory": "При сложении чисел с разными знаками вычти меньший модуль из большего и сохрани знак большего по модулю. Вычитание числа заменяется прибавлением противоположного. При умножении и делении одинаковые знаки дают плюс, разные — минус.",
+          "example": "-7 + (12): Сложи направленные изменения: 5.\n(-3)×(-4): Знаки одинаковые: плюс; 3×4=12. Ответ 12.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-signed-q1",
+              "type": "number",
+              "prompt": "-9 + (4)",
+              "answer": -5,
+              "explanation": "Сложи направленные изменения: -5."
+            },
+            {
+              "id": "math-f-signed-q2",
+              "type": "number",
+              "prompt": "(-5)×(6)",
+              "answer": -30,
+              "explanation": "Знаки разные: минус; 5×6=30. Ответ -30."
+            },
+            {
+              "id": "math-f-signed-q3",
+              "type": "number",
+              "prompt": "5 + (-8)",
+              "answer": -3,
+              "explanation": "Сложи направленные изменения: -3."
+            },
+            {
+              "id": "math-f-signed-q4",
+              "type": "number",
+              "prompt": "(7)×(-2)",
+              "answer": -14,
+              "explanation": "Знаки разные: минус; 7×2=14. Ответ -14."
+            }
+          ],
+          "homework": "Почему −3×−4 положительно? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-signed-c1",
+              "type": "number",
+              "prompt": "-6 + (-3)",
+              "answer": -9,
+              "explanation": "Сложи направленные изменения: -9."
+            },
+            {
+              "id": "math-f-signed-c2",
+              "type": "number",
+              "prompt": "(-8)×(-3)",
+              "answer": 24,
+              "explanation": "Знаки одинаковые: плюс; 8×3=24. Ответ 24."
+            },
+            {
+              "id": "math-f-signed-c3",
+              "type": "number",
+              "prompt": "-12 + (19)",
+              "answer": 7,
+              "explanation": "Сложи направленные изменения: 7."
+            },
+            {
+              "id": "math-f-signed-c4",
+              "type": "number",
+              "prompt": "(9)×(-4)",
+              "answer": -36,
+              "explanation": "Знаки разные: минус; 9×4=36. Ответ -36."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-signed-r1",
+              "type": "number",
+              "prompt": "7 + (-14)",
+              "answer": -7,
+              "explanation": "Сложи направленные изменения: -7."
+            },
+            {
+              "id": "math-f-signed-r2",
+              "type": "number",
+              "prompt": "(-6)×(-7)",
+              "answer": 42,
+              "explanation": "Знаки одинаковые: плюс; 6×7=42. Ответ 42."
+            },
+            {
+              "id": "math-f-signed-r3",
+              "type": "number",
+              "prompt": "-4 + (-11)",
+              "answer": -15,
+              "explanation": "Сложи направленные изменения: -15."
+            },
+            {
+              "id": "math-f-signed-r4",
+              "type": "number",
+              "prompt": "(-4)×(8)",
+              "answer": -32,
+              "explanation": "Знаки разные: минус; 4×8=32. Ответ -32."
+            }
+          ]
+        },
+        {
+          "id": "math-f-absolute",
+          "title": "Модуль числа",
+          "theory": "Модуль |a| — расстояние от a до нуля. Расстояние не бывает отрицательным: |−7|=7, |7|=7, |0|=0. Расстояние между a и b равно |a−b|.",
+          "example": "|-7|: Расстояние от -7 до нуля равно 7.\nРасстояние между -3 и 5?: |-3−(5)|=8.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-absolute-q1",
+              "type": "number",
+              "prompt": "|4|",
+              "answer": 4,
+              "explanation": "Расстояние от 4 до нуля равно 4."
+            },
+            {
+              "id": "math-f-absolute-q2",
+              "type": "number",
+              "prompt": "Расстояние между -7 и -2?",
+              "answer": 5,
+              "explanation": "|-7−(-2)|=5."
+            },
+            {
+              "id": "math-f-absolute-q3",
+              "type": "number",
+              "prompt": "|-12|",
+              "answer": 12,
+              "explanation": "Расстояние от -12 до нуля равно 12."
+            },
+            {
+              "id": "math-f-absolute-q4",
+              "type": "number",
+              "prompt": "Расстояние между 2 и 9?",
+              "answer": 7,
+              "explanation": "|2−(9)|=7."
+            }
+          ],
+          "homework": "Почему |−5| и |5| совпадают? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-absolute-c1",
+              "type": "number",
+              "prompt": "|0|",
+              "answer": 0,
+              "explanation": "Расстояние от 0 до нуля равно 0."
+            },
+            {
+              "id": "math-f-absolute-c2",
+              "type": "number",
+              "prompt": "Расстояние между -4 и 8?",
+              "answer": 12,
+              "explanation": "|-4−(8)|=12."
+            },
+            {
+              "id": "math-f-absolute-c3",
+              "type": "number",
+              "prompt": "|-18|",
+              "answer": 18,
+              "explanation": "Расстояние от -18 до нуля равно 18."
+            },
+            {
+              "id": "math-f-absolute-c4",
+              "type": "number",
+              "prompt": "Расстояние между 0 и -6?",
+              "answer": 6,
+              "explanation": "|0−(-6)|=6."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-absolute-r1",
+              "type": "number",
+              "prompt": "|23|",
+              "answer": 23,
+              "explanation": "Расстояние от 23 до нуля равно 23."
+            },
+            {
+              "id": "math-f-absolute-r2",
+              "type": "number",
+              "prompt": "Расстояние между -5 и 1?",
+              "answer": 6,
+              "explanation": "|-5−(1)|=6."
+            },
+            {
+              "id": "math-f-absolute-r3",
+              "type": "number",
+              "prompt": "|-31|",
+              "answer": 31,
+              "explanation": "Расстояние от -31 до нуля равно 31."
+            },
+            {
+              "id": "math-f-absolute-r4",
+              "type": "number",
+              "prompt": "Расстояние между 9 и 3?",
+              "answer": 6,
+              "explanation": "|9−(3)|=6."
+            }
+          ]
+        },
+        {
+          "id": "math-f-divisibility",
+          "title": "Делители и кратные",
+          "theory": "Делитель делит число без остатка. Кратное получается умножением на целое. На 2 делятся числа с чётной последней цифрой, на 5 — с 0 или 5, на 3 — если сумма цифр делится на 3.",
+          "example": "Остаток при делении 17 на 5?: 17=3×5+2.\n5-е положительное кратное числа 4?: 4×5=20.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-divisibility-q1",
+              "type": "number",
+              "prompt": "Остаток при делении 23 на 4?",
+              "answer": 3,
+              "explanation": "23=5×4+3."
+            },
+            {
+              "id": "math-f-divisibility-q2",
+              "type": "number",
+              "prompt": "7-е положительное кратное числа 6?",
+              "answer": 42,
+              "explanation": "6×7=42."
+            },
+            {
+              "id": "math-f-divisibility-q3",
+              "type": "number",
+              "prompt": "Остаток при делении 31 на 6?",
+              "answer": 1,
+              "explanation": "31=5×6+1."
+            },
+            {
+              "id": "math-f-divisibility-q4",
+              "type": "number",
+              "prompt": "3-е положительное кратное числа 8?",
+              "answer": 24,
+              "explanation": "8×3=24."
+            }
+          ],
+          "homework": "Как отличить делитель от кратного? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-divisibility-c1",
+              "type": "number",
+              "prompt": "Остаток при делении 29 на 7?",
+              "answer": 1,
+              "explanation": "29=4×7+1."
+            },
+            {
+              "id": "math-f-divisibility-c2",
+              "type": "number",
+              "prompt": "6-е положительное кратное числа 9?",
+              "answer": 54,
+              "explanation": "9×6=54."
+            },
+            {
+              "id": "math-f-divisibility-c3",
+              "type": "number",
+              "prompt": "Остаток при делении 45 на 8?",
+              "answer": 5,
+              "explanation": "45=5×8+5."
+            },
+            {
+              "id": "math-f-divisibility-c4",
+              "type": "number",
+              "prompt": "12-е положительное кратное числа 5?",
+              "answer": 60,
+              "explanation": "5×12=60."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-divisibility-r1",
+              "type": "number",
+              "prompt": "Остаток при делении 52 на 9?",
+              "answer": 7,
+              "explanation": "52=5×9+7."
+            },
+            {
+              "id": "math-f-divisibility-r2",
+              "type": "number",
+              "prompt": "8-е положительное кратное числа 7?",
+              "answer": 56,
+              "explanation": "7×8=56."
+            },
+            {
+              "id": "math-f-divisibility-r3",
+              "type": "number",
+              "prompt": "Остаток при делении 38 на 6?",
+              "answer": 2,
+              "explanation": "38=6×6+2."
+            },
+            {
+              "id": "math-f-divisibility-r4",
+              "type": "number",
+              "prompt": "11-е положительное кратное числа 3?",
+              "answer": 33,
+              "explanation": "3×11=33."
+            }
+          ]
+        },
+        {
+          "id": "math-f-gcd-lcm",
+          "title": "НОД и НОК",
+          "theory": "НОД — самый большой общий делитель. НОК — самое маленькое положительное общее кратное. НОД нужен для сокращения дробей, НОК — для общего знаменателя. Для положительных чисел НОК(a,b)=a×b/НОД(a,b).",
+          "example": "НОД(18,24): Общие делители: 1, 2, 3, 6; наибольший 6.\nНОК(6,8): 6×8/2=24.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-gcd-lcm-q1",
+              "type": "number",
+              "prompt": "НОД(12,18)",
+              "answer": 6,
+              "explanation": "Общие делители: 1, 2, 3, 6; наибольший 6."
+            },
+            {
+              "id": "math-f-gcd-lcm-q2",
+              "type": "number",
+              "prompt": "НОК(4,10)",
+              "answer": 20,
+              "explanation": "4×10/2=20."
+            },
+            {
+              "id": "math-f-gcd-lcm-q3",
+              "type": "number",
+              "prompt": "НОД(15,25)",
+              "answer": 5,
+              "explanation": "Общие делители: 1, 5; наибольший 5."
+            },
+            {
+              "id": "math-f-gcd-lcm-q4",
+              "type": "number",
+              "prompt": "НОК(9,12)",
+              "answer": 36,
+              "explanation": "9×12/3=36."
+            }
+          ],
+          "homework": "Почему НОД(6,8)=2, а НОК(6,8)=24? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-gcd-lcm-c1",
+              "type": "number",
+              "prompt": "НОД(28,42)",
+              "answer": 14,
+              "explanation": "Общие делители: 1, 2, 7, 14; наибольший 14."
+            },
+            {
+              "id": "math-f-gcd-lcm-c2",
+              "type": "number",
+              "prompt": "НОК(8,14)",
+              "answer": 56,
+              "explanation": "8×14/2=56."
+            },
+            {
+              "id": "math-f-gcd-lcm-c3",
+              "type": "number",
+              "prompt": "НОД(16,40)",
+              "answer": 8,
+              "explanation": "Общие делители: 1, 2, 4, 8; наибольший 8."
+            },
+            {
+              "id": "math-f-gcd-lcm-c4",
+              "type": "number",
+              "prompt": "НОК(10,15)",
+              "answer": 30,
+              "explanation": "10×15/5=30."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-gcd-lcm-r1",
+              "type": "number",
+              "prompt": "НОД(21,35)",
+              "answer": 7,
+              "explanation": "Общие делители: 1, 7; наибольший 7."
+            },
+            {
+              "id": "math-f-gcd-lcm-r2",
+              "type": "number",
+              "prompt": "НОК(6,21)",
+              "answer": 42,
+              "explanation": "6×21/3=42."
+            },
+            {
+              "id": "math-f-gcd-lcm-r3",
+              "type": "number",
+              "prompt": "НОД(27,36)",
+              "answer": 9,
+              "explanation": "Общие делители: 1, 3, 9; наибольший 9."
+            },
+            {
+              "id": "math-f-gcd-lcm-r4",
+              "type": "number",
+              "prompt": "НОК(12,18)",
+              "answer": 36,
+              "explanation": "12×18/6=36."
+            }
+          ]
+        },
+        {
+          "id": "math-f-fraction-meaning",
+          "title": "Смысл обыкновенной дроби",
+          "theory": "Дробь a/b означает a одинаковых долей из b долей целого. Знаменатель — число равных частей, числитель — сколько частей взято. b не равен нулю. Дробь также означает деление.",
+          "example": "Из 8 равных частей взяли 3. Какая доля взята?: Дробь 3/8.\nЗнаменатель дроби 2/7?: Число под чертой: 7.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-fraction-meaning-q1",
+              "type": "number",
+              "prompt": "Из 5 равных частей взяли 2. Какая доля взята?",
+              "answer": 0.4,
+              "explanation": "Дробь 2/5."
+            },
+            {
+              "id": "math-f-fraction-meaning-q2",
+              "type": "number",
+              "prompt": "Знаменатель дроби 3/8?",
+              "answer": 8,
+              "explanation": "Число под чертой: 8."
+            },
+            {
+              "id": "math-f-fraction-meaning-q3",
+              "type": "number",
+              "prompt": "Из 7 равных частей взяли 4. Какая доля взята?",
+              "answer": 0.5714285714285714,
+              "explanation": "Дробь 4/7."
+            },
+            {
+              "id": "math-f-fraction-meaning-q4",
+              "type": "number",
+              "prompt": "Знаменатель дроби 4/9?",
+              "answer": 9,
+              "explanation": "Число под чертой: 9."
+            }
+          ],
+          "homework": "Что означают 3 и 8 в дроби 3/8? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-fraction-meaning-c1",
+              "type": "number",
+              "prompt": "Из 6 равных частей взяли 1. Какая доля взята?",
+              "answer": 0.16666666666666666,
+              "explanation": "Дробь 1/6."
+            },
+            {
+              "id": "math-f-fraction-meaning-c2",
+              "type": "number",
+              "prompt": "Знаменатель дроби 5/12?",
+              "answer": 12,
+              "explanation": "Число под чертой: 12."
+            },
+            {
+              "id": "math-f-fraction-meaning-c3",
+              "type": "number",
+              "prompt": "Из 9 равных частей взяли 5. Какая доля взята?",
+              "answer": 0.5555555555555556,
+              "explanation": "Дробь 5/9."
+            },
+            {
+              "id": "math-f-fraction-meaning-c4",
+              "type": "number",
+              "prompt": "Знаменатель дроби 1/5?",
+              "answer": 5,
+              "explanation": "Число под чертой: 5."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-fraction-meaning-r1",
+              "type": "number",
+              "prompt": "Из 4 равных частей взяли 3. Какая доля взята?",
+              "answer": 0.75,
+              "explanation": "Дробь 3/4."
+            },
+            {
+              "id": "math-f-fraction-meaning-r2",
+              "type": "number",
+              "prompt": "Знаменатель дроби 2/3?",
+              "answer": 3,
+              "explanation": "Число под чертой: 3."
+            },
+            {
+              "id": "math-f-fraction-meaning-r3",
+              "type": "number",
+              "prompt": "Из 10 равных частей взяли 7. Какая доля взята?",
+              "answer": 0.7,
+              "explanation": "Дробь 7/10."
+            },
+            {
+              "id": "math-f-fraction-meaning-r4",
+              "type": "number",
+              "prompt": "Знаменатель дроби 7/11?",
+              "answer": 11,
+              "explanation": "Число под чертой: 11."
+            }
+          ]
+        },
+        {
+          "id": "math-f-improper",
+          "title": "Правильные и неправильные дроби",
+          "theory": "Правильная положительная дробь имеет числитель меньше знаменателя. При равных числах дробь равна единице. Неправильная дробь имеет числитель не меньше знаменателя; её можно представить как целое и остаток.",
+          "example": "Сколько целых единиц в 9/4?: 9=2×4+1.\nЧислитель остаточной дроби при выделении целой части из 11/4?: 11=2×4+3; остаток 3.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-improper-q1",
+              "type": "number",
+              "prompt": "Сколько целых единиц в 11/3?",
+              "answer": 3,
+              "explanation": "11=3×3+2."
+            },
+            {
+              "id": "math-f-improper-q2",
+              "type": "number",
+              "prompt": "Числитель остаточной дроби при выделении целой части из 13/3?",
+              "answer": 1,
+              "explanation": "13=4×3+1; остаток 1."
+            },
+            {
+              "id": "math-f-improper-q3",
+              "type": "number",
+              "prompt": "Сколько целых единиц в 17/5?",
+              "answer": 3,
+              "explanation": "17=3×5+2."
+            },
+            {
+              "id": "math-f-improper-q4",
+              "type": "number",
+              "prompt": "Числитель остаточной дроби при выделении целой части из 19/5?",
+              "answer": 4,
+              "explanation": "19=3×5+4; остаток 4."
+            }
+          ],
+          "homework": "Почему 9/4 больше двух? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-improper-c1",
+              "type": "number",
+              "prompt": "Сколько целых единиц в 13/6?",
+              "answer": 2,
+              "explanation": "13=2×6+1."
+            },
+            {
+              "id": "math-f-improper-c2",
+              "type": "number",
+              "prompt": "Числитель остаточной дроби при выделении целой части из 17/6?",
+              "answer": 5,
+              "explanation": "17=2×6+5; остаток 5."
+            },
+            {
+              "id": "math-f-improper-c3",
+              "type": "number",
+              "prompt": "Сколько целых единиц в 19/4?",
+              "answer": 4,
+              "explanation": "19=4×4+3."
+            },
+            {
+              "id": "math-f-improper-c4",
+              "type": "number",
+              "prompt": "Числитель остаточной дроби при выделении целой части из 23/4?",
+              "answer": 3,
+              "explanation": "23=5×4+3; остаток 3."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-improper-r1",
+              "type": "number",
+              "prompt": "Сколько целых единиц в 23/7?",
+              "answer": 3,
+              "explanation": "23=3×7+2."
+            },
+            {
+              "id": "math-f-improper-r2",
+              "type": "number",
+              "prompt": "Числитель остаточной дроби при выделении целой части из 25/7?",
+              "answer": 4,
+              "explanation": "25=3×7+4; остаток 4."
+            },
+            {
+              "id": "math-f-improper-r3",
+              "type": "number",
+              "prompt": "Сколько целых единиц в 26/9?",
+              "answer": 2,
+              "explanation": "26=2×9+8."
+            },
+            {
+              "id": "math-f-improper-r4",
+              "type": "number",
+              "prompt": "Числитель остаточной дроби при выделении целой части из 28/9?",
+              "answer": 1,
+              "explanation": "28=3×9+1; остаток 1."
+            }
+          ]
+        },
+        {
+          "id": "math-f-mixed",
+          "title": "Смешанные числа",
+          "theory": "Смешанное число — сумма целой и дробной частей: 2 1/3 = 7/3. Умножь целую часть на знаменатель, прибавь числитель и сохрани знаменатель.",
+          "example": "Числитель неправильной дроби со знаменателем 3 для 2 1/3?: 2×3+1=7.\nЗапиши 2 1/4 одним числом или дробью.: 2 + 1/4 = 9/4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-mixed-q1",
+              "type": "number",
+              "prompt": "Числитель неправильной дроби со знаменателем 5 для 3 2/5?",
+              "answer": 17,
+              "explanation": "3×5+2=17."
+            },
+            {
+              "id": "math-f-mixed-q2",
+              "type": "number",
+              "prompt": "Запиши 1 1/2 одним числом или дробью.",
+              "answer": 1.5,
+              "explanation": "1 + 1/2 = 3/2."
+            },
+            {
+              "id": "math-f-mixed-q3",
+              "type": "number",
+              "prompt": "Числитель неправильной дроби со знаменателем 4 для 1 3/4?",
+              "answer": 7,
+              "explanation": "1×4+3=7."
+            },
+            {
+              "id": "math-f-mixed-q4",
+              "type": "number",
+              "prompt": "Запиши 3 3/4 одним числом или дробью.",
+              "answer": 3.75,
+              "explanation": "3 + 3/4 = 15/4."
+            }
+          ],
+          "homework": "Как превратить 3 2/5 в неправильную дробь? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-mixed-c1",
+              "type": "number",
+              "prompt": "Числитель неправильной дроби со знаменателем 6 для 4 1/6?",
+              "answer": 25,
+              "explanation": "4×6+1=25."
+            },
+            {
+              "id": "math-f-mixed-c2",
+              "type": "number",
+              "prompt": "Запиши 2 2/5 одним числом или дробью.",
+              "answer": 2.4,
+              "explanation": "2 + 2/5 = 12/5."
+            },
+            {
+              "id": "math-f-mixed-c3",
+              "type": "number",
+              "prompt": "Числитель неправильной дроби со знаменателем 7 для 2 5/7?",
+              "answer": 19,
+              "explanation": "2×7+5=19."
+            },
+            {
+              "id": "math-f-mixed-c4",
+              "type": "number",
+              "prompt": "Запиши 4 1/5 одним числом или дробью.",
+              "answer": 4.2,
+              "explanation": "4 + 1/5 = 21/5."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-mixed-r1",
+              "type": "number",
+              "prompt": "Числитель неправильной дроби со знаменателем 9 для 5 2/9?",
+              "answer": 47,
+              "explanation": "5×9+2=47."
+            },
+            {
+              "id": "math-f-mixed-r2",
+              "type": "number",
+              "prompt": "Запиши 5 1/2 одним числом или дробью.",
+              "answer": 5.5,
+              "explanation": "5 + 1/2 = 11/2."
+            },
+            {
+              "id": "math-f-mixed-r3",
+              "type": "number",
+              "prompt": "Числитель неправильной дроби со знаменателем 8 для 3 4/8?",
+              "answer": 28,
+              "explanation": "3×8+4=28."
+            },
+            {
+              "id": "math-f-mixed-r4",
+              "type": "number",
+              "prompt": "Запиши 1 3/5 одним числом или дробью.",
+              "answer": 1.6,
+              "explanation": "1 + 3/5 = 8/5."
+            }
+          ]
+        },
+        {
+          "id": "math-f-reduce",
+          "title": "Сокращение дробей",
+          "theory": "Равные дроби описывают одинаковую долю. Раздели числитель и знаменатель на общий ненулевой делитель; значение не изменится. Для полного сокращения используй НОД.",
+          "example": "Числитель несократимой дроби 12/18?: Раздели оба на 6: 2/3.\nЗнаменатель несократимой дроби 12/18?: Раздели оба на 6: 2/3.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-reduce-q1",
+              "type": "number",
+              "prompt": "Числитель несократимой дроби 18/24?",
+              "answer": 3,
+              "explanation": "Раздели оба на 6: 3/4."
+            },
+            {
+              "id": "math-f-reduce-q2",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби 20/30?",
+              "answer": 3,
+              "explanation": "Раздели оба на 10: 2/3."
+            },
+            {
+              "id": "math-f-reduce-q3",
+              "type": "number",
+              "prompt": "Числитель несократимой дроби 15/35?",
+              "answer": 3,
+              "explanation": "Раздели оба на 5: 3/7."
+            },
+            {
+              "id": "math-f-reduce-q4",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби 24/36?",
+              "answer": 3,
+              "explanation": "Раздели оба на 12: 2/3."
+            }
+          ],
+          "homework": "Почему 6/8 равно 3/4? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-reduce-c1",
+              "type": "number",
+              "prompt": "Числитель несократимой дроби 21/28?",
+              "answer": 3,
+              "explanation": "Раздели оба на 7: 3/4."
+            },
+            {
+              "id": "math-f-reduce-c2",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби 28/42?",
+              "answer": 3,
+              "explanation": "Раздели оба на 14: 2/3."
+            },
+            {
+              "id": "math-f-reduce-c3",
+              "type": "number",
+              "prompt": "Числитель несократимой дроби 16/40?",
+              "answer": 2,
+              "explanation": "Раздели оба на 8: 2/5."
+            },
+            {
+              "id": "math-f-reduce-c4",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби 18/48?",
+              "answer": 8,
+              "explanation": "Раздели оба на 6: 3/8."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-reduce-r1",
+              "type": "number",
+              "prompt": "Числитель несократимой дроби 27/45?",
+              "answer": 3,
+              "explanation": "Раздели оба на 9: 3/5."
+            },
+            {
+              "id": "math-f-reduce-r2",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби 35/49?",
+              "answer": 7,
+              "explanation": "Раздели оба на 7: 5/7."
+            },
+            {
+              "id": "math-f-reduce-r3",
+              "type": "number",
+              "prompt": "Числитель несократимой дроби 14/42?",
+              "answer": 1,
+              "explanation": "Раздели оба на 14: 1/3."
+            },
+            {
+              "id": "math-f-reduce-r4",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби 32/56?",
+              "answer": 7,
+              "explanation": "Раздели оба на 8: 4/7."
+            }
+          ]
+        },
+        {
+          "id": "math-f-compare",
+          "title": "Сравнение дробей",
+          "theory": "При одинаковых знаменателях больше дробь с большим числителем. При разных приведи к общему знаменателю. Для положительных знаменателей можно сравнить перекрёстные произведения a×d и c×b.",
+          "example": "Сравни 1/2 и 1/3: 1 — первая больше, −1 — меньше, 0 — равны.: Сравни 3 и 2.\nСравни 1/2 и 2/4: 1 — первая больше, −1 — меньше, 0 — равны.: Перекрёстные произведения 4 и 4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-compare-q1",
+              "type": "number",
+              "prompt": "Сравни 1/4 и 1/6: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 6 и 4."
+            },
+            {
+              "id": "math-f-compare-q2",
+              "type": "number",
+              "prompt": "Сравни 2/5 и 3/5: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Перекрёстные произведения 10 и 15."
+            },
+            {
+              "id": "math-f-compare-q3",
+              "type": "number",
+              "prompt": "Сравни 2/3 и 1/5: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 10 и 3."
+            },
+            {
+              "id": "math-f-compare-q4",
+              "type": "number",
+              "prompt": "Сравни 3/4 и 5/6: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Перекрёстные произведения 18 и 20."
+            }
+          ],
+          "homework": "Почему 1/2 больше 1/3? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-compare-c1",
+              "type": "number",
+              "prompt": "Сравни 3/4 и 1/8: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 24 и 4."
+            },
+            {
+              "id": "math-f-compare-c2",
+              "type": "number",
+              "prompt": "Сравни 4/9 и 2/3: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Перекрёстные произведения 12 и 18."
+            },
+            {
+              "id": "math-f-compare-c3",
+              "type": "number",
+              "prompt": "Сравни 2/5 и 1/3: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 6 и 5."
+            },
+            {
+              "id": "math-f-compare-c4",
+              "type": "number",
+              "prompt": "Сравни 5/8 и 1/2: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Перекрёстные произведения 10 и 8."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-compare-r1",
+              "type": "number",
+              "prompt": "Сравни 3/5 и 1/4: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 12 и 5."
+            },
+            {
+              "id": "math-f-compare-r2",
+              "type": "number",
+              "prompt": "Сравни 3/7 и 4/7: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Перекрёстные произведения 21 и 28."
+            },
+            {
+              "id": "math-f-compare-r3",
+              "type": "number",
+              "prompt": "Сравни 4/7 и 1/2: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 8 и 7."
+            },
+            {
+              "id": "math-f-compare-r4",
+              "type": "number",
+              "prompt": "Сравни 6/10 и 3/5: 1 — первая больше, −1 — меньше, 0 — равны.",
+              "answer": 0,
+              "explanation": "Перекрёстные произведения 30 и 30."
+            }
+          ]
+        },
+        {
+          "id": "math-f-fraction-add",
+          "title": "Сложение и вычитание дробей",
+          "theory": "Складывают доли одинакового размера. При равных знаменателях меняется числитель. Иначе приведи к общему знаменателю (например, НОК), затем сократи результат.",
+          "example": "1/2 + 1/3 (число или дробь): Приведи к знаменателю 6: 3/6 + 2/6. Сократи: 5/6.\n3/4 − 1/2 (число или дробь): Приведи к знаменателю 8: 6/8 − 4/8. Сократи: 1/4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-fraction-add-q1",
+              "type": "number",
+              "prompt": "1/4 + 1/6 (число или дробь)",
+              "answer": 0.4166666666666667,
+              "explanation": "Приведи к знаменателю 24: 6/24 + 4/24. Сократи: 5/12."
+            },
+            {
+              "id": "math-f-fraction-add-q2",
+              "type": "number",
+              "prompt": "5/6 − 1/3 (число или дробь)",
+              "answer": 0.5,
+              "explanation": "Приведи к знаменателю 18: 15/18 − 6/18. Сократи: 1/2."
+            },
+            {
+              "id": "math-f-fraction-add-q3",
+              "type": "number",
+              "prompt": "2/3 + 1/5 (число или дробь)",
+              "answer": 0.8666666666666667,
+              "explanation": "Приведи к знаменателю 15: 10/15 + 3/15. Сократи: 13/15."
+            },
+            {
+              "id": "math-f-fraction-add-q4",
+              "type": "number",
+              "prompt": "7/8 − 1/4 (число или дробь)",
+              "answer": 0.625,
+              "explanation": "Приведи к знаменателю 32: 28/32 − 8/32. Сократи: 5/8."
+            }
+          ],
+          "homework": "Почему 1/2+1/3 не равно 2/5? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-fraction-add-c1",
+              "type": "number",
+              "prompt": "3/4 + 1/8 (число или дробь)",
+              "answer": 0.875,
+              "explanation": "Приведи к знаменателю 32: 24/32 + 4/32. Сократи: 7/8."
+            },
+            {
+              "id": "math-f-fraction-add-c2",
+              "type": "number",
+              "prompt": "4/5 − 1/2 (число или дробь)",
+              "answer": 0.3,
+              "explanation": "Приведи к знаменателю 10: 8/10 − 5/10. Сократи: 3/10."
+            },
+            {
+              "id": "math-f-fraction-add-c3",
+              "type": "number",
+              "prompt": "2/5 + 1/3 (число или дробь)",
+              "answer": 0.7333333333333333,
+              "explanation": "Приведи к знаменателю 15: 6/15 + 5/15. Сократи: 11/15."
+            },
+            {
+              "id": "math-f-fraction-add-c4",
+              "type": "number",
+              "prompt": "5/7 − 2/7 (число или дробь)",
+              "answer": 0.42857142857142855,
+              "explanation": "Приведи к знаменателю 49: 35/49 − 14/49. Сократи: 3/7."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-fraction-add-r1",
+              "type": "number",
+              "prompt": "3/5 + 1/4 (число или дробь)",
+              "answer": 0.85,
+              "explanation": "Приведи к знаменателю 20: 12/20 + 5/20. Сократи: 17/20."
+            },
+            {
+              "id": "math-f-fraction-add-r2",
+              "type": "number",
+              "prompt": "7/9 − 1/3 (число или дробь)",
+              "answer": 0.4444444444444444,
+              "explanation": "Приведи к знаменателю 27: 21/27 − 9/27. Сократи: 4/9."
+            },
+            {
+              "id": "math-f-fraction-add-r3",
+              "type": "number",
+              "prompt": "4/7 + 1/2 (число или дробь)",
+              "answer": 1.0714285714285714,
+              "explanation": "Приведи к знаменателю 14: 8/14 + 7/14. Сократи: 15/14."
+            },
+            {
+              "id": "math-f-fraction-add-r4",
+              "type": "number",
+              "prompt": "9/10 − 2/5 (число или дробь)",
+              "answer": 0.5,
+              "explanation": "Приведи к знаменателю 50: 45/50 − 20/50. Сократи: 1/2."
+            }
+          ]
+        },
+        {
+          "id": "math-f-fraction-multiply",
+          "title": "Умножение дробей",
+          "theory": "Умножь числители друг на друга и знаменатели друг на друга. Сократи результат. Можно предварительно сокращать множители числителя и знаменателя; общий знаменатель не нужен.",
+          "example": "1/2 × 1/3 (число или дробь): Перемножь числители и знаменатели: 1/6. Сократи: 1/6.\n3/8 × 4/9 (число или дробь): Перемножь числители и знаменатели: 12/72. Сократи: 1/6.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-fraction-multiply-q1",
+              "type": "number",
+              "prompt": "1/4 × 1/6 (число или дробь)",
+              "answer": 0.041666666666666664,
+              "explanation": "Перемножь числители и знаменатели: 1/24. Сократи: 1/24."
+            },
+            {
+              "id": "math-f-fraction-multiply-q2",
+              "type": "number",
+              "prompt": "2/5 × 5/6 (число или дробь)",
+              "answer": 0.3333333333333333,
+              "explanation": "Перемножь числители и знаменатели: 10/30. Сократи: 1/3."
+            },
+            {
+              "id": "math-f-fraction-multiply-q3",
+              "type": "number",
+              "prompt": "2/3 × 1/5 (число или дробь)",
+              "answer": 0.13333333333333333,
+              "explanation": "Перемножь числители и знаменатели: 2/15. Сократи: 2/15."
+            },
+            {
+              "id": "math-f-fraction-multiply-q4",
+              "type": "number",
+              "prompt": "7/9 × 3/14 (число или дробь)",
+              "answer": 0.16666666666666666,
+              "explanation": "Перемножь числители и знаменатели: 21/126. Сократи: 1/6."
+            }
+          ],
+          "homework": "Почему 1/2×1/2 равно 1/4? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-fraction-multiply-c1",
+              "type": "number",
+              "prompt": "3/4 × 1/8 (число или дробь)",
+              "answer": 0.09375,
+              "explanation": "Перемножь числители и знаменатели: 3/32. Сократи: 3/32."
+            },
+            {
+              "id": "math-f-fraction-multiply-c2",
+              "type": "number",
+              "prompt": "4/7 × 7/8 (число или дробь)",
+              "answer": 0.5,
+              "explanation": "Перемножь числители и знаменатели: 28/56. Сократи: 1/2."
+            },
+            {
+              "id": "math-f-fraction-multiply-c3",
+              "type": "number",
+              "prompt": "2/5 × 1/3 (число или дробь)",
+              "answer": 0.13333333333333333,
+              "explanation": "Перемножь числители и знаменатели: 2/15. Сократи: 2/15."
+            },
+            {
+              "id": "math-f-fraction-multiply-c4",
+              "type": "number",
+              "prompt": "5/12 × 6/10 (число или дробь)",
+              "answer": 0.25,
+              "explanation": "Перемножь числители и знаменатели: 30/120. Сократи: 1/4."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-fraction-multiply-r1",
+              "type": "number",
+              "prompt": "3/5 × 1/4 (число или дробь)",
+              "answer": 0.15,
+              "explanation": "Перемножь числители и знаменатели: 3/20. Сократи: 3/20."
+            },
+            {
+              "id": "math-f-fraction-multiply-r2",
+              "type": "number",
+              "prompt": "3/10 × 5/9 (число или дробь)",
+              "answer": 0.16666666666666666,
+              "explanation": "Перемножь числители и знаменатели: 15/90. Сократи: 1/6."
+            },
+            {
+              "id": "math-f-fraction-multiply-r3",
+              "type": "number",
+              "prompt": "4/7 × 1/2 (число или дробь)",
+              "answer": 0.2857142857142857,
+              "explanation": "Перемножь числители и знаменатели: 4/14. Сократи: 2/7."
+            },
+            {
+              "id": "math-f-fraction-multiply-r4",
+              "type": "number",
+              "prompt": "4/15 × 5/8 (число или дробь)",
+              "answer": 0.16666666666666666,
+              "explanation": "Перемножь числители и знаменатели: 20/120. Сократи: 1/6."
+            }
+          ]
+        },
+        {
+          "id": "math-f-fraction-divide",
+          "title": "Деление дробей",
+          "theory": "Деление на ненулевую дробь заменяется умножением на обратную: a/b ÷ c/d = a/b × d/c. Переворачивается только делитель. Деление на 1/2 показывает, сколько половин содержится в числе.",
+          "example": "1/2 ÷ 1/3 (число или дробь): Переверни делитель: 1/2 × 3/1 = 3/2. Сократи: 3/2.\n2/3 ÷ 4/5 (число или дробь): Переверни делитель: 2/3 × 5/4 = 10/12. Сократи: 5/6.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-fraction-divide-q1",
+              "type": "number",
+              "prompt": "1/4 ÷ 1/6 (число или дробь)",
+              "answer": 1.5,
+              "explanation": "Переверни делитель: 1/4 × 6/1 = 6/4. Сократи: 3/2."
+            },
+            {
+              "id": "math-f-fraction-divide-q2",
+              "type": "number",
+              "prompt": "3/4 ÷ 1/2 (число или дробь)",
+              "answer": 1.5,
+              "explanation": "Переверни делитель: 3/4 × 2/1 = 6/4. Сократи: 3/2."
+            },
+            {
+              "id": "math-f-fraction-divide-q3",
+              "type": "number",
+              "prompt": "2/3 ÷ 1/5 (число или дробь)",
+              "answer": 3.3333333333333335,
+              "explanation": "Переверни делитель: 2/3 × 5/1 = 10/3. Сократи: 10/3."
+            },
+            {
+              "id": "math-f-fraction-divide-q4",
+              "type": "number",
+              "prompt": "5/6 ÷ 2/3 (число или дробь)",
+              "answer": 1.25,
+              "explanation": "Переверни делитель: 5/6 × 3/2 = 15/12. Сократи: 5/4."
+            }
+          ],
+          "homework": "Почему 3/4 ÷ 1/2 больше единицы? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-fraction-divide-c1",
+              "type": "number",
+              "prompt": "3/4 ÷ 1/8 (число или дробь)",
+              "answer": 6,
+              "explanation": "Переверни делитель: 3/4 × 8/1 = 24/4. Сократи: 6/1."
+            },
+            {
+              "id": "math-f-fraction-divide-c2",
+              "type": "number",
+              "prompt": "7/8 ÷ 7/4 (число или дробь)",
+              "answer": 0.5,
+              "explanation": "Переверни делитель: 7/8 × 4/7 = 28/56. Сократи: 1/2."
+            },
+            {
+              "id": "math-f-fraction-divide-c3",
+              "type": "number",
+              "prompt": "2/5 ÷ 1/3 (число или дробь)",
+              "answer": 1.2,
+              "explanation": "Переверни делитель: 2/5 × 3/1 = 6/5. Сократи: 6/5."
+            },
+            {
+              "id": "math-f-fraction-divide-c4",
+              "type": "number",
+              "prompt": "3/5 ÷ 9/10 (число или дробь)",
+              "answer": 0.6666666666666666,
+              "explanation": "Переверни делитель: 3/5 × 10/9 = 30/45. Сократи: 2/3."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-fraction-divide-r1",
+              "type": "number",
+              "prompt": "3/5 ÷ 1/4 (число или дробь)",
+              "answer": 2.4,
+              "explanation": "Переверни делитель: 3/5 × 4/1 = 12/5. Сократи: 12/5."
+            },
+            {
+              "id": "math-f-fraction-divide-r2",
+              "type": "number",
+              "prompt": "4/9 ÷ 2/3 (число или дробь)",
+              "answer": 0.6666666666666666,
+              "explanation": "Переверни делитель: 4/9 × 3/2 = 12/18. Сократи: 2/3."
+            },
+            {
+              "id": "math-f-fraction-divide-r3",
+              "type": "number",
+              "prompt": "4/7 ÷ 1/2 (число или дробь)",
+              "answer": 1.1428571428571428,
+              "explanation": "Переверни делитель: 4/7 × 2/1 = 8/7. Сократи: 8/7."
+            },
+            {
+              "id": "math-f-fraction-divide-r4",
+              "type": "number",
+              "prompt": "5/7 ÷ 10/21 (число или дробь)",
+              "answer": 1.5,
+              "explanation": "Переверни делитель: 5/7 × 21/10 = 105/70. Сократи: 3/2."
+            }
+          ]
+        },
+        {
+          "id": "math-f-part-whole",
+          "title": "Нахождение части и целого",
+          "theory": "Чтобы найти a/b от N, раздели N на b, затем умножь на a. Чтобы восстановить N по известной части P, раздели P на a и умножь на b (a ненулевое).",
+          "example": "3/5 от 40?: 40÷5×3=24.\n3/5 числа равны 24. Найди число.: 24÷3×5=40.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-part-whole-q1",
+              "type": "number",
+              "prompt": "3/4 от 48?",
+              "answer": 36,
+              "explanation": "48÷4×3=36."
+            },
+            {
+              "id": "math-f-part-whole-q2",
+              "type": "number",
+              "prompt": "2/3 числа равны 18. Найди число.",
+              "answer": 27,
+              "explanation": "18÷2×3=27."
+            },
+            {
+              "id": "math-f-part-whole-q3",
+              "type": "number",
+              "prompt": "2/7 от 35?",
+              "answer": 10,
+              "explanation": "35÷7×2=10."
+            },
+            {
+              "id": "math-f-part-whole-q4",
+              "type": "number",
+              "prompt": "3/4 числа равны 15. Найди число.",
+              "answer": 20,
+              "explanation": "15÷3×4=20."
+            }
+          ],
+          "homework": "Как восстановить число, если 2/3 от него равны 10? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-part-whole-c1",
+              "type": "number",
+              "prompt": "5/6 от 60?",
+              "answer": 50,
+              "explanation": "60÷6×5=50."
+            },
+            {
+              "id": "math-f-part-whole-c2",
+              "type": "number",
+              "prompt": "4/7 числа равны 28. Найди число.",
+              "answer": 49,
+              "explanation": "28÷4×7=49."
+            },
+            {
+              "id": "math-f-part-whole-c3",
+              "type": "number",
+              "prompt": "7/9 от 72?",
+              "answer": 56,
+              "explanation": "72÷9×7=56."
+            },
+            {
+              "id": "math-f-part-whole-c4",
+              "type": "number",
+              "prompt": "3/8 числа равны 36. Найди число.",
+              "answer": 96,
+              "explanation": "36÷3×8=96."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-part-whole-r1",
+              "type": "number",
+              "prompt": "4/7 от 56?",
+              "answer": 32,
+              "explanation": "56÷7×4=32."
+            },
+            {
+              "id": "math-f-part-whole-r2",
+              "type": "number",
+              "prompt": "5/6 числа равны 20. Найди число.",
+              "answer": 24,
+              "explanation": "20÷5×6=24."
+            },
+            {
+              "id": "math-f-part-whole-r3",
+              "type": "number",
+              "prompt": "2/5 от 45?",
+              "answer": 18,
+              "explanation": "45÷5×2=18."
+            },
+            {
+              "id": "math-f-part-whole-r4",
+              "type": "number",
+              "prompt": "3/7 числа равны 21. Найди число.",
+              "answer": 49,
+              "explanation": "21÷3×7=49."
+            }
+          ]
+        },
         {
           "id": "math-1",
           "title": "Дроби: части целого",
@@ -202,6 +1872,790 @@
           ]
         },
         {
+          "id": "math-f-decimal-place",
+          "title": "Десятичная запись",
+          "theory": "После запятой идут десятые, сотые, тысячные: 0,3=3/10; 0,03=3/100. Нули справа от последней цифры дробной части не меняют значение.",
+          "example": "Запиши 3 десятых десятичным числом.: 3/10=0,3.\nЗапиши 7 сотых десятичным числом.: 7/100=0,07.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-decimal-place-q1",
+              "type": "number",
+              "prompt": "Запиши 5 десятых десятичным числом.",
+              "answer": 0.5,
+              "explanation": "5/10=0,5."
+            },
+            {
+              "id": "math-f-decimal-place-q2",
+              "type": "number",
+              "prompt": "Запиши 13 сотых десятичным числом.",
+              "answer": 0.13,
+              "explanation": "13/100=0,13."
+            },
+            {
+              "id": "math-f-decimal-place-q3",
+              "type": "number",
+              "prompt": "Запиши 8 десятых десятичным числом.",
+              "answer": 0.8,
+              "explanation": "8/10=0,8."
+            },
+            {
+              "id": "math-f-decimal-place-q4",
+              "type": "number",
+              "prompt": "Запиши 28 сотых десятичным числом.",
+              "answer": 0.28,
+              "explanation": "28/100=0,28."
+            }
+          ],
+          "homework": "Что означает цифра 7 в числе 2,07? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-decimal-place-c1",
+              "type": "number",
+              "prompt": "Запиши 2 десятых десятичным числом.",
+              "answer": 0.2,
+              "explanation": "2/10=0,2."
+            },
+            {
+              "id": "math-f-decimal-place-c2",
+              "type": "number",
+              "prompt": "Запиши 4 сотых десятичным числом.",
+              "answer": 0.04,
+              "explanation": "4/100=0,04."
+            },
+            {
+              "id": "math-f-decimal-place-c3",
+              "type": "number",
+              "prompt": "Запиши 6 десятых десятичным числом.",
+              "answer": 0.6,
+              "explanation": "6/10=0,6."
+            },
+            {
+              "id": "math-f-decimal-place-c4",
+              "type": "number",
+              "prompt": "Запиши 56 сотых десятичным числом.",
+              "answer": 0.56,
+              "explanation": "56/100=0,56."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-decimal-place-r1",
+              "type": "number",
+              "prompt": "Запиши 9 десятых десятичным числом.",
+              "answer": 0.9,
+              "explanation": "9/10=0,9."
+            },
+            {
+              "id": "math-f-decimal-place-r2",
+              "type": "number",
+              "prompt": "Запиши 81 сотых десятичным числом.",
+              "answer": 0.81,
+              "explanation": "81/100=0,81."
+            },
+            {
+              "id": "math-f-decimal-place-r3",
+              "type": "number",
+              "prompt": "Запиши 4 десятых десятичным числом.",
+              "answer": 0.4,
+              "explanation": "4/10=0,4."
+            },
+            {
+              "id": "math-f-decimal-place-r4",
+              "type": "number",
+              "prompt": "Запиши 39 сотых десятичным числом.",
+              "answer": 0.39,
+              "explanation": "39/100=0,39."
+            }
+          ]
+        },
+        {
+          "id": "math-f-decimal-compare",
+          "title": "Сравнение и округление",
+          "theory": "Сначала сравни целые части, затем десятые, сотые и следующие разряды. При необходимости допиши нули справа. При округлении до десятых смотри на сотые: 0–4 сохраняют предыдущую цифру, 5–9 увеличивают её.",
+          "example": "Сравни 0,9 и 0,85: 1 — первое больше, −1 — меньше, 0 — равны.: Сравни 90 и 85 сотых.\nОкругли 0,34 до десятых.: Сотые: 4. Результат 0,3.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-decimal-compare-q1",
+              "type": "number",
+              "prompt": "Сравни 0,4 и 0,45: 1 — первое больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Сравни 40 и 45 сотых."
+            },
+            {
+              "id": "math-f-decimal-compare-q2",
+              "type": "number",
+              "prompt": "Округли 0,36 до десятых.",
+              "answer": 0.4,
+              "explanation": "Сотые: 6. Результат 0,4."
+            },
+            {
+              "id": "math-f-decimal-compare-q3",
+              "type": "number",
+              "prompt": "Сравни 0,75 и 0,7: 1 — первое больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 75 и 70 сотых."
+            },
+            {
+              "id": "math-f-decimal-compare-q4",
+              "type": "number",
+              "prompt": "Округли 1,25 до десятых.",
+              "answer": 1.3,
+              "explanation": "Сотые: 5. Результат 1,3."
+            }
+          ],
+          "homework": "Почему 0,9 больше 0,85? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-decimal-compare-c1",
+              "type": "number",
+              "prompt": "Сравни 0,12 и 0,21: 1 — первое больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Сравни 12 и 21 сотых."
+            },
+            {
+              "id": "math-f-decimal-compare-c2",
+              "type": "number",
+              "prompt": "Округли 1,79 до десятых.",
+              "answer": 1.8,
+              "explanation": "Сотые: 9. Результат 1,8."
+            },
+            {
+              "id": "math-f-decimal-compare-c3",
+              "type": "number",
+              "prompt": "Сравни 0,3 и 0,3: 1 — первое больше, −1 — меньше, 0 — равны.",
+              "answer": 0,
+              "explanation": "Сравни 30 и 30 сотых."
+            },
+            {
+              "id": "math-f-decimal-compare-c4",
+              "type": "number",
+              "prompt": "Округли 2,45 до десятых.",
+              "answer": 2.5,
+              "explanation": "Сотые: 5. Результат 2,5."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-decimal-compare-r1",
+              "type": "number",
+              "prompt": "Сравни 0,06 и 0,6: 1 — первое больше, −1 — меньше, 0 — равны.",
+              "answer": -1,
+              "explanation": "Сравни 6 и 60 сотых."
+            },
+            {
+              "id": "math-f-decimal-compare-r2",
+              "type": "number",
+              "prompt": "Округли 2,61 до десятых.",
+              "answer": 2.6,
+              "explanation": "Сотые: 1. Результат 2,6."
+            },
+            {
+              "id": "math-f-decimal-compare-r3",
+              "type": "number",
+              "prompt": "Сравни 0,99 и 0,9: 1 — первое больше, −1 — меньше, 0 — равны.",
+              "answer": 1,
+              "explanation": "Сравни 99 и 90 сотых."
+            },
+            {
+              "id": "math-f-decimal-compare-r4",
+              "type": "number",
+              "prompt": "Округли 2,98 до десятых.",
+              "answer": 3,
+              "explanation": "Сотые: 8. Результат 3."
+            }
+          ]
+        },
+        {
+          "id": "math-f-decimal-arithmetic",
+          "title": "Арифметика десятичных дробей",
+          "theory": "При сложении и вычитании выровняй запятые. При умножении перемножь целые записи, затем отдели столько дробных знаков, сколько их в обоих множителях вместе. При делении перенеси запятую в обоих числах одинаково, чтобы делитель стал целым.",
+          "example": "0,6×0,4: 6×4=24; две цифры после запятой: 0,24.\n2,4÷0,6: Умножь оба на 10: 24÷6=4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-decimal-arithmetic-q1",
+              "type": "number",
+              "prompt": "0,7×0,3",
+              "answer": 0.21,
+              "explanation": "7×3=21; две цифры после запятой: 0,21."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-q2",
+              "type": "number",
+              "prompt": "3,5÷0,5",
+              "answer": 7,
+              "explanation": "Умножь оба на 10: 35÷5=7."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-q3",
+              "type": "number",
+              "prompt": "0,8×0,5",
+              "answer": 0.4,
+              "explanation": "8×5=40; две цифры после запятой: 0,4."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-q4",
+              "type": "number",
+              "prompt": "4,8÷0,8",
+              "answer": 6,
+              "explanation": "Умножь оба на 10: 48÷8=6."
+            }
+          ],
+          "homework": "Почему 0,6×0,4=0,24, а не 2,4? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-decimal-arithmetic-c1",
+              "type": "number",
+              "prompt": "0,9×0,2",
+              "answer": 0.18,
+              "explanation": "9×2=18; две цифры после запятой: 0,18."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-c2",
+              "type": "number",
+              "prompt": "2,7÷0,3",
+              "answer": 9,
+              "explanation": "Умножь оба на 10: 27÷3=9."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-c3",
+              "type": "number",
+              "prompt": "0,4×0,4",
+              "answer": 0.16,
+              "explanation": "4×4=16; две цифры после запятой: 0,16."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-c4",
+              "type": "number",
+              "prompt": "6,3÷0,7",
+              "answer": 9,
+              "explanation": "Умножь оба на 10: 63÷7=9."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-decimal-arithmetic-r1",
+              "type": "number",
+              "prompt": "0,3×0,8",
+              "answer": 0.24,
+              "explanation": "3×8=24; две цифры после запятой: 0,24."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-r2",
+              "type": "number",
+              "prompt": "3,6÷0,4",
+              "answer": 9,
+              "explanation": "Умножь оба на 10: 36÷4=9."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-r3",
+              "type": "number",
+              "prompt": "0,5×0,6",
+              "answer": 0.3,
+              "explanation": "5×6=30; две цифры после запятой: 0,3."
+            },
+            {
+              "id": "math-f-decimal-arithmetic-r4",
+              "type": "number",
+              "prompt": "5,4÷0,9",
+              "answer": 6,
+              "explanation": "Умножь оба на 10: 54÷9=6."
+            }
+          ]
+        },
+        {
+          "id": "math-f-fraction-decimal",
+          "title": "Перевод между видами дробей",
+          "theory": "Обыкновенная дробь означает деление. Десятичную можно записать со знаменателем 10, 100, 1000 по числу знаков после запятой, затем сократить. Некоторые дроби имеют бесконечную десятичную запись.",
+          "example": "Запиши 3/4 десятичным числом.: 3÷4=0,75.\nЗнаменатель несократимой дроби для 0,25?: 25/100=1/4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-fraction-decimal-q1",
+              "type": "number",
+              "prompt": "Запиши 1/2 десятичным числом.",
+              "answer": 0.5,
+              "explanation": "1÷2=0,5."
+            },
+            {
+              "id": "math-f-fraction-decimal-q2",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби для 0,75?",
+              "answer": 4,
+              "explanation": "75/100=3/4."
+            },
+            {
+              "id": "math-f-fraction-decimal-q3",
+              "type": "number",
+              "prompt": "Запиши 2/5 десятичным числом.",
+              "answer": 0.4,
+              "explanation": "2÷5=0,4."
+            },
+            {
+              "id": "math-f-fraction-decimal-q4",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби для 0,4?",
+              "answer": 5,
+              "explanation": "40/100=2/5."
+            }
+          ],
+          "homework": "Почему 3/4=0,75? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-fraction-decimal-c1",
+              "type": "number",
+              "prompt": "Запиши 7/8 десятичным числом.",
+              "answer": 0.875,
+              "explanation": "7÷8=0,875."
+            },
+            {
+              "id": "math-f-fraction-decimal-c2",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби для 0,6?",
+              "answer": 5,
+              "explanation": "60/100=3/5."
+            },
+            {
+              "id": "math-f-fraction-decimal-c3",
+              "type": "number",
+              "prompt": "Запиши 3/5 десятичным числом.",
+              "answer": 0.6,
+              "explanation": "3÷5=0,6."
+            },
+            {
+              "id": "math-f-fraction-decimal-c4",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби для 0,35?",
+              "answer": 20,
+              "explanation": "35/100=7/20."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-fraction-decimal-r1",
+              "type": "number",
+              "prompt": "Запиши 1/4 десятичным числом.",
+              "answer": 0.25,
+              "explanation": "1÷4=0,25."
+            },
+            {
+              "id": "math-f-fraction-decimal-r2",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби для 0,8?",
+              "answer": 5,
+              "explanation": "80/100=4/5."
+            },
+            {
+              "id": "math-f-fraction-decimal-r3",
+              "type": "number",
+              "prompt": "Запиши 9/20 десятичным числом.",
+              "answer": 0.45,
+              "explanation": "9÷20=0,45."
+            },
+            {
+              "id": "math-f-fraction-decimal-r4",
+              "type": "number",
+              "prompt": "Знаменатель несократимой дроби для 0,45?",
+              "answer": 20,
+              "explanation": "45/100=9/20."
+            }
+          ]
+        },
+        {
+          "id": "math-f-ratio",
+          "title": "Отношения и пропорции",
+          "theory": "Отношение a:b показывает соотношение величин. Пропорция a/b=c/d означает равенство отношений. При постоянной цене за единицу найди цену одной единицы, затем умножь на количество. При ненулевых знаменателях a×d=b×c.",
+          "example": "4 кг стоят 18. Сколько стоят 6 кг?: 18÷4×6=27.\nНайди x: 2/3 = 8/x.: 2x=3×8; x=12.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-ratio-q1",
+              "type": "number",
+              "prompt": "3 кг стоят 15. Сколько стоят 7 кг?",
+              "answer": 35,
+              "explanation": "15÷3×7=35."
+            },
+            {
+              "id": "math-f-ratio-q2",
+              "type": "number",
+              "prompt": "Найди x: 3/5 = 12/x.",
+              "answer": 20,
+              "explanation": "3x=5×12; x=20."
+            },
+            {
+              "id": "math-f-ratio-q3",
+              "type": "number",
+              "prompt": "5 кг стоят 20. Сколько стоят 8 кг?",
+              "answer": 32,
+              "explanation": "20÷5×8=32."
+            },
+            {
+              "id": "math-f-ratio-q4",
+              "type": "number",
+              "prompt": "Найди x: 4/7 = 20/x.",
+              "answer": 35,
+              "explanation": "4x=7×20; x=35."
+            }
+          ],
+          "homework": "Как из цены 4 кг узнать цену 6 кг? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-ratio-c1",
+              "type": "number",
+              "prompt": "2 кг стоят 9. Сколько стоят 6 кг?",
+              "answer": 27,
+              "explanation": "9÷2×6=27."
+            },
+            {
+              "id": "math-f-ratio-c2",
+              "type": "number",
+              "prompt": "Найди x: 5/6 = 15/x.",
+              "answer": 18,
+              "explanation": "5x=6×15; x=18."
+            },
+            {
+              "id": "math-f-ratio-c3",
+              "type": "number",
+              "prompt": "6 кг стоят 24. Сколько стоят 9 кг?",
+              "answer": 36,
+              "explanation": "24÷6×9=36."
+            },
+            {
+              "id": "math-f-ratio-c4",
+              "type": "number",
+              "prompt": "Найди x: 2/9 = 10/x.",
+              "answer": 45,
+              "explanation": "2x=9×10; x=45."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-ratio-r1",
+              "type": "number",
+              "prompt": "4 кг стоят 28. Сколько стоят 3 кг?",
+              "answer": 21,
+              "explanation": "28÷4×3=21."
+            },
+            {
+              "id": "math-f-ratio-r2",
+              "type": "number",
+              "prompt": "Найди x: 3/4 = 21/x.",
+              "answer": 28,
+              "explanation": "3x=4×21; x=28."
+            },
+            {
+              "id": "math-f-ratio-r3",
+              "type": "number",
+              "prompt": "8 кг стоят 40. Сколько стоят 5 кг?",
+              "answer": 25,
+              "explanation": "40÷8×5=25."
+            },
+            {
+              "id": "math-f-ratio-r4",
+              "type": "number",
+              "prompt": "Найди x: 6/5 = 18/x.",
+              "answer": 15,
+              "explanation": "6x=5×18; x=15."
+            }
+          ]
+        },
+        {
+          "id": "math-f-percent-meaning",
+          "title": "Проценты",
+          "theory": "Процент — одна сотая доля целого. p%=p/100. Чтобы найти p% от N, умножь N на p/100. Чтобы найти процент части, раздели часть на целое и умножь на 100.",
+          "example": "15% от 200?: 200×15/100=30.\nСколько процентов составляет 30 от 200?: 30÷200×100=15%.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-percent-meaning-q1",
+              "type": "number",
+              "prompt": "12% от 150?",
+              "answer": 18,
+              "explanation": "150×12/100=18."
+            },
+            {
+              "id": "math-f-percent-meaning-q2",
+              "type": "number",
+              "prompt": "Сколько процентов составляет 15 от 60?",
+              "answer": 25,
+              "explanation": "15÷60×100=25%."
+            },
+            {
+              "id": "math-f-percent-meaning-q3",
+              "type": "number",
+              "prompt": "18% от 250?",
+              "answer": 45,
+              "explanation": "250×18/100=45."
+            },
+            {
+              "id": "math-f-percent-meaning-q4",
+              "type": "number",
+              "prompt": "Сколько процентов составляет 18 от 90?",
+              "answer": 20,
+              "explanation": "18÷90×100=20%."
+            }
+          ],
+          "homework": "Почему 15% от 200 и от 100 различаются? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-percent-meaning-c1",
+              "type": "number",
+              "prompt": "7% от 300?",
+              "answer": 21,
+              "explanation": "300×7/100=21."
+            },
+            {
+              "id": "math-f-percent-meaning-c2",
+              "type": "number",
+              "prompt": "Сколько процентов составляет 20 от 80?",
+              "answer": 25,
+              "explanation": "20÷80×100=25%."
+            },
+            {
+              "id": "math-f-percent-meaning-c3",
+              "type": "number",
+              "prompt": "25% от 80?",
+              "answer": 20,
+              "explanation": "80×25/100=20."
+            },
+            {
+              "id": "math-f-percent-meaning-c4",
+              "type": "number",
+              "prompt": "Сколько процентов составляет 12 от 40?",
+              "answer": 30,
+              "explanation": "12÷40×100=30%."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-percent-meaning-r1",
+              "type": "number",
+              "prompt": "30% от 120?",
+              "answer": 36,
+              "explanation": "120×30/100=36."
+            },
+            {
+              "id": "math-f-percent-meaning-r2",
+              "type": "number",
+              "prompt": "Сколько процентов составляет 7 от 50?",
+              "answer": 14.000000000000002,
+              "explanation": "7÷50×100=14.000000000000002%."
+            },
+            {
+              "id": "math-f-percent-meaning-r3",
+              "type": "number",
+              "prompt": "8% от 400?",
+              "answer": 32,
+              "explanation": "400×8/100=32."
+            },
+            {
+              "id": "math-f-percent-meaning-r4",
+              "type": "number",
+              "prompt": "Сколько процентов составляет 45 от 150?",
+              "answer": 30,
+              "explanation": "45÷150×100=30%."
+            }
+          ]
+        },
+        {
+          "id": "math-f-discount",
+          "title": "Скидки и наценки",
+          "theory": "При скидке p% остаётся (100−p)% исходной цены. При увеличении остаётся (100+p)%. Умножь исходное число на соответствующий коэффициент. Последовательные изменения применяй к новой базе.",
+          "example": "Цена 80, скидка 25%. Новая цена?: 80×75/100=60.\nЧисло 120 увеличили на 15%. Результат?: 120×115/100=138.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-discount-q1",
+              "type": "number",
+              "prompt": "Цена 240, скидка 15%. Новая цена?",
+              "answer": 204,
+              "explanation": "240×85/100=204."
+            },
+            {
+              "id": "math-f-discount-q2",
+              "type": "number",
+              "prompt": "Число 80 увеличили на 25%. Результат?",
+              "answer": 100,
+              "explanation": "80×125/100=100."
+            },
+            {
+              "id": "math-f-discount-q3",
+              "type": "number",
+              "prompt": "Цена 350, скидка 20%. Новая цена?",
+              "answer": 280,
+              "explanation": "350×80/100=280."
+            },
+            {
+              "id": "math-f-discount-q4",
+              "type": "number",
+              "prompt": "Число 200 увеличили на 10%. Результат?",
+              "answer": 220,
+              "explanation": "200×110/100=220."
+            }
+          ],
+          "homework": "Почему скидка 20% после роста 20% не возвращает прежнюю цену? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-discount-c1",
+              "type": "number",
+              "prompt": "Цена 120, скидка 10%. Новая цена?",
+              "answer": 108,
+              "explanation": "120×90/100=108."
+            },
+            {
+              "id": "math-f-discount-c2",
+              "type": "number",
+              "prompt": "Число 160 увеличили на 20%. Результат?",
+              "answer": 192,
+              "explanation": "160×120/100=192."
+            },
+            {
+              "id": "math-f-discount-c3",
+              "type": "number",
+              "prompt": "Цена 180, скидка 15%. Новая цена?",
+              "answer": 153,
+              "explanation": "180×85/100=153."
+            },
+            {
+              "id": "math-f-discount-c4",
+              "type": "number",
+              "prompt": "Число 90 увеличили на 30%. Результат?",
+              "answer": 117,
+              "explanation": "90×130/100=117."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-discount-r1",
+              "type": "number",
+              "prompt": "Цена 160, скидка 25%. Новая цена?",
+              "answer": 120,
+              "explanation": "160×75/100=120."
+            },
+            {
+              "id": "math-f-discount-r2",
+              "type": "number",
+              "prompt": "Число 300 увеличили на 12%. Результат?",
+              "answer": 336,
+              "explanation": "300×112/100=336."
+            },
+            {
+              "id": "math-f-discount-r3",
+              "type": "number",
+              "prompt": "Цена 400, скидка 30%. Новая цена?",
+              "answer": 280,
+              "explanation": "400×70/100=280."
+            },
+            {
+              "id": "math-f-discount-r4",
+              "type": "number",
+              "prompt": "Число 140 увеличили на 5%. Результат?",
+              "answer": 147,
+              "explanation": "140×105/100=147."
+            }
+          ]
+        },
+        {
+          "id": "math-f-reverse-percent",
+          "title": "Обратные процентные задачи",
+          "theory": "Цена после изменения уже не равна 100% старой. Восстанови старую цену делением на коэффициент: после скидки дели на (100−p)/100, после роста — на (100+p)/100. Проверяй прямым пересчётом.",
+          "example": "После скидки 20% цена 80. Исходная цена?: 80÷(80/100)=100.\nПосле роста на 25% цена 150. Исходная цена?: 150÷(125/100)=120.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-reverse-percent-q1",
+              "type": "number",
+              "prompt": "После скидки 20% цена 64. Исходная цена?",
+              "answer": 80,
+              "explanation": "64÷(80/100)=80."
+            },
+            {
+              "id": "math-f-reverse-percent-q2",
+              "type": "number",
+              "prompt": "После роста на 15% цена 230. Исходная цена?",
+              "answer": 200,
+              "explanation": "230÷(115/100)=200."
+            },
+            {
+              "id": "math-f-reverse-percent-q3",
+              "type": "number",
+              "prompt": "После скидки 25% цена 90. Исходная цена?",
+              "answer": 120,
+              "explanation": "90÷(75/100)=120."
+            },
+            {
+              "id": "math-f-reverse-percent-q4",
+              "type": "number",
+              "prompt": "После роста на 10% цена 88. Исходная цена?",
+              "answer": 80,
+              "explanation": "88÷(110/100)=80."
+            }
+          ],
+          "homework": "Почему цена 80 после скидки 20% была 100, а не 96? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-reverse-percent-c1",
+              "type": "number",
+              "prompt": "После скидки 15% цена 170. Исходная цена?",
+              "answer": 200,
+              "explanation": "170÷(85/100)=200."
+            },
+            {
+              "id": "math-f-reverse-percent-c2",
+              "type": "number",
+              "prompt": "После роста на 20% цена 180. Исходная цена?",
+              "answer": 150,
+              "explanation": "180÷(120/100)=150."
+            },
+            {
+              "id": "math-f-reverse-percent-c3",
+              "type": "number",
+              "prompt": "После скидки 10% цена 135. Исходная цена?",
+              "answer": 150,
+              "explanation": "135÷(90/100)=150."
+            },
+            {
+              "id": "math-f-reverse-percent-c4",
+              "type": "number",
+              "prompt": "После роста на 5% цена 315. Исходная цена?",
+              "answer": 300,
+              "explanation": "315÷(105/100)=300."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-reverse-percent-r1",
+              "type": "number",
+              "prompt": "После скидки 30% цена 168. Исходная цена?",
+              "answer": 240,
+              "explanation": "168÷(70/100)=240."
+            },
+            {
+              "id": "math-f-reverse-percent-r2",
+              "type": "number",
+              "prompt": "После роста на 25% цена 200. Исходная цена?",
+              "answer": 160,
+              "explanation": "200÷(125/100)=160."
+            },
+            {
+              "id": "math-f-reverse-percent-r3",
+              "type": "number",
+              "prompt": "После скидки 40% цена 180. Исходная цена?",
+              "answer": 300,
+              "explanation": "180÷(60/100)=300."
+            },
+            {
+              "id": "math-f-reverse-percent-r4",
+              "type": "number",
+              "prompt": "После роста на 12% цена 448. Исходная цена?",
+              "answer": 400,
+              "explanation": "448÷(112/100)=400."
+            }
+          ]
+        },
+        {
           "id": "math-2",
           "title": "Проценты и пропорции",
           "theory": "Процент — одна сотая. Чтобы найти p% от числа N, умножь N на p/100. После повышения на p% новая величина равна N(1+p/100); после скидки — N(1−p/100). Последовательные изменения применяются к новой базе, а не складываются автоматически.",
@@ -296,6 +2750,692 @@
               "prompt": "После скидки 25% цена 90. Старая цена?",
               "answer": 120,
               "explanation": "90/0,75."
+            }
+          ]
+        },
+        {
+          "id": "math-f-variables",
+          "title": "Переменные",
+          "theory": "Буква может обозначать число. 3x означает 3×x. Если x известно, подставь его и выполни обычные арифметические действия. При отрицательном значении используй скобки.",
+          "example": "Вычисли 3x при x=4.: 3×(4)=12.\nВычисли 2x+3 при x=4.: 2×(4)+3=11.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-variables-q1",
+              "type": "number",
+              "prompt": "Вычисли 5x при x=2.",
+              "answer": 10,
+              "explanation": "5×(2)=10."
+            },
+            {
+              "id": "math-f-variables-q2",
+              "type": "number",
+              "prompt": "Вычисли 3x+5 при x=2.",
+              "answer": 11,
+              "explanation": "3×(2)+5=11."
+            },
+            {
+              "id": "math-f-variables-q3",
+              "type": "number",
+              "prompt": "Вычисли 4x при x=-3.",
+              "answer": -12,
+              "explanation": "4×(-3)=-12."
+            },
+            {
+              "id": "math-f-variables-q4",
+              "type": "number",
+              "prompt": "Вычисли 4x+2 при x=-3.",
+              "answer": -10,
+              "explanation": "4×(-3)+2=-10."
+            }
+          ],
+          "homework": "Что означает 4a при a=3? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-variables-c1",
+              "type": "number",
+              "prompt": "Вычисли 7x при x=6.",
+              "answer": 42,
+              "explanation": "7×(6)=42."
+            },
+            {
+              "id": "math-f-variables-c2",
+              "type": "number",
+              "prompt": "Вычисли 5x+7 при x=3.",
+              "answer": 22,
+              "explanation": "5×(3)+7=22."
+            },
+            {
+              "id": "math-f-variables-c3",
+              "type": "number",
+              "prompt": "Вычисли 2x при x=-8.",
+              "answer": -16,
+              "explanation": "2×(-8)=-16."
+            },
+            {
+              "id": "math-f-variables-c4",
+              "type": "number",
+              "prompt": "Вычисли 6x+1 при x=-2.",
+              "answer": -11,
+              "explanation": "6×(-2)+1=-11."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-variables-r1",
+              "type": "number",
+              "prompt": "Вычисли 9x при x=3.",
+              "answer": 27,
+              "explanation": "9×(3)=27."
+            },
+            {
+              "id": "math-f-variables-r2",
+              "type": "number",
+              "prompt": "Вычисли 7x+4 при x=2.",
+              "answer": 18,
+              "explanation": "7×(2)+4=18."
+            },
+            {
+              "id": "math-f-variables-r3",
+              "type": "number",
+              "prompt": "Вычисли 6x при x=-4.",
+              "answer": -24,
+              "explanation": "6×(-4)=-24."
+            },
+            {
+              "id": "math-f-variables-r4",
+              "type": "number",
+              "prompt": "Вычисли 8x+3 при x=-1.",
+              "answer": -5,
+              "explanation": "8×(-1)+3=-5."
+            }
+          ]
+        },
+        {
+          "id": "math-f-expressions",
+          "title": "Алгебраические выражения",
+          "theory": "Выражение состоит из чисел, букв и операций. Слагаемые разделены сложением или вычитанием; множители — умножением. При подстановке сохраняется порядок действий. Выражение не обязательно содержит знак равенства.",
+          "example": "Вычисли 2(x+3) при x=4.: 2×(4+3)=14.\nВычисли 2x−3y при x=4, y=5.: 2×4−3×5=-7.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-expressions-q1",
+              "type": "number",
+              "prompt": "Вычисли 5(x+2) при x=6.",
+              "answer": 40,
+              "explanation": "5×(6+2)=40."
+            },
+            {
+              "id": "math-f-expressions-q2",
+              "type": "number",
+              "prompt": "Вычисли 3x−4y при x=2, y=6.",
+              "answer": -18,
+              "explanation": "3×2−4×6=-18."
+            },
+            {
+              "id": "math-f-expressions-q3",
+              "type": "number",
+              "prompt": "Вычисли 4(x+7) при x=2.",
+              "answer": 36,
+              "explanation": "4×(2+7)=36."
+            },
+            {
+              "id": "math-f-expressions-q4",
+              "type": "number",
+              "prompt": "Вычисли 4x−2y при x=5, y=3.",
+              "answer": 14,
+              "explanation": "4×5−2×3=14."
+            }
+          ],
+          "homework": "Чем выражение отличается от уравнения? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-expressions-c1",
+              "type": "number",
+              "prompt": "Вычисли 3(x+8) при x=5.",
+              "answer": 39,
+              "explanation": "3×(5+8)=39."
+            },
+            {
+              "id": "math-f-expressions-c2",
+              "type": "number",
+              "prompt": "Вычисли 5x−3y при x=4, y=2.",
+              "answer": 14,
+              "explanation": "5×4−3×2=14."
+            },
+            {
+              "id": "math-f-expressions-c3",
+              "type": "number",
+              "prompt": "Вычисли 6(x+1) при x=4.",
+              "answer": 30,
+              "explanation": "6×(4+1)=30."
+            },
+            {
+              "id": "math-f-expressions-c4",
+              "type": "number",
+              "prompt": "Вычисли 6x−2y при x=3, y=4.",
+              "answer": 10,
+              "explanation": "6×3−2×4=10."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-expressions-r1",
+              "type": "number",
+              "prompt": "Вычисли 7(x+2) при x=3.",
+              "answer": 35,
+              "explanation": "7×(3+2)=35."
+            },
+            {
+              "id": "math-f-expressions-r2",
+              "type": "number",
+              "prompt": "Вычисли 7x−3y при x=2, y=5.",
+              "answer": -1,
+              "explanation": "7×2−3×5=-1."
+            },
+            {
+              "id": "math-f-expressions-r3",
+              "type": "number",
+              "prompt": "Вычисли 8(x+4) при x=2.",
+              "answer": 48,
+              "explanation": "8×(2+4)=48."
+            },
+            {
+              "id": "math-f-expressions-r4",
+              "type": "number",
+              "prompt": "Вычисли 8x−4y при x=3, y=2.",
+              "answer": 16,
+              "explanation": "8×3−4×2=16."
+            }
+          ]
+        },
+        {
+          "id": "math-f-like-terms",
+          "title": "Подобные слагаемые",
+          "theory": "Подобные слагаемые имеют одинаковую буквенную часть. Сложи коэффициенты, буквенную часть сохрани: 3a+2a=5a. Число без буквы не подобно a; a и a² тоже не подобны.",
+          "example": "Коэффициент при x после упрощения 3x+2x−1x?: (3+2−1)x=4x.\nКоэффициент при y после упрощения 2y+5x+3y?: Собери только y: 2y+3y=5y.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-like-terms-q1",
+              "type": "number",
+              "prompt": "Коэффициент при x после упрощения 5x+4x−2x?",
+              "answer": 7,
+              "explanation": "(5+4−2)x=7x."
+            },
+            {
+              "id": "math-f-like-terms-q2",
+              "type": "number",
+              "prompt": "Коэффициент при y после упрощения 4y+7x+2y?",
+              "answer": 6,
+              "explanation": "Собери только y: 4y+2y=6y."
+            },
+            {
+              "id": "math-f-like-terms-q3",
+              "type": "number",
+              "prompt": "Коэффициент при x после упрощения 8x+3x−5x?",
+              "answer": 6,
+              "explanation": "(8+3−5)x=6x."
+            },
+            {
+              "id": "math-f-like-terms-q4",
+              "type": "number",
+              "prompt": "Коэффициент при y после упрощения 5y+8x+1y?",
+              "answer": 6,
+              "explanation": "Собери только y: 5y+1y=6y."
+            }
+          ],
+          "homework": "Почему 2a+3b нельзя заменить 5a? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-like-terms-c1",
+              "type": "number",
+              "prompt": "Коэффициент при x после упрощения 7x+6x−4x?",
+              "answer": 9,
+              "explanation": "(7+6−4)x=9x."
+            },
+            {
+              "id": "math-f-like-terms-c2",
+              "type": "number",
+              "prompt": "Коэффициент при y после упрощения 3y+9x+4y?",
+              "answer": 7,
+              "explanation": "Собери только y: 3y+4y=7y."
+            },
+            {
+              "id": "math-f-like-terms-c3",
+              "type": "number",
+              "prompt": "Коэффициент при x после упрощения 2x+9x−3x?",
+              "answer": 8,
+              "explanation": "(2+9−3)x=8x."
+            },
+            {
+              "id": "math-f-like-terms-c4",
+              "type": "number",
+              "prompt": "Коэффициент при y после упрощения 7y+2x+6y?",
+              "answer": 13,
+              "explanation": "Собери только y: 7y+6y=13y."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-like-terms-r1",
+              "type": "number",
+              "prompt": "Коэффициент при x после упрощения 10x+5x−7x?",
+              "answer": 8,
+              "explanation": "(10+5−7)x=8x."
+            },
+            {
+              "id": "math-f-like-terms-r2",
+              "type": "number",
+              "prompt": "Коэффициент при y после упрощения 8y+6x+5y?",
+              "answer": 13,
+              "explanation": "Собери только y: 8y+5y=13y."
+            },
+            {
+              "id": "math-f-like-terms-r3",
+              "type": "number",
+              "prompt": "Коэффициент при x после упрощения 6x+4x−8x?",
+              "answer": 2,
+              "explanation": "(6+4−8)x=2x."
+            },
+            {
+              "id": "math-f-like-terms-r4",
+              "type": "number",
+              "prompt": "Коэффициент при y после упрощения 9y+3x+7y?",
+              "answer": 16,
+              "explanation": "Собери только y: 9y+7y=16y."
+            }
+          ]
+        },
+        {
+          "id": "math-f-brackets",
+          "title": "Раскрытие скобок",
+          "theory": "Распределительный закон: a(b+c)=ab+ac. Минус перед скобками меняет знаки всех слагаемых: −(x−3)=−x+3. Множитель применяется к каждому слагаемому внутри.",
+          "example": "Свободный член после раскрытия 3(x+2)?: 3x+6.\nСвободный член после раскрытия −3(x−2)?: −3x+6.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-brackets-q1",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия 4(x+5)?",
+              "answer": 20,
+              "explanation": "4x+20."
+            },
+            {
+              "id": "math-f-brackets-q2",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия −4(x−5)?",
+              "answer": 20,
+              "explanation": "−4x+20."
+            },
+            {
+              "id": "math-f-brackets-q3",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия 6(x+3)?",
+              "answer": 18,
+              "explanation": "6x+18."
+            },
+            {
+              "id": "math-f-brackets-q4",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия −6(x−3)?",
+              "answer": 18,
+              "explanation": "−6x+18."
+            }
+          ],
+          "homework": "Почему 3(x+2) не равно 3x+2? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-brackets-c1",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия 7(x+4)?",
+              "answer": 28,
+              "explanation": "7x+28."
+            },
+            {
+              "id": "math-f-brackets-c2",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия −7(x−4)?",
+              "answer": 28,
+              "explanation": "−7x+28."
+            },
+            {
+              "id": "math-f-brackets-c3",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия 2(x+8)?",
+              "answer": 16,
+              "explanation": "2x+16."
+            },
+            {
+              "id": "math-f-brackets-c4",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия −2(x−8)?",
+              "answer": 16,
+              "explanation": "−2x+16."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-brackets-r1",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия 5(x+6)?",
+              "answer": 30,
+              "explanation": "5x+30."
+            },
+            {
+              "id": "math-f-brackets-r2",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия −5(x−6)?",
+              "answer": 30,
+              "explanation": "−5x+30."
+            },
+            {
+              "id": "math-f-brackets-r3",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия 9(x+2)?",
+              "answer": 18,
+              "explanation": "9x+18."
+            },
+            {
+              "id": "math-f-brackets-r4",
+              "type": "number",
+              "prompt": "Свободный член после раскрытия −9(x−2)?",
+              "answer": 18,
+              "explanation": "−9x+18."
+            }
+          ]
+        },
+        {
+          "id": "math-f-linear-basics",
+          "title": "Линейные уравнения: основа",
+          "theory": "Решение уравнения — значение неизвестного, при котором равенство верно. Можно выполнять одинаковые действия с обеими частями: прибавлять, вычитать, умножать и делить на ненулевое число. Изолируй x и проверь подстановкой.",
+          "example": "Реши 3x−7=11.: 3x=11+7=18; x=6.\nРеши 4(x−2)=20.: Раздели на 4: x−2=5; x=7.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-linear-basics-q1",
+              "type": "number",
+              "prompt": "Реши 5x−4=11.",
+              "answer": 3,
+              "explanation": "5x=11+4=15; x=3."
+            },
+            {
+              "id": "math-f-linear-basics-q2",
+              "type": "number",
+              "prompt": "Реши 3(x−1)=12.",
+              "answer": 5,
+              "explanation": "Раздели на 3: x−1=4; x=5."
+            },
+            {
+              "id": "math-f-linear-basics-q3",
+              "type": "number",
+              "prompt": "Реши 2x−9=7.",
+              "answer": 8,
+              "explanation": "2x=7+9=16; x=8."
+            },
+            {
+              "id": "math-f-linear-basics-q4",
+              "type": "number",
+              "prompt": "Реши 5(x−3)=15.",
+              "answer": 6,
+              "explanation": "Раздели на 5: x−3=3; x=6."
+            }
+          ],
+          "homework": "Почему нельзя вычесть 7 только из одной части? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-linear-basics-c1",
+              "type": "number",
+              "prompt": "Реши 4x−6=14.",
+              "answer": 5,
+              "explanation": "4x=14+6=20; x=5."
+            },
+            {
+              "id": "math-f-linear-basics-c2",
+              "type": "number",
+              "prompt": "Реши 2(x−4)=10.",
+              "answer": 9,
+              "explanation": "Раздели на 2: x−4=5; x=9."
+            },
+            {
+              "id": "math-f-linear-basics-c3",
+              "type": "number",
+              "prompt": "Реши 7x−3=11.",
+              "answer": 2,
+              "explanation": "7x=11+3=14; x=2."
+            },
+            {
+              "id": "math-f-linear-basics-c4",
+              "type": "number",
+              "prompt": "Реши 6(x−2)=36.",
+              "answer": 8,
+              "explanation": "Раздели на 6: x−2=6; x=8."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-linear-basics-r1",
+              "type": "number",
+              "prompt": "Реши 6x−8=16.",
+              "answer": 4,
+              "explanation": "6x=16+8=24; x=4."
+            },
+            {
+              "id": "math-f-linear-basics-r2",
+              "type": "number",
+              "prompt": "Реши 7(x−5)=28.",
+              "answer": 9,
+              "explanation": "Раздели на 7: x−5=4; x=9."
+            },
+            {
+              "id": "math-f-linear-basics-r3",
+              "type": "number",
+              "prompt": "Реши 8x−5=51.",
+              "answer": 7,
+              "explanation": "8x=51+5=56; x=7."
+            },
+            {
+              "id": "math-f-linear-basics-r4",
+              "type": "number",
+              "prompt": "Реши 8(x−3)=16.",
+              "answer": 5,
+              "explanation": "Раздели на 8: x−3=2; x=5."
+            }
+          ]
+        },
+        {
+          "id": "math-f-powers",
+          "title": "Степени",
+          "theory": "aⁿ при натуральном n — произведение n множителей a. При умножении степеней одного основания показатели складывают. Скобки важны: (−3)²=9, а −3²=−9.",
+          "example": "(-3)^2: (-3)×(-3)=9.\n2^3 × 2^2: 2^(3+2)=32.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-powers-q1",
+              "type": "number",
+              "prompt": "(2)^3",
+              "answer": 8,
+              "explanation": "(2)×(2)×(2)=8."
+            },
+            {
+              "id": "math-f-powers-q2",
+              "type": "number",
+              "prompt": "3^2 × 3^1",
+              "answer": 27,
+              "explanation": "3^(2+1)=27."
+            },
+            {
+              "id": "math-f-powers-q3",
+              "type": "number",
+              "prompt": "(-2)^3",
+              "answer": -8,
+              "explanation": "(-2)×(-2)×(-2)=-8."
+            },
+            {
+              "id": "math-f-powers-q4",
+              "type": "number",
+              "prompt": "2^2 × 2^4",
+              "answer": 64,
+              "explanation": "2^(2+4)=64."
+            }
+          ],
+          "homework": "Почему (−2)² и −2² различаются? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-powers-c1",
+              "type": "number",
+              "prompt": "(4)^2",
+              "answer": 16,
+              "explanation": "(4)×(4)=16."
+            },
+            {
+              "id": "math-f-powers-c2",
+              "type": "number",
+              "prompt": "5^1 × 5^2",
+              "answer": 125,
+              "explanation": "5^(1+2)=125."
+            },
+            {
+              "id": "math-f-powers-c3",
+              "type": "number",
+              "prompt": "(3)^3",
+              "answer": 27,
+              "explanation": "(3)×(3)×(3)=27."
+            },
+            {
+              "id": "math-f-powers-c4",
+              "type": "number",
+              "prompt": "4^2 × 4^1",
+              "answer": 64,
+              "explanation": "4^(2+1)=64."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-powers-r1",
+              "type": "number",
+              "prompt": "(-4)^2",
+              "answer": 16,
+              "explanation": "(-4)×(-4)=16."
+            },
+            {
+              "id": "math-f-powers-r2",
+              "type": "number",
+              "prompt": "2^4 × 2^3",
+              "answer": 128,
+              "explanation": "2^(4+3)=128."
+            },
+            {
+              "id": "math-f-powers-r3",
+              "type": "number",
+              "prompt": "(5)^2",
+              "answer": 25,
+              "explanation": "(5)×(5)=25."
+            },
+            {
+              "id": "math-f-powers-r4",
+              "type": "number",
+              "prompt": "3^1 × 3^3",
+              "answer": 81,
+              "explanation": "3^(1+3)=81."
+            }
+          ]
+        },
+        {
+          "id": "math-f-roots",
+          "title": "Квадратные корни",
+          "theory": "√a — неотрицательное число, квадрат которого равен a (a≥0). Уравнение x²=a при a>0 имеет два действительных корня ±√a, при a=0 один, при a<0 ни одного.",
+          "example": "√81: 9²=81, корень неотрицательный.\nСколько действительных решений у x²=16?: Два: ±4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-roots-q1",
+              "type": "number",
+              "prompt": "√16",
+              "answer": 4,
+              "explanation": "4²=16, корень неотрицательный."
+            },
+            {
+              "id": "math-f-roots-q2",
+              "type": "number",
+              "prompt": "Сколько действительных решений у x²=25?",
+              "answer": 2,
+              "explanation": "Два: ±5."
+            },
+            {
+              "id": "math-f-roots-q3",
+              "type": "number",
+              "prompt": "√49",
+              "answer": 7,
+              "explanation": "7²=49, корень неотрицательный."
+            },
+            {
+              "id": "math-f-roots-q4",
+              "type": "number",
+              "prompt": "Сколько действительных решений у x²=0?",
+              "answer": 1,
+              "explanation": "Только 0."
+            }
+          ],
+          "homework": "Почему √16=4, но x²=16 имеет два решения? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-roots-c1",
+              "type": "number",
+              "prompt": "√64",
+              "answer": 8,
+              "explanation": "8²=64, корень неотрицательный."
+            },
+            {
+              "id": "math-f-roots-c2",
+              "type": "number",
+              "prompt": "Сколько действительных решений у x²=-9?",
+              "answer": 0,
+              "explanation": "Квадрат действительного числа неотрицателен."
+            },
+            {
+              "id": "math-f-roots-c3",
+              "type": "number",
+              "prompt": "√144",
+              "answer": 12,
+              "explanation": "12²=144, корень неотрицательный."
+            },
+            {
+              "id": "math-f-roots-c4",
+              "type": "number",
+              "prompt": "Сколько действительных решений у x²=36?",
+              "answer": 2,
+              "explanation": "Два: ±6."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-roots-r1",
+              "type": "number",
+              "prompt": "√25",
+              "answer": 5,
+              "explanation": "5²=25, корень неотрицательный."
+            },
+            {
+              "id": "math-f-roots-r2",
+              "type": "number",
+              "prompt": "Сколько действительных решений у x²=-4?",
+              "answer": 0,
+              "explanation": "Квадрат действительного числа неотрицателен."
+            },
+            {
+              "id": "math-f-roots-r3",
+              "type": "number",
+              "prompt": "√121",
+              "answer": 11,
+              "explanation": "11²=121, корень неотрицательный."
+            },
+            {
+              "id": "math-f-roots-r4",
+              "type": "number",
+              "prompt": "Сколько действительных решений у x²=49?",
+              "answer": 2,
+              "explanation": "Два: ±7."
             }
           ]
         },
@@ -410,6 +3550,692 @@
               ],
               "answer": 0,
               "explanation": "−1=3 невозможно."
+            }
+          ]
+        },
+        {
+          "id": "math-f-geometry-perimeter",
+          "title": "Длина и периметр",
+          "theory": "Периметр — суммарная длина границы фигуры. У прямоугольника противоположные стороны равны, P=2(a+b). У квадрата P=4a. Все длины должны быть в одних единицах.",
+          "example": "Периметр прямоугольника 7×3 см?: 2×(7+3)=20 см.\nПериметр квадрата со стороной 3 см?: 4×3=12 см.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-geometry-perimeter-q1",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 8×5 см?",
+              "answer": 26,
+              "explanation": "2×(8+5)=26 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-q2",
+              "type": "number",
+              "prompt": "Периметр квадрата со стороной 5 см?",
+              "answer": 20,
+              "explanation": "4×5=20 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-q3",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 9×2 см?",
+              "answer": 22,
+              "explanation": "2×(9+2)=22 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-q4",
+              "type": "number",
+              "prompt": "Периметр квадрата со стороной 6 см?",
+              "answer": 24,
+              "explanation": "4×6=24 см."
+            }
+          ],
+          "homework": "Чем периметр отличается от площади? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-geometry-perimeter-c1",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 12×4 см?",
+              "answer": 32,
+              "explanation": "2×(12+4)=32 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-c2",
+              "type": "number",
+              "prompt": "Периметр квадрата со стороной 8 см?",
+              "answer": 32,
+              "explanation": "4×8=32 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-c3",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 6×7 см?",
+              "answer": 26,
+              "explanation": "2×(6+7)=26 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-c4",
+              "type": "number",
+              "prompt": "Периметр квадрата со стороной 9 см?",
+              "answer": 36,
+              "explanation": "4×9=36 см."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-geometry-perimeter-r1",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 15×3 см?",
+              "answer": 36,
+              "explanation": "2×(15+3)=36 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-r2",
+              "type": "number",
+              "prompt": "Периметр квадрата со стороной 11 см?",
+              "answer": 44,
+              "explanation": "4×11=44 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-r3",
+              "type": "number",
+              "prompt": "Периметр прямоугольника 10×8 см?",
+              "answer": 36,
+              "explanation": "2×(10+8)=36 см."
+            },
+            {
+              "id": "math-f-geometry-perimeter-r4",
+              "type": "number",
+              "prompt": "Периметр квадрата со стороной 12 см?",
+              "answer": 48,
+              "explanation": "4×12=48 см."
+            }
+          ]
+        },
+        {
+          "id": "math-f-geometry-area",
+          "title": "Площади фигур",
+          "theory": "Площадь измеряет размер поверхности. Прямоугольник: S=a×b. Треугольник: S=основание×перпендикулярная высота/2. Квадратная единица — площадь квадрата со стороной в одну единицу длины.",
+          "example": "Площадь прямоугольника 7×3 см, в см²?: 7×3=21.\nПлощадь треугольника: основание 8 см, высота 5 см. В см²?: 8×5/2=20.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-geometry-area-q1",
+              "type": "number",
+              "prompt": "Площадь прямоугольника 8×5 см, в см²?",
+              "answer": 40,
+              "explanation": "8×5=40."
+            },
+            {
+              "id": "math-f-geometry-area-q2",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 6 см, высота 7 см. В см²?",
+              "answer": 21,
+              "explanation": "6×7/2=21."
+            },
+            {
+              "id": "math-f-geometry-area-q3",
+              "type": "number",
+              "prompt": "Площадь прямоугольника 9×2 см, в см²?",
+              "answer": 18,
+              "explanation": "9×2=18."
+            },
+            {
+              "id": "math-f-geometry-area-q4",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 9 см, высота 4 см. В см²?",
+              "answer": 18,
+              "explanation": "9×4/2=18."
+            }
+          ],
+          "homework": "Почему формула площади треугольника содержит деление на 2? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-geometry-area-c1",
+              "type": "number",
+              "prompt": "Площадь прямоугольника 12×4 см, в см²?",
+              "answer": 48,
+              "explanation": "12×4=48."
+            },
+            {
+              "id": "math-f-geometry-area-c2",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 12 см, высота 3 см. В см²?",
+              "answer": 18,
+              "explanation": "12×3/2=18."
+            },
+            {
+              "id": "math-f-geometry-area-c3",
+              "type": "number",
+              "prompt": "Площадь прямоугольника 6×7 см, в см²?",
+              "answer": 42,
+              "explanation": "6×7=42."
+            },
+            {
+              "id": "math-f-geometry-area-c4",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 5 см, высота 8 см. В см²?",
+              "answer": 20,
+              "explanation": "5×8/2=20."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-geometry-area-r1",
+              "type": "number",
+              "prompt": "Площадь прямоугольника 15×3 см, в см²?",
+              "answer": 45,
+              "explanation": "15×3=45."
+            },
+            {
+              "id": "math-f-geometry-area-r2",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 10 см, высота 7 см. В см²?",
+              "answer": 35,
+              "explanation": "10×7/2=35."
+            },
+            {
+              "id": "math-f-geometry-area-r3",
+              "type": "number",
+              "prompt": "Площадь прямоугольника 10×8 см, в см²?",
+              "answer": 80,
+              "explanation": "10×8=80."
+            },
+            {
+              "id": "math-f-geometry-area-r4",
+              "type": "number",
+              "prompt": "Площадь треугольника: основание 14 см, высота 3 см. В см²?",
+              "answer": 21,
+              "explanation": "14×3/2=21."
+            }
+          ]
+        },
+        {
+          "id": "math-f-geometry-volume",
+          "title": "Объёмы и размерности",
+          "theory": "Объём прямоугольного параллелепипеда — произведение трёх измерений. Куб со стороной a имеет объём a³. При переводе площади коэффициент длины возводится в квадрат, объёма — в куб. 1 м²=10 000 см², 1 м³=1 000 000 см³.",
+          "example": "Объём куба с ребром 3 см, в см³?: 3³=27.\n2,5 м² в см²?: 2,5×10000=25000.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-geometry-volume-q1",
+              "type": "number",
+              "prompt": "Объём куба с ребром 2 см, в см³?",
+              "answer": 8,
+              "explanation": "2³=8."
+            },
+            {
+              "id": "math-f-geometry-volume-q2",
+              "type": "number",
+              "prompt": "0,4 м² в см²?",
+              "answer": 4000,
+              "explanation": "0,4×10000=4000."
+            },
+            {
+              "id": "math-f-geometry-volume-q3",
+              "type": "number",
+              "prompt": "Объём куба с ребром 4 см, в см³?",
+              "answer": 64,
+              "explanation": "4³=64."
+            },
+            {
+              "id": "math-f-geometry-volume-q4",
+              "type": "number",
+              "prompt": "1,2 м² в см²?",
+              "answer": 12000,
+              "explanation": "1,2×10000=12000."
+            }
+          ],
+          "homework": "Почему в 1 м² не 100 см²? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-geometry-volume-c1",
+              "type": "number",
+              "prompt": "Объём куба с ребром 5 см, в см³?",
+              "answer": 125,
+              "explanation": "5³=125."
+            },
+            {
+              "id": "math-f-geometry-volume-c2",
+              "type": "number",
+              "prompt": "3,5 м² в см²?",
+              "answer": 35000,
+              "explanation": "3,5×10000=35000."
+            },
+            {
+              "id": "math-f-geometry-volume-c3",
+              "type": "number",
+              "prompt": "Объём куба с ребром 6 см, в см³?",
+              "answer": 216,
+              "explanation": "6³=216."
+            },
+            {
+              "id": "math-f-geometry-volume-c4",
+              "type": "number",
+              "prompt": "0,8 м² в см²?",
+              "answer": 8000,
+              "explanation": "0,8×10000=8000."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-geometry-volume-r1",
+              "type": "number",
+              "prompt": "Объём куба с ребром 7 см, в см³?",
+              "answer": 343,
+              "explanation": "7³=343."
+            },
+            {
+              "id": "math-f-geometry-volume-r2",
+              "type": "number",
+              "prompt": "2,1 м² в см²?",
+              "answer": 21000,
+              "explanation": "2,1×10000=21000."
+            },
+            {
+              "id": "math-f-geometry-volume-r3",
+              "type": "number",
+              "prompt": "Объём куба с ребром 8 см, в см³?",
+              "answer": 512,
+              "explanation": "8³=512."
+            },
+            {
+              "id": "math-f-geometry-volume-r4",
+              "type": "number",
+              "prompt": "4,6 м² в см²?",
+              "answer": 46000,
+              "explanation": "4,6×10000=46000."
+            }
+          ]
+        },
+        {
+          "id": "math-f-pythagoras",
+          "title": "Прямоугольный треугольник",
+          "theory": "Катеты образуют прямой угол. Противоположная сторона — гипотенуза. По теореме Пифагора c²=a²+b². Для поиска гипотенузы извлеки неотрицательный корень из суммы квадратов.",
+          "example": "Катеты 3 и 4. Гипотенуза?: √(9+16)=5.\nКатет 3, гипотенуза 5. Второй катет?: √(25−9)=4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-pythagoras-q1",
+              "type": "number",
+              "prompt": "Катеты 6 и 8. Гипотенуза?",
+              "answer": 10,
+              "explanation": "√(36+64)=10."
+            },
+            {
+              "id": "math-f-pythagoras-q2",
+              "type": "number",
+              "prompt": "Катет 6, гипотенуза 10. Второй катет?",
+              "answer": 8,
+              "explanation": "√(100−36)=8."
+            },
+            {
+              "id": "math-f-pythagoras-q3",
+              "type": "number",
+              "prompt": "Катеты 5 и 12. Гипотенуза?",
+              "answer": 13,
+              "explanation": "√(25+144)=13."
+            },
+            {
+              "id": "math-f-pythagoras-q4",
+              "type": "number",
+              "prompt": "Катет 5, гипотенуза 13. Второй катет?",
+              "answer": 12,
+              "explanation": "√(169−25)=12."
+            }
+          ],
+          "homework": "Почему нельзя просто сложить катеты? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-pythagoras-c1",
+              "type": "number",
+              "prompt": "Катеты 8 и 15. Гипотенуза?",
+              "answer": 17,
+              "explanation": "√(64+225)=17."
+            },
+            {
+              "id": "math-f-pythagoras-c2",
+              "type": "number",
+              "prompt": "Катет 8, гипотенуза 17. Второй катет?",
+              "answer": 15,
+              "explanation": "√(289−64)=15."
+            },
+            {
+              "id": "math-f-pythagoras-c3",
+              "type": "number",
+              "prompt": "Катеты 9 и 12. Гипотенуза?",
+              "answer": 15,
+              "explanation": "√(81+144)=15."
+            },
+            {
+              "id": "math-f-pythagoras-c4",
+              "type": "number",
+              "prompt": "Катет 9, гипотенуза 15. Второй катет?",
+              "answer": 12,
+              "explanation": "√(225−81)=12."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-pythagoras-r1",
+              "type": "number",
+              "prompt": "Катеты 7 и 24. Гипотенуза?",
+              "answer": 25,
+              "explanation": "√(49+576)=25."
+            },
+            {
+              "id": "math-f-pythagoras-r2",
+              "type": "number",
+              "prompt": "Катет 7, гипотенуза 25. Второй катет?",
+              "answer": 24,
+              "explanation": "√(625−49)=24."
+            },
+            {
+              "id": "math-f-pythagoras-r3",
+              "type": "number",
+              "prompt": "Катеты 12 и 16. Гипотенуза?",
+              "answer": 20,
+              "explanation": "√(144+256)=20."
+            },
+            {
+              "id": "math-f-pythagoras-r4",
+              "type": "number",
+              "prompt": "Катет 12, гипотенуза 20. Второй катет?",
+              "answer": 16,
+              "explanation": "√(400−144)=16."
+            }
+          ]
+        },
+        {
+          "id": "math-f-function-value",
+          "title": "Функции и подстановка",
+          "theory": "Функция каждому допустимому x сопоставляет одно y. Запись y=ax+b задаёт правило: умножь x на a и прибавь b. Нуль функции — x, при котором y=0. График линейной функции — прямая.",
+          "example": "y=-2x+3. Найди y при x=-1.: -2×(-1)+3=5.\nПри каком x функция y=3x−12 равна нулю?: 3x=12; x=4.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-function-value-q1",
+              "type": "number",
+              "prompt": "y=2x+1. Найди y при x=4.",
+              "answer": 9,
+              "explanation": "2×(4)+1=9."
+            },
+            {
+              "id": "math-f-function-value-q2",
+              "type": "number",
+              "prompt": "При каком x функция y=2x−10 равна нулю?",
+              "answer": 5,
+              "explanation": "2x=10; x=5."
+            },
+            {
+              "id": "math-f-function-value-q3",
+              "type": "number",
+              "prompt": "y=3x+2. Найди y при x=-2.",
+              "answer": -4,
+              "explanation": "3×(-2)+2=-4."
+            },
+            {
+              "id": "math-f-function-value-q4",
+              "type": "number",
+              "prompt": "При каком x функция y=4x−12 равна нулю?",
+              "answer": 3,
+              "explanation": "4x=12; x=3."
+            }
+          ],
+          "homework": "Что означает точка (2,5) на графике функции? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-function-value-c1",
+              "type": "number",
+              "prompt": "y=-3x+4. Найди y при x=2.",
+              "answer": -2,
+              "explanation": "-3×(2)+4=-2."
+            },
+            {
+              "id": "math-f-function-value-c2",
+              "type": "number",
+              "prompt": "При каком x функция y=5x−10 равна нулю?",
+              "answer": 2,
+              "explanation": "5x=10; x=2."
+            },
+            {
+              "id": "math-f-function-value-c3",
+              "type": "number",
+              "prompt": "y=4x+5. Найди y при x=-1.",
+              "answer": 1,
+              "explanation": "4×(-1)+5=1."
+            },
+            {
+              "id": "math-f-function-value-c4",
+              "type": "number",
+              "prompt": "При каком x функция y=6x−24 равна нулю?",
+              "answer": 4,
+              "explanation": "6x=24; x=4."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-function-value-r1",
+              "type": "number",
+              "prompt": "y=-4x+2. Найди y при x=-3.",
+              "answer": 14,
+              "explanation": "-4×(-3)+2=14."
+            },
+            {
+              "id": "math-f-function-value-r2",
+              "type": "number",
+              "prompt": "При каком x функция y=7x−21 равна нулю?",
+              "answer": 3,
+              "explanation": "7x=21; x=3."
+            },
+            {
+              "id": "math-f-function-value-r3",
+              "type": "number",
+              "prompt": "y=5x+1. Найди y при x=2.",
+              "answer": 11,
+              "explanation": "5×(2)+1=11."
+            },
+            {
+              "id": "math-f-function-value-r4",
+              "type": "number",
+              "prompt": "При каком x функция y=8x−16 равна нулю?",
+              "answer": 2,
+              "explanation": "8x=16; x=2."
+            }
+          ]
+        },
+        {
+          "id": "math-f-logarithms",
+          "title": "Первое знакомство с логарифмами",
+          "theory": "log_b(a) — показатель степени, в которую надо возвести b, чтобы получить a. Для действительных логарифмов b>0, b≠1 и a>0. log₂8=3, поскольку 2³=8.",
+          "example": "log_2(8): 2^3=8.\nЕсли log_2(x)=4, найди x.: x=2^4=16.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-logarithms-q1",
+              "type": "number",
+              "prompt": "log_3(9)",
+              "answer": 2,
+              "explanation": "3^2=9."
+            },
+            {
+              "id": "math-f-logarithms-q2",
+              "type": "number",
+              "prompt": "Если log_3(x)=3, найди x.",
+              "answer": 27,
+              "explanation": "x=3^3=27."
+            },
+            {
+              "id": "math-f-logarithms-q3",
+              "type": "number",
+              "prompt": "log_5(25)",
+              "answer": 2,
+              "explanation": "5^2=25."
+            },
+            {
+              "id": "math-f-logarithms-q4",
+              "type": "number",
+              "prompt": "Если log_5(x)=3, найди x.",
+              "answer": 125,
+              "explanation": "x=5^3=125."
+            }
+          ],
+          "homework": "Почему log₂1=0? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-logarithms-c1",
+              "type": "number",
+              "prompt": "log_2(32)",
+              "answer": 5,
+              "explanation": "2^5=32."
+            },
+            {
+              "id": "math-f-logarithms-c2",
+              "type": "number",
+              "prompt": "Если log_4(x)=2, найди x.",
+              "answer": 16,
+              "explanation": "x=4^2=16."
+            },
+            {
+              "id": "math-f-logarithms-c3",
+              "type": "number",
+              "prompt": "log_4(64)",
+              "answer": 3,
+              "explanation": "4^3=64."
+            },
+            {
+              "id": "math-f-logarithms-c4",
+              "type": "number",
+              "prompt": "Если log_10(x)=3, найди x.",
+              "answer": 1000,
+              "explanation": "x=10^3=1000."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-logarithms-r1",
+              "type": "number",
+              "prompt": "log_10(100)",
+              "answer": 2,
+              "explanation": "10^2=100."
+            },
+            {
+              "id": "math-f-logarithms-r2",
+              "type": "number",
+              "prompt": "Если log_2(x)=6, найди x.",
+              "answer": 64,
+              "explanation": "x=2^6=64."
+            },
+            {
+              "id": "math-f-logarithms-r3",
+              "type": "number",
+              "prompt": "log_3(27)",
+              "answer": 3,
+              "explanation": "3^3=27."
+            },
+            {
+              "id": "math-f-logarithms-r4",
+              "type": "number",
+              "prompt": "Если log_7(x)=2, найди x.",
+              "answer": 49,
+              "explanation": "x=7^2=49."
+            }
+          ]
+        },
+        {
+          "id": "math-f-probability",
+          "title": "Основы вероятности",
+          "theory": "Если исходы равновозможны, вероятность события — число благоприятных исходов, делённое на число всех исходов. Она от 0 до 1. Для честного кубика вероятность одной грани 1/6. Вероятность противоположного события 1−P.",
+          "example": "В мешке 3 красных и 7 синих шаров. Вероятность случайно достать красный?: 3/(3+7)=3/10.\nУ честного кубика 1 благоприятных граней из 6. Вероятность противоположного события?: 1−1/6=5/6.",
+          "minutes": 15,
+          "questions": [
+            {
+              "id": "math-f-probability-q1",
+              "type": "number",
+              "prompt": "В мешке 2 красных и 6 синих шаров. Вероятность случайно достать красный?",
+              "answer": 0.25,
+              "explanation": "2/(2+6)=1/4."
+            },
+            {
+              "id": "math-f-probability-q2",
+              "type": "number",
+              "prompt": "У честного кубика 2 благоприятных граней из 6. Вероятность противоположного события?",
+              "answer": 0.6666666666666666,
+              "explanation": "1−2/6=2/3."
+            },
+            {
+              "id": "math-f-probability-q3",
+              "type": "number",
+              "prompt": "В мешке 4 красных и 6 синих шаров. Вероятность случайно достать красный?",
+              "answer": 0.4,
+              "explanation": "4/(4+6)=2/5."
+            },
+            {
+              "id": "math-f-probability-q4",
+              "type": "number",
+              "prompt": "У честного кубика 3 благоприятных граней из 6. Вероятность противоположного события?",
+              "answer": 0.5,
+              "explanation": "1−3/6=1/2."
+            }
+          ],
+          "homework": "Почему вероятность не может быть больше 1? Объясни своими словами и придумай собственный пример с решением.",
+          "control": [
+            {
+              "id": "math-f-probability-c1",
+              "type": "number",
+              "prompt": "В мешке 5 красных и 15 синих шаров. Вероятность случайно достать красный?",
+              "answer": 0.25,
+              "explanation": "5/(5+15)=1/4."
+            },
+            {
+              "id": "math-f-probability-c2",
+              "type": "number",
+              "prompt": "У честного кубика 4 благоприятных граней из 6. Вероятность противоположного события?",
+              "answer": 0.3333333333333333,
+              "explanation": "1−4/6=1/3."
+            },
+            {
+              "id": "math-f-probability-c3",
+              "type": "number",
+              "prompt": "В мешке 7 красных и 3 синих шаров. Вероятность случайно достать красный?",
+              "answer": 0.7,
+              "explanation": "7/(7+3)=7/10."
+            },
+            {
+              "id": "math-f-probability-c4",
+              "type": "number",
+              "prompt": "У честного кубика 5 благоприятных граней из 6. Вероятность противоположного события?",
+              "answer": 0.16666666666666666,
+              "explanation": "1−5/6=1/6."
+            }
+          ],
+          "retention": [
+            {
+              "id": "math-f-probability-r1",
+              "type": "number",
+              "prompt": "В мешке 1 красных и 4 синих шаров. Вероятность случайно достать красный?",
+              "answer": 0.2,
+              "explanation": "1/(1+4)=1/5."
+            },
+            {
+              "id": "math-f-probability-r2",
+              "type": "number",
+              "prompt": "У честного кубика 6 благоприятных граней из 6. Вероятность противоположного события?",
+              "answer": 0,
+              "explanation": "1−6/6=0/1."
+            },
+            {
+              "id": "math-f-probability-r3",
+              "type": "number",
+              "prompt": "В мешке 6 красных и 9 синих шаров. Вероятность случайно достать красный?",
+              "answer": 0.4,
+              "explanation": "6/(6+9)=2/5."
+            },
+            {
+              "id": "math-f-probability-r4",
+              "type": "number",
+              "prompt": "У честного кубика 0 благоприятных граней из 6. Вероятность противоположного события?",
+              "answer": 1,
+              "explanation": "1−0/6=1/1."
             }
           ]
         }
