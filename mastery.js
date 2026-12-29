@@ -1,3 +1,4 @@
+import {mathPriority} from "./math-route.js";
 import {diagnosticStage,pendingDiagnostic} from "./diagnostics.js";
 // Mastery policy. Practice and certification are separate, and old results remain intact.
 import {latest} from "./core.js";
@@ -31,6 +32,8 @@ export function access(s,c,l,stage="practice",now=Date.now()){
  if(pendingDiagnostic(s,c))return {ok:false,reason:"Сначала пройди все блоки входной диагностики этого предмета."};
  const i=c.lessons.findIndex(x=>x.id===l.id);
  if(i<0)return {ok:false,reason:"Урок не найден."};
+ // Mathematics formative study is open after diagnostics. Certification remains ordered.
+ if(c.id==="math"&&stage==="practice")return {ok:true};
  for(let j=0;j<i;j++){
   const prev=c.lessons[j];
   if(!evidence(s,c,prev,now).ready)return {ok:false,reason:"Сначала заверши предыдущую тему: "+prev.title};
@@ -46,6 +49,13 @@ export function access(s,c,l,stage="practice",now=Date.now()){
 }
 export function stepFor(s,c,now=Date.now()){
  const pending=pendingDiagnostic(s,c);if(pending)return {id:pending.id,label:"Диагностика · "+pending.title};
+ if(c.id==="math"){
+  const first=c.lessons.find(l=>!evidence(s,c,l,now).ready);
+  if(first){const e=evidence(s,c,first,now);if(e.phase==="control"||e.phase==="retention")return {id:first.id+"~"+e.phase,label:first.title+(e.phase==="control"?" · контрольная":" · проверка через сутки")};}
+  const candidate=mathPriority(s,c).find(l=>{const e=evidence(s,c,l,now);return !e.practiced||!e.written||e.phase==="homework"});
+  if(candidate)return {id:candidate.id,label:candidate.title+" · "+(evidence(s,c,candidate,now).practiced?"письменная работа":"объяснение и практика")};
+  return null;
+ }
  for(const l of c.lessons){
   const e=evidence(s,c,l,now);
   if(e.ready)continue;

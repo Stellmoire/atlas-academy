@@ -113,7 +113,7 @@ export function validateState(s,base){
  for(const a of s.attempts){
   require(typeof a.id==="string"&&!ids.has(a.id)&&Number.isFinite(a.at)&&a.at>0&&Number.isFinite(a.seconds)&&a.seconds>=0,"Некорректная попытка");ids.add(a.id);
   const qs=get(a.course,a.lesson);require(qs&&Array.isArray(a.details)&&a.details.length===qs.length,"Попытка не соответствует курсу");
-  require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200))),"Некорректные ответы попытки");
+  require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(x.answer==="-"||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200)))),"Некорректные ответы попытки");
   const answers=Object.fromEntries(a.details.map(x=>[x.id,x.answer]));
   Object.assign(a,grade(qs,answers));
   if(a.guessIds!==undefined)require(diagnosticStage(courses.find(c=>c.id===a.course),a.lesson)&&Array.isArray(a.guessIds)&&new Set(a.guessIds).size===a.guessIds.length&&a.guessIds.every(id=>a.details.some(d=>d.id===id&&d.answer!==null)),"Некорректные отметки уверенности");
@@ -125,7 +125,7 @@ export function validateState(s,base){
   require(extra.length===0&&qs&&value&&typeof value==="object"&&!Array.isArray(value),"Некорректный черновик");
   for(const [qid,v] of Object.entries(value)){
    const q=qs.find(x=>x.id===qid);
-   require(q&&(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200),"Некорректный ответ черновика");
+   require(q&&(v==="-"||(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200)),"Некорректный ответ черновика");
   }
  }
  s.diagnosticFlags??={};
@@ -140,11 +140,11 @@ export function validateState(s,base){
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
  return validateShift(s);
 }
-export function shuffled(q){
+export function shuffled(q,attempt=0){
  if(q.type!=="choice")return [];
  const arr=q.options.map((_,i)=>i);
  // Stable presentation per question, independent of the answer.
- let seed=2166136261;for(const c of q.id)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+ let seed=2166136261;for(const c of q.id+":"+attempt)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
  for(let i=arr.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}
  return arr;
 }
