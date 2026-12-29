@@ -14,7 +14,7 @@ export function lessonAction(s,c,l,now=Date.now()){
  if(e.ready)return {kind:"theory",label:"Повторить теорию",id:l.id};
  if(e.phase==="waiting")return {kind:"theory",label:"Повторить теорию",id:l.id,dueAt:e.dueAt};
  if(e.phase==="unavailable")return {kind:"theory",label:"Повторить теорию",id:l.id,reason:"Контрольные ещё не готовы"};
- if(e.phase==="homework")return {kind:"written",label:"Письменная работа",id:l.id};
+ if(e.phase==="homework"){if(e.retained&&e.written&&!needsRevision(s,c,l))return {kind:"theory",label:"Повторить теорию",id:l.id,reason:"Исправленная работа ожидает проверки"};return {kind:"written",label:"Письменная работа",id:l.id};}
  if(gate.ok)return {kind:"study",label:stage==="control"?"Сдать контрольную":stage==="retention"?"Пройти проверку":e.practice?"Разобрать и повторить":"Начать урок",id:l.id+(stage==="practice"?"":"~"+stage)};
  return {kind:"theory",label:"Повторить теорию",id:l.id,reason:gate.reason};
 }
@@ -23,12 +23,17 @@ export function courseProgress(s,c,now=Date.now()){
  return {total:es.length,practiced:es.filter(e=>e.practiced).length,controlled:es.filter(e=>e.controlled).length,retained:es.filter(e=>e.retained).length,closed:es.filter(e=>e.closed).length,written:es.filter(e=>e.written).length,reviewPending:es.filter(e=>e.written&&!e.approved).length,waiting:es.filter(e=>e.phase==="waiting").length};
 }
 export function localDay(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-")}
+export const needsRevision=(s,c,l)=>{const key=c.id+"/"+l.id,r=s.teacherReviews?.[key];return r?.status==="revise"&&r.response===s.homework[key]&&!!r.response.trim()};
+export const reviewStatus=(s,c,l)=>{const key=c.id+"/"+l.id,r=s.teacherReviews?.[key];return needsRevision(s,c,l)?"Нужно исправление":r?.response!==s.homework[key]&&r?"Исправлено / ожидает повторной проверки":"Ожидает преподавателя"};
 const good=a=>a.total>0&&a.correct===a.total&&!(a.guessIds||[]).length;
 function candidates(s,c,now){
  const diag=pendingDiagnostic(s,c);if(diag)return diagnosticStages(c).filter(b=>!s.attempts.some(a=>a.course===c.id&&a.lesson===b.id)).map(b=>({id:b.id,stage:"diagnostic",minutes:10}));
  const priority=c.id==="math"?mathPriority(s,c):c.lessons;const first=c.lessons.find(l=>!evidence(s,c,l,now).practiced);const ordered=first&&!c.lessons.some(l=>evidence(s,c,l,now).practiced)?[first,...priority.filter(l=>l.id!==first.id)]:priority;
+ const revisions=ordered.filter(l=>needsRevision(s,c,l)&&evidence(s,c,l,now).practiced);
  const rows=[];
- for(const phase of ["retention","control","homework","practice"]){
+ for(const phase of ["retention","revision","control","homework","practice"]){
+  if(phase==="revision"){for(const l of revisions)rows.push({id:l.id,stage:"revision",minutes:10});continue;}
+  if(revisions.length&&(phase==="practice"||phase==="homework"))continue;
   for(const l of ordered){
    const e=evidence(s,c,l,now);if(e.phase!==phase)continue;
    const a=lessonAction(s,c,l,now);if(!["study","written"].includes(a.kind))continue;
@@ -47,6 +52,7 @@ function status(s,c,slot,now){
  }
  const l=c.lessons.find(l=>l.id===slot.id);if(!l)return null;
  const e=evidence(s,c,l,now),a=lessonAction(s,c,l,now);
+ if(slot.stage==="revision")return {...slot,lessonId:l.id,title:l.title,kind:"written",label:"Исправить письменную работу",done:!needsRevision(s,c,l)&&e.written,blocked:!e.practiced||!!pendingDiagnostic(s,c)};
  const done=slot.stage==="practice"?e.practiced&&e.written:slot.stage==="control"?e.controlled:e.retained;
  const stageOK=!pendingDiagnostic(s,c)&&(slot.stage==="practice"?(a.kind==="written"||a.kind==="study"&&!a.id.includes("~")):a.kind==="study"&&a.id===l.id+"~"+slot.stage);
  return {...slot,...a,id:a.id||l.id,lessonId:l.id,title:l.title,done,blocked:!done&&!stageOK};

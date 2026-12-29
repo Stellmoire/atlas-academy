@@ -12,11 +12,11 @@ function attempt(s,id,at,pass=true){
 function prepared(){const s=blank();attempt(s,"diagnostic",t);for(const b of c.diagnosticBlocks)attempt(s,b.id,t);attempt(s,l.id,t+1);s.homework[key]="Моё решение";return s}
 function completed(){const s=prepared();attempt(s,l.id+"~control",t+2);attempt(s,l.id+"~retention",t+2+DAY);return s}
 function feedback(s,status="accepted"){return {format:"atlas-teacher-review",version:1,reviews:[{course:c.id,lesson:l.id,response:s.homework[key],status,feedback:"Проверено"}]}}
-test("456 additional control and retention questions, distinct IDs, correct keys",()=>{
+test("464 additional control and retention questions, distinct IDs, correct keys",()=>{
  let count=0;for(const c of courses)for(const l of c.lessons){
   const all=[...l.questions,...l.control,...l.retention];assert.equal(new Set(all.map(q=>q.id)).size,all.length);
   for(const qs of [l.control,l.retention]){count+=qs.length;assert.equal(grade(qs,Object.fromEntries(qs.map(q=>[q.id,q.answer]))).percent,100);}
- }assert.equal(count,456);
+ }assert.equal(count,464);
 });
 test("diagnostics required; math practice is open; own evidence required for certification",()=>{
  const s=blank();assert.equal(access(s,c,l).ok,false);attempt(s,"diagnostic",t,false);assert.equal(access(s,c,l).ok,false);for(const b of c.diagnosticBlocks)attempt(s,b.id,t,false);

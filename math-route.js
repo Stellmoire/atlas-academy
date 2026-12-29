@@ -8,6 +8,7 @@ export const mathGroups={
     "math-f-number-line",
     "math-f-signed",
     "math-f-absolute",
+    "math-f-signed-extra",
     "math-f-divisibility",
     "math-f-gcd-lcm"
   ],
@@ -57,7 +58,7 @@ export const mathGroups={
   ]
 };
 const focused={
- "math-diag-arithmetic-1":["order"],"math-diag-arithmetic-2":["number-line","absolute","signed"],"math-diag-arithmetic-3":["operations"],"math-diag-arithmetic-4":["divisibility","gcd-lcm"],
+ "math-diag-arithmetic-1":["order"],"math-diag-arithmetic-2":["number-line","absolute","signed","signed-extra"],"math-diag-arithmetic-3":["operations"],"math-diag-arithmetic-4":["divisibility","gcd-lcm"],
  "math-diag-fractions-1":["fraction-meaning","reduce","fraction-add"],"math-diag-fractions-2":["fraction-meaning","reduce","fraction-multiply"],"math-diag-fractions-3":["fraction-meaning","fraction-multiply","fraction-divide"],"math-diag-fractions-4":["fraction-meaning","compare"],
  "math-diag-decimal-1":["decimal-place","decimal-arithmetic"],"math-diag-decimal-2":["percent-meaning","discount"],"math-diag-decimal-3":["percent-meaning","discount","reverse-percent"],"math-diag-decimal-4":["ratio"],
  "math-diag-geometry-1":["geometry-perimeter"],"math-diag-geometry-2":["geometry-area"],"math-diag-geometry-3":["geometry-volume"],"math-diag-geometry-4":["geometry-volume"],
