@@ -8421,7 +8421,7 @@
               "options": [
                 "an",
                 "a",
-                "the only"
+                "two"
               ],
               "answer": 0,
               "explanation": "Начальный гласный звук."
@@ -8530,10 +8530,10 @@
             {
               "id": "english-f-nouns-r2",
               "type": "choice",
-              "prompt": "One person, three ___.",
+              "prompt": "One person, three ___ (обычная форма множественного числа).",
               "options": [
                 "people",
-                "persons only",
+                "person",
                 "peoples"
               ],
               "answer": 0,
@@ -9832,8 +9832,8 @@
         {
           "id": "english-f-conditionals",
           "title": "B1 · Условные предложения",
-          "theory": "If + Present Simple, Present Simple: If water freezes, it expands. Общее правило. If + Present Simple, will + base: If it rains tomorrow, we will stay home. Реальное возможное будущее. If + Past Simple, would + base: If I had more time, I would travel. Воображаемая или маловероятная ситуация сейчас/в будущем. Past Simple во втором типе не обязательно означает прошлое. В обычной условной части первого типа не ставим will, во второй — would. If I were you — распространённая форма совета.",
-          "example": "If I study, I will pass.: Реальная возможность.\nIf I had a car, I would drive.: Воображаемое условие.\nIf you heat ice, it melts.: Общее правило.\nIf I were you, I would rest.: Совет.",
+          "theory": "If + Present Simple, Present Simple: If water freezes, it expands. Общее правило. If + Present Simple, will + base: If it rains tomorrow, we will stay home. Реальное возможное будущее. If + Past Simple, would + base: If I had more time, I would travel. Воображаемая или маловероятная ситуация сейчас/в будущем. Past Simple во втором типе не обязательно означает прошлое. В обычной условной части первого типа не ставим will, во второй — would. If I were you — распространённая форма совета. If + Past Perfect (had + третья форма), would have + третья форма. Это воображаемая ситуация в прошлом, которая не произошла: If I had known, I would have called. Если бы я знала, я бы позвонила (но не знала). Сначала освой первый и второй типы; третий нужен для понимания более сложных текстов.",
+          "example": "If I study, I will pass.: Реальная возможность.\nIf I had a car, I would drive.: Воображаемое условие.\nIf you heat ice, it melts.: Общее правило.\nIf I were you, I would rest.: Совет.\nIf I had left earlier, I would have caught the train.: Если бы я вышла раньше, я бы успела на поезд (прошлое уже не изменить).",
           "minutes": 15,
           "questions": [
             {
@@ -9875,17 +9875,17 @@
             {
               "id": "english-f-conditionals-q4",
               "type": "choice",
-              "prompt": "If she studies, she ___ pass.",
+              "prompt": "If I had known about the meeting, I ___ earlier.",
               "options": [
-                "will",
-                "would passed",
-                "will to"
+                "would have arrived",
+                "will arrive",
+                "would arrive tomorrow"
               ],
               "answer": 0,
-              "explanation": "Реальная возможность."
+              "explanation": "Третий тип: would have + arrived."
             }
           ],
-          "homework": "Напиши два реальных плана с if и два гипотетических предложения, подпиши тип.",
+          "homework": "Напиши два реальных плана с if, два гипотетических предложения о настоящем и один пример о несостоявшемся прошлом. Подпиши тип и объясни разницу.",
           "control": [
             {
               "id": "english-f-conditionals-c1",
@@ -9926,14 +9926,14 @@
             {
               "id": "english-f-conditionals-c4",
               "type": "choice",
-              "prompt": "If you mix red and blue paint, you generally ___ purple.",
+              "prompt": "If she had saved the file, she ___ her work.",
               "options": [
-                "get",
-                "would got",
-                "gets"
+                "would have kept",
+                "will keep",
+                "would keep tomorrow"
               ],
               "answer": 0,
-              "explanation": "Общее правило."
+              "explanation": "Гипотетическое прошлое: would have + kept."
             }
           ],
           "retention": [
@@ -9976,14 +9976,14 @@
             {
               "id": "english-f-conditionals-r4",
               "type": "choice",
-              "prompt": "If it ___ tomorrow, I'll stay inside.",
+              "prompt": "If we had left sooner, we ___ the train.",
               "options": [
-                "snows",
-                "will snow",
-                "would snow"
+                "would have caught",
+                "will catch",
+                "would catch tomorrow"
               ],
               "answer": 0,
-              "explanation": "Present Simple после if."
+              "explanation": "Третий тип: would have + caught."
             }
           ]
         },
