@@ -25,8 +25,8 @@ export function courseProgress(s,c,now=Date.now()){
 export function localDay(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-")}
 const good=a=>a.total>0&&a.correct===a.total&&!(a.guessIds||[]).length;
 function candidates(s,c,now){
- const diag=pendingDiagnostic(s,c);if(diag)return [{id:diag.id,stage:"diagnostic",minutes:10}];
- const ordered=c.id==="math"?mathPriority(s,c):c.lessons;
+ const diag=pendingDiagnostic(s,c);if(diag)return diagnosticStages(c).filter(b=>!s.attempts.some(a=>a.course===c.id&&a.lesson===b.id)).map(b=>({id:b.id,stage:"diagnostic",minutes:10}));
+ const priority=c.id==="math"?mathPriority(s,c):c.lessons;const first=c.lessons.find(l=>!evidence(s,c,l,now).practiced);const ordered=first&&!c.lessons.some(l=>evidence(s,c,l,now).practiced)?[first,...priority.filter(l=>l.id!==first.id)]:priority;
  const rows=[];
  for(const phase of ["retention","control","homework","practice"]){
   for(const l of ordered){
@@ -48,7 +48,7 @@ function status(s,c,slot,now){
  const l=c.lessons.find(l=>l.id===slot.id);if(!l)return null;
  const e=evidence(s,c,l,now),a=lessonAction(s,c,l,now);
  const done=slot.stage==="practice"?e.practiced&&e.written:slot.stage==="control"?e.controlled:e.retained;
- const stageOK=slot.stage==="practice"?(a.kind==="written"||a.kind==="study"&&!a.id.includes("~")):a.kind==="study"&&a.id===l.id+"~"+slot.stage;
+ const stageOK=!pendingDiagnostic(s,c)&&(slot.stage==="practice"?(a.kind==="written"||a.kind==="study"&&!a.id.includes("~")):a.kind==="study"&&a.id===l.id+"~"+slot.stage);
  return {...slot,...a,id:a.id||l.id,lessonId:l.id,title:l.title,done,blocked:!done&&!stageOK};
 }
 function historical(s,c,date){
@@ -56,7 +56,7 @@ function historical(s,c,date){
  for(const a of s.attempts){
   if(a.course!==c.id||a.at>now||localDay(new Date(a.at))!==day)continue;
   const p=parseStage(a.lesson),l=c.lessons.find(l=>l.id===p.id),stage=l?p.stage:"diagnostic";
-  if(!l&&!isDiagnostic(c,a.lesson))continue;
+  if(!l)continue; // Entry diagnostics are a separate baseline, not completed lesson time.
   if(stage!=="diagnostic"&&!good(a))continue;
   const id=l?l.id:a.lesson,key=id+"/"+stage;if(seen.has(key))continue;seen.add(key);
   slots.push({id,stage,minutes:stage==="practice"?l.minutes:10});
