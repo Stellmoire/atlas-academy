@@ -11,7 +11,7 @@ export function englishStudyRoute(s,minutes=30,now=Date.now()){
  const kind=actualReading&&!actualListening?"listening":actualListening&&!actualReading?"reading":latest?.mode==="reading"?"listening":"reading";
  const attempts=history.filter(a=>a.mode===kind),tasks=comprehensionCatalog.filter(t=>t.kind===kind);
  const task=tasks.find(t=>s.englishComprehension?.drafts[t.id])||tasks.find(t=>!attempts.some(a=>a.exercise===t.id))||tasks.find(t=>!attempts.some(a=>a.exercise===t.id&&a.correct===a.total))||tasks[0];
- const grammar=productionNext(s,"grammar"),writingKind=Object.keys(s.englishProduction||{}).filter(id=>productionCatalog.some(t=>t.id===id&&t.kind==="writing")&&s.englishProduction[id].submission).length>Object.keys(s.englishProduction||{}).filter(id=>productionCatalog.some(t=>t.id===id&&t.kind==="dialogue")&&s.englishProduction[id].submission).length?"dialogue":"writing";
+ const grammar=productionNext(s,"grammar"),writingKind=Object.keys(s.englishProduction||{}).filter(id=>productionCatalog.some(t=>t.id===id&&t.kind==="writing")&&s.englishProduction[id].submission).length>Object.keys(s.englishProduction||{}).filter(id=>productionCatalog.some(t=>t.id===id&&t.kind==="dialogue")&&s.englishProduction[id].submission).length+Object.values(s.englishChats||{}).filter(x=>x.result).length?"dialogue":"writing";
  const writing=productionNext(s,"writing"),chatToday=Object.values(s.englishChats||{}).some(x=>x.result&&day(x.result.completedAt)===today);
  const submittedToday=kind=>productionCatalog.some(t=>(kind==="expression"?["writing","dialogue"].includes(t.kind):t.kind===kind)&&s.englishProduction?.[t.id]?.submission&&day(s.englishProduction[t.id].submission.at)===today);
  const slots=[

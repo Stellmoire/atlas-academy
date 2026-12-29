@@ -1,4 +1,4 @@
-import {chatTopics,chatTopic,createChatSession,buildChatBrief,applyChatReview,learnerText} from "./english-chat.js";
+import {chatTopics,chatTopic,chatTask,createChatSession,buildChatBrief,applyChatReview,learnerText} from "./english-chat.js";
 import {productionCatalog,findProduction,productionKey,productionKinds,productionStatus,productionStatusLabels,saveProduction,submitProduction} from "./english-production.js";
 import {englishStudyRoute} from "./english-study-route.js";
 import {skillMenu,comprehensionPage,bindComprehension} from "./english-comprehension-ui.js";
@@ -252,7 +252,7 @@ function teacherPage(id){
  if(session){
   const t=chatTopic(session.topicId),r=session.result;
   return button("‹ Занятия с преподавателем","#teacher/english")+header("АНГЛИЙСКИЙ · "+t.level,t.title,session.mode==="text"?"Текстовый диалог в ChatGPT":"Голосовой диалог в ChatGPT · по желанию")+
- '<section class="card"><h2>Тема</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+
+ '<section class="card"><h2>Тема</h2><p class="preserve">'+esc(chatTask(t))+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+
  (!r?'<section class="card"><h2>Перенеси занятие в чат</h2><p>Скачай задание и прикрепи JSON в разговоре с преподавателем. Общайтесь там; после завершения попроси файл проверки atlas-conversation-review. Ничего не отправляется автоматически.</p><div class="row"><button id="chat-export" class="primary">Скачать задание JSON</button><button id="chat-copy">Копировать задание</button><a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT</a></div><p>Верни файл проверки через импорт ниже.</p><button id="chat-import">Импорт результата занятия</button><input id="chat-file" type="file" accept=".json,application/json" hidden></section>':
  '<section class="card"><h2>Разбор занятия</h2><p class="muted">Импортировано из чата · '+esc(dateTime(r.completedAt))+' · '+(session.mode==="text"?"письменная речь, не Speaking band":"голосовое занятие по отчёту преподавателя; аудио не хранится")+'</p>'+correctionView({...r,response:learnerText(r.turns)})+'</section><section class="card"><h2>Диалог</h2>'+r.turns.map(turn=>'<div class="chat-turn"><small>'+ (turn.role==="teacher"?"Преподаватель":"Ты")+'</small><p class="preserve">'+esc(turn.text)+'</p></div>').join("")+'</section><section class="card"><h2>Новая лексика</h2>'+r.vocabulary.map(v=>'<div class="vocab-reference"><strong>'+esc(v.word)+'</strong> — '+esc(v.meaning)+'<p>'+esc(v.example)+'</p></div>').join("")+button("Повторить слова","#vocab/english")+'</section>');
  }
