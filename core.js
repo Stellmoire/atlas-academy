@@ -1,3 +1,4 @@
+import {validStudyTime} from "./study-time.js";
 import {diagnosticStage} from "./diagnostics.js";
 import {shiftPlan,validateShift,localDate} from "./schedule.js";
 export const FORMAT="atlas-courses",VERSION=1,MAX_ATTEMPTS=5000;
@@ -115,6 +116,7 @@ export function validateState(s,base){
  const ids=new Set();
  for(const a of s.attempts){
   require(typeof a.id==="string"&&!ids.has(a.id)&&Number.isFinite(a.at)&&a.at>0&&Number.isFinite(a.seconds)&&a.seconds>=0,"Некорректная попытка");ids.add(a.id);
+  if(a.activeSeconds!==undefined||a.foregroundSeconds!==undefined)require(Number.isSafeInteger(a.activeSeconds)&&Number.isSafeInteger(a.foregroundSeconds)&&a.activeSeconds>=0&&a.activeSeconds<=a.foregroundSeconds&&a.foregroundSeconds<=a.seconds,"Некорректное время попытки");
   const qs=get(a.course,a.lesson);require(qs&&Array.isArray(a.details)&&a.details.length===qs.length,"Попытка не соответствует курсу");
   require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(x.answer==="-"||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200)))),"Некорректные ответы попытки");
   const answers=Object.fromEntries(a.details.map(x=>[x.id,x.answer]));
@@ -138,6 +140,8 @@ export function validateState(s,base){
   const qs=block?.questions||(["math","physics","english"].includes(cid)?get(cid,lid):undefined);
   require(!rest.length&&qs&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>qs.some(q=>q.id===id)),"Некорректные отметки диагностики");
  }
+ s.studyTime??={};
+ require(validStudyTime(s.studyTime,courses),"Некорректное учебное время");
  s.dailySessions??={};
  require(s.dailySessions&&typeof s.dailySessions==="object"&&!Array.isArray(s.dailySessions)&&Object.keys(s.dailySessions).length<=1000,"Некорректный дневной план");
  for(const [cid,r] of Object.entries(s.dailySessions)){

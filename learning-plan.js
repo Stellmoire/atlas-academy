@@ -94,6 +94,10 @@ export function courseSession(s,c,minutes=45,now=Date.now(),record=null){
  const all=c.lessons.every(l=>evidence(s,c,l,now).ready);
  return {kind:items.length?"study":rows.length&&completed===rows.length?"day-done":all?"complete":"waiting",items,rows,completed,minutes:r.minutes,upcoming};
 }
+// An explicit voluntary action is separate from the frozen daily plan.
+export function optionalCourseAction(s,c,now=Date.now()){
+ return candidates(s,c,now).map(slot=>status(s,c,slot,now)).find(row=>row&&!row.done&&!row.blocked)||null;
+}
 export function sessionForDate(s,c,courses,date=new Date()){
  const planned=dailyPlan(s,courses,date).find(x=>x.course.id===c.id);
  return {...courseSession(s,c,planned?.minutes||45,date.getTime(),s.dailySessions?.[c.id]),scheduled:!!planned};
