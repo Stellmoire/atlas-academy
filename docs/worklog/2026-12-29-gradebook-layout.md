@@ -1,0 +1,5 @@
+# Alpha 06.6 · Gradebook layout
+
+Issue #18. Base 91bd12426e41ce56dd9307e4990284a805567420. Branch alpha06/gradebook-layout.
+
+Scope: replace nested stage tiles with compact labeled bars, responsive gradebook columns, truthful written-work status, consistent course progress layout, readable attempt rows. Preserve learning rules, state, report format and curriculum. Bump offline cache and version. Validate synthetic desktop/mobile browser layout and existing tests. No merge/deploy before approval. ATLAS is separate from Velvet archive; existing routing context applies, archive-specific quality gates do not. No private learner data in source.
