@@ -59,3 +59,6 @@ The service worker refreshes versioned assets with cache reload and Service → 
 Math practice, control and retention now support uncertainty markers. Correct guesses do not satisfy mastery gates. Additional offline visual models cover the number line, percent changes, equality, rectangle/triangle geometry and linear functions.
 
 Read-only theory route does not modify mastery. Targeted review recommendations use missed question IDs when a domain is partially understood. Optional self-rated recall at 3, 7, 14 and 30 days after the control uses already-known questions; it does not certify knowledge or change grades. A failed self-check is offered again the next day. Recall state is included in backups and reports.
+
+## Alpha 06.1 — guided study navigation
+All course pages put the next actionable step and remaining estimated session first. Completed diagnostics and gap maps collapse, math curriculum is grouped, and each lesson has one stage-specific action. Ordered certification prerequisites remain mandatory; while waiting, math practice can continue on recommended skills. Unscheduled sessions are explicitly voluntary. Separate written-work and theory routes preserve existing local records. The remaining session is recalculated from progress, not a fixed daily quota or measured time.
