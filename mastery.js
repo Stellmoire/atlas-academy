@@ -1,3 +1,4 @@
+import {validCorrections,reviewPayload,sameReview} from "./corrections.js";
 import {englishPriority} from "./foundation-route.js";
 import {mathPriority} from "./math-route.js";
 import {diagnosticStage,pendingDiagnostic} from "./diagnostics.js";
@@ -70,13 +71,17 @@ export function gaps(s,c){
 }
 export function applyTeacherReviews(s,courses,pack){
  if(pack?.format!=="atlas-teacher-review"||pack.version!==1||!Array.isArray(pack.reviews)||!pack.reviews.length||pack.reviews.length>1000)throw Error("Некорректный файл проверки");
- const next=structuredClone(s);next.teacherReviews??={};
+ const next=structuredClone(s);next.teacherReviews??={};next.teacherReviewHistory??={};const seen=new Set();
  for(const r of pack.reviews){
   if(!r||typeof r.course!=="string"||typeof r.lesson!=="string")throw Error("Некорректная запись проверки");
   const c=courses.find(x=>x.id===r.course),l=c?.lessons.find(x=>x.id===r.lesson),key=r.course+"/"+r.lesson;
   if(!l||typeof r.response!=="string"||!r.response.trim()||r.response!==s.homework[key])throw Error("Проверка не соответствует текущему письменному ответу: "+key);
   if(!["accepted","revise"].includes(r.status)||typeof r.feedback!=="string"||!r.feedback.trim()||r.feedback.length>20000)throw Error("Некорректный отзыв");
-  next.teacherReviews[key]={response:r.response,status:r.status,feedback:r.feedback,at:Date.now()};
+  if(seen.has(key)||!validCorrections(r))throw Error("Некорректные структурированные исправления: "+key);seen.add(key);
+  const old=next.teacherReviews[key],payload=reviewPayload(r);
+  if(sameReview(old,payload))continue;
+  if(old){const history=next.teacherReviewHistory[key]??=[];if(history.length>=50)throw Error("Достигнут предел истории проверок: "+key);history.push(old);}
+  next.teacherReviews[key]={...payload,at:Date.now()};
  }
  return next;
 }
