@@ -1,3 +1,4 @@
+import {validProduction} from "./english-production.js";
 import {emptyComprehension,validateComprehension} from "./english-comprehension.js";
 import {validReviewRecord,reviewArchiveValid} from "./corrections.js";
 import {validVocabulary} from "./english-vocabulary.js";
@@ -168,6 +169,7 @@ export function validateState(s,base){
  s.teacherReviewHistory??={};require(reviewArchiveValid(s.teacherReviewHistory,courses),"Некорректная история проверок");
  s.englishVocabulary??={};require(validVocabulary(s.englishVocabulary),"Некорректный словарь");
  s.englishComprehension??=emptyComprehension();require(validateComprehension(s.englishComprehension),"Некорректная языковая практика");
+ s.englishProduction??={};require(validProduction(s.englishProduction),"Некорректные письменные упражнения");
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
  return validateShift(s);
 }

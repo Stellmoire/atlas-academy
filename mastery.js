@@ -1,3 +1,4 @@
+import {findProduction} from "./english-production.js";
 import {validCorrections,reviewPayload,sameReview} from "./corrections.js";
 import {englishPriority} from "./foundation-route.js";
 import {mathPriority} from "./math-route.js";
@@ -75,7 +76,8 @@ export function applyTeacherReviews(s,courses,pack){
  for(const r of pack.reviews){
   if(!r||typeof r.course!=="string"||typeof r.lesson!=="string")throw Error("Некорректная запись проверки");
   const c=courses.find(x=>x.id===r.course),l=c?.lessons.find(x=>x.id===r.lesson),key=r.course+"/"+r.lesson;
-  if(!l||typeof r.response!=="string"||!r.response.trim()||r.response!==s.homework[key])throw Error("Проверка не соответствует текущему письменному ответу: "+key);
+  const production=c?.id==="english"&&findProduction(r.lesson),response=production?s.englishProduction?.[r.lesson]?.submission?.response:s.homework[key];
+  if((!l&&!production)||typeof r.response!=="string"||!r.response.trim()||r.response!==response)throw Error("Проверка не соответствует текущему письменному ответу: "+key);
   if(!["accepted","revise"].includes(r.status)||typeof r.feedback!=="string"||!r.feedback.trim()||r.feedback.length>20000)throw Error("Некорректный отзыв");
   if(seen.has(key)||!validCorrections(r))throw Error("Некорректные структурированные исправления: "+key);seen.add(key);
   const old=next.teacherReviews[key],payload=reviewPayload(r);

@@ -1,3 +1,4 @@
+import {productionCatalog,productionReport} from "./english-production.js";
 import {comprehensionCatalog,emptyComprehension,comprehensionSummary} from "./english-comprehension.js";
 import {diagnosticStages,diagnosticSummary} from "./diagnostics.js";
 import {latest} from "./core.js";
@@ -11,10 +12,10 @@ export function buildReport(state,courses,subjectId=null,now=Date.now()){
  return {format:"atlas-report",version:1,exportedAt:now,...(scoped?{scope:"subject",subjectId}:{}),
  attempts:scoped?state.attempts.filter(a=>a.course===subjectId):state.attempts,
  homework:byKey(state.homework),notes:byKey(state.notes),
- reviewableHomework:selected.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),
+ reviewableHomework:[...selected.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),...(!scoped||subjectId==="english"?productionReport(state):[])],
  teacherReviews:byKey(state.teacherReviews),
  teacherReviewHistory:byKey(state.teacherReviewHistory),
- ...(!scoped||subjectId==="english"?{englishVocabulary:state.englishVocabulary||{},englishComprehension:state.englishComprehension||emptyComprehension(),englishComprehensionCatalog:comprehensionCatalog,englishSkillSummary:{reading:comprehensionSummary(state,"reading"),listening:comprehensionSummary(state,"listening")}}:{}),
+ ...(!scoped||subjectId==="english"?{englishVocabulary:state.englishVocabulary||{},englishComprehension:state.englishComprehension||emptyComprehension(),englishComprehensionCatalog:comprehensionCatalog,englishProduction:state.englishProduction||{},englishProductionCatalog:productionCatalog,englishSkillSummary:{reading:comprehensionSummary(state,"reading"),listening:comprehensionSummary(state,"listening")}}:{}),
  mathRecall:!scoped||subjectId==="math"?state.mathRecall||{}:{},
  studyTime:scoped?Object.fromEntries(Object.entries(state.studyTime||{}).filter(([id])=>id===subjectId)):state.studyTime||{},
  dailySessions:scoped?Object.fromEntries(Object.entries(state.dailySessions||{}).filter(([id])=>id===subjectId)):state.dailySessions||{},

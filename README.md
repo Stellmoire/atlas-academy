@@ -86,3 +86,6 @@ English vocabulary: 64 thematic expressions, typed productive recall, due-first 
 
 ## Alpha 06.8
 128 vocabulary entries across 16 themes; 12 independent comprehension exercises (6 reading, 6 local-TTS listening; A1/A2/B1-oriented) with 48 short typed questions. Drafts and attempts stored locally; listening requires completed local playback, transcript reveal is explicitly reading fallback. Scores compare listed alternatives only and do not certify IELTS or CEFR. Export includes English-only catalog, drafts, attempts and skill counts. Old lesson banks, vocabulary IDs and daily plan remain unchanged. Actual audio voice availability varies by device; no cloud speech.
+
+### Alpha 06.8 · Productive practice
+18 separate open-response tasks (writing, simulated written dialogue, grammar translation/editing). Save a draft and explicitly submit a snapshot for teacher review. Existing `atlas-teacher-review` v1 accepts `course: english` and a production `lesson` ID; corrections and history apply to the exact submitted text. English export includes tasks, submissions, drafts and existing reviewableHomework. Advisory 30/60-minute route suggests vocabulary, grammar, comprehension and writing/dialogue. No change to required plan or automatic grammar certification; daily ticks mean activity only. No official IELTS or spoken proficiency score.

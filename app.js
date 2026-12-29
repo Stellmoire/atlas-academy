@@ -1,3 +1,5 @@
+import {productionCatalog,findProduction,productionKey,productionKinds,productionStatus,productionStatusLabels,saveProduction,submitProduction} from "./english-production.js";
+import {englishStudyRoute} from "./english-study-route.js";
 import {skillMenu,comprehensionPage,bindComprehension} from "./english-comprehension-ui.js";
 import {correctionLabels} from "./corrections.js";
 import {vocabularyCards,vocabularyGroups,vocabularyQueue,recordWord,checkWord} from "./english-vocabulary.js";
@@ -187,13 +189,40 @@ function reviewHistory(key){
  return rows.length?'<details class="card course-fold"><summary>История проверок · '+rows.length+'</summary>'+[...rows].reverse().map(r=>'<details class="review-history-entry"><summary>'+esc(dateTime(r.at))+' · '+(r.status==="accepted"?"Принято":"На доработку")+'</summary>'+correctionView(r)+'</details>').join("")+'</details>':"";
 }
 function correctionJournal(c){
- const reviewed=c.lessons.filter(l=>state.teacherReviews?.[c.id+"/"+l.id]);
+ const reviewed=[...c.lessons,...(c.id==="english"?productionCatalog:[])].filter(l=>state.teacherReviews?.[c.id+"/"+l.id]);
  if(!reviewed.length)return "";
- return '<details class="card course-fold"><summary><span><strong>Журнал исправлений</strong><small>'+reviewed.length+' проверенных работ · включая принятые</small></span></summary>'+reviewed.map(l=>{const key=c.id+"/"+l.id,r=state.teacherReviews[key];return '<div class="lesson"><div class="label"><strong>'+esc(l.title)+'</strong><p class="muted">'+esc(reviewStatus(state,c,l))+' · '+(r.corrections?.length||0)+' исправлений · '+(state.teacherReviewHistory?.[key]?.length||0)+' предыдущих проверок</p></div>'+button("Разобрать исправления","#written/"+c.id+"/"+l.id)+'</div>';}).join("")+'</details>';
+ return '<details class="card course-fold"><summary><span><strong>Журнал исправлений</strong><small>'+reviewed.length+' проверенных работ · включая принятые</small></span></summary>'+reviewed.map(l=>{const key=c.id+"/"+l.id,r=state.teacherReviews[key];return '<div class="lesson"><div class="label"><strong>'+esc(l.title)+'</strong><p class="muted">'+esc(findProduction(l.id)&&c.id==="english"?productionStatusLabels[productionStatus(state,l)]:reviewStatus(state,c,l))+' · '+(r.corrections?.length||0)+' исправлений · '+(state.teacherReviewHistory?.[key]?.length||0)+' предыдущих проверок</p></div>'+button("Разобрать исправления",(findProduction(l.id)&&c.id==="english"?"#production/":"#written/")+c.id+"/"+l.id)+'</div>';}).join("")+'</details>';
 }
+function englishRoutePanel(c){
+ const session=sessionForDate(state,c,courses),p=englishStudyRoute(state,session.minutes);
+ return '<section class="card"><div class="eyebrow">МАРШРУТ ЯЗЫКОВОЙ ПРАКТИКИ</div><h2>'+p.minutes+' мин · гибкий ориентир</h2><p class="muted">Альтернативный маршрут, а не ещё один обязательный план. Время входит в общий учёт английского. Галочка означает, что сегодня была практика, не зачёт навыка.</p><ol class="session-steps">'+p.slots.map(x=>'<li><span class="step-index">'+(x.done?"✓":"○")+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+x.minutes+' мин</small></div>'+button(x.done?"Повторить":"Открыть",x.href)+'</li>').join("")+'</ol>'+(p.next?button("Начать / продолжить маршрут",p.next.href,true):'<p class="good">Сегодня попробованы все четыре направления.</p>')+'</section>';
+}
+function productionMenu(){
+ return '<div class="skill-grid">'+Object.entries(productionKinds).map(([kind,title])=>{const tasks=productionCatalog.filter(t=>t.kind===kind),accepted=tasks.filter(t=>productionStatus(state,t)==="accepted").length;return '<section class="skill-tile"><h3>'+esc(title)+'</h3><p>'+accepted+' / '+tasks.length+' принято преподавателем</p>'+button("Открыть практику","#production/english/"+kind)+'</section>';}).join("")+'</div>';
+}
+function productionPage(id){
+ const t=findProduction(id);
+ if(!t){
+  if(!Object.hasOwn(productionKinds,id||""))return missing();
+  return button("‹ Английский","#course/english")+header("АНГЛИЙСКИЙ",productionKinds[id],"Самостоятельный письменный ответ. Автоматической оценки открытого текста нет.")+productionCatalog.filter(x=>x.kind===id).map(x=>'<section class="card"><small>'+x.level+'</small><h2>'+esc(x.title)+'</h2><p>'+esc(x.focus)+'</p><p class="muted">'+esc(productionStatusLabels[productionStatus(state,x)])+'</p>'+button("Открыть","#production/english/"+x.id)+'</section>').join("");
+ }
+ const key=productionKey(id),x=state.englishProduction?.[id],r=state.teacherReviews?.[key],sub=x?.submission;
+ return button("‹ "+productionKinds[t.kind],"#production/english/"+t.kind)+header("АНГЛИЙСКИЙ · "+t.level,t.title,"Пиши своими словами. Черновик сохраняется локально; отправка фиксирует версию для преподавателя.")+
+ '<section class="card"><h2>Задание</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+
+ (r?'<section class="card"><h2>Замечания преподавателя</h2><p class="muted">'+esc(r.response===sub?.response?(r.status==="accepted"?"Принято":"На доработку"):"Замечания к предыдущей отправленной версии")+'</p>'+correctionView(r)+'</section>':"")+reviewHistory(key)+
+ '<section class="card"><label>Твой ответ<textarea id="production-answer" maxlength="20000" spellcheck="false">'+esc(x?.draft||"")+'</textarea></label><p id="production-status" class="muted">'+esc(productionStatusLabels[productionStatus(state,t)])+'</p><button id="production-submit" type="button" class="primary">Сохранить версию для проверки</button><p class="muted">После сохранения экспортируй английский и передай преподавателю. Если изменишь ответ, отправь новую версию.</p></section>'+
+ (sub?'<details class="card course-fold"><summary>Последняя отправленная версия</summary><p class="preserve">'+esc(sub.response)+'</p></details>':"")+
+ (r?.response===sub?.response&&sub?'<details class="card course-fold"><summary>Учебный пример · не единственный правильный вариант</summary><p class="preserve">'+esc(t.example)+'</p></details>':"");
+}
+function bindProduction(id){
+ const t=findProduction(id),el=document.querySelector("#production-answer"),btn=document.querySelector("#production-submit"),status=document.querySelector("#production-status");if(!t||!el||!btn)return;
+ el.oninput=()=>{try{if(change(s=>saveProduction(s,id,el.value)))status.textContent=productionStatusLabels[productionStatus(state,t)];}catch(e){notify(e.message)}};
+ btn.onclick=()=>{try{let fresh=false;if(change(s=>{fresh=submitProduction(s,id,el.value); })){sampleStudy({save:true});notify(fresh?"Версия сохранена для преподавателя":"Эта версия уже сохранена");render();}}catch(e){notify(e.message)}};
+}
+
 function englishExtras(){
- const q=vocabularyQueue(state);
- return '<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение и аудирование — самостоятельные короткие ответы.</p>'+skillMenu(state)+'<p class="muted">Письмо, разговорная практика и экзаменационные задания будут расширяться; это не полный IELTS-курс.</p></section>';
+ const q=vocabularyQueue(state),c=courses.find(c=>c.id==="english");
+ return englishRoutePanel(c)+'<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение и аудирование — самостоятельные короткие ответы.</p>'+skillMenu(state)+productionMenu()+'<p class="muted">Диалоги пока письменные, без обязательного микрофона. Уровни ориентировочные; это не полный IELTS-курс.</p></section>';
 }
 let vocabGroup="all";
 function vocabularyPage(c){
@@ -356,17 +385,18 @@ let cleanupSkill=()=>{};
 function render(){
  cleanupSkill();cleanupSkill=()=>{};endStudyClock();
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
- document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"||page==="vocab"||page==="skills"?"courses":page)?"page":"false"));
+ document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"||page==="vocab"||page==="skills"||page==="production"?"courses":page)?"page":"false"));
  if(page==="literature"){mountLiterature(app,notify);window.scrollTo(0,0);return;}
  const c=courses.find(x=>x.id===cid);clockStart=Date.now();
  const targets=page==="home"?dailyPlan(state,courses).map(x=>x.course):c&&["course","study","written"].includes(page)?[c]:[];
  if(targets.some(x=>state.dailySessions?.[x.id]?.day!==localDay(new Date()))&&!storageBroken)change(s=>{for(const x of targets)ensureDailySession(s,x,courses)});
- app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="vocab"&&c?.id==="english"?vocabularyPage(c):page==="skills"&&c?.id==="english"?comprehensionPage(state,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
+ app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="vocab"&&c?.id==="english"?vocabularyPage(c):page==="skills"&&c?.id==="english"?comprehensionPage(state,lid):page==="production"&&c?.id==="english"?productionPage(lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
  if(storageBroken)app.insertAdjacentHTML("afterbegin",'<div class="card bad">Локальные данные не удалось прочитать. Не перезаписываем их автоматически. В сервисе можно восстановить копию.</div>');
  if((page==="study"||page==="written")&&c&&lid){bindStudy(c,lid);bindDemo();}
  if(page==="theory"&&c&&lid){bindDemo();bindWritten(c,lid);}
  if(page==="review"){const math=courses.find(c=>c.id==="math");for(const el of document.querySelectorAll(".recall-result"))el.onclick=()=>{try{if(change(s=>finishMathRecall(s,math,el.dataset.lesson,el.dataset.result==="yes")))render()}catch(e){notify(e.message)}};}
  if(page==="settings")bindSettings();
+ if(page==="production"&&c?.id==="english"&&findProduction(lid)){bindProduction(lid);if(!storageBroken)mountStudyClock(c);}
  if(page==="vocab"&&c?.id==="english"){bindVocabulary();if(!storageBroken)mountStudyClock(c);}
  if(page==="skills"&&c?.id==="english"&&app.querySelector("#skill-form")){cleanupSkill=bindComprehension({id:lid,root:app,getState:()=>state,change,notify,flush:()=>sampleStudy({save:true})});if(!storageBroken)mountStudyClock(c);}
  if(c&&lid&&!storageBroken&&["study","theory","written"].includes(page)&&app.querySelector("#quiz,#homework,#notes"))mountStudyClock(c);
