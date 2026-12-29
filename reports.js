@@ -13,6 +13,7 @@ export function buildReport(state,courses,subjectId=null,now=Date.now()){
  reviewableHomework:selected.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),
  teacherReviews:byKey(state.teacherReviews),
  mathRecall:!scoped||subjectId==="math"?state.mathRecall||{}:{},
+ studyTime:scoped?Object.fromEntries(Object.entries(state.studyTime||{}).filter(([id])=>id===subjectId)):state.studyTime||{},
  dailySessions:scoped?Object.fromEntries(Object.entries(state.dailySessions||{}).filter(([id])=>id===subjectId)):state.dailySessions||{},
  ...(!scoped?{dayOverrides:state.dayOverrides||{}}:{}),
  questionCatalog:selected.flatMap(c=>[...diagnosticStages(c).flatMap(b=>b.questions),...c.lessons.flatMap(l=>[...l.questions,...(l.control||[]),...(l.retention||[])])].map(q=>({...q,course:c.id}))),

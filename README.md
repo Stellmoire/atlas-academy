@@ -77,3 +77,6 @@ Subject-only report export on every course: attempts, homework, notes, reviews, 
 
 ## Alpha 06.6
 Responsive gradebook with two columns on desktop and one on narrow screens. Shared progress bars show intact counts and distinguish accepted, revision-required and pending written reviews. No changes to grading, state or curriculum.
+
+### Advisory study time
+The local timer tracks foreground study screens and estimated active time (three-minute inactivity grace, manual pause, hidden/unfocused excluded; suspended or large clock gaps omitted). Daily subject totals include theory, quizzes and written work, not course navigation or other apps. New attempts retain the old elapsed `seconds` and optional foreground/active seconds for the current screen visit only; older timing is not retroactively estimated. The schedule remains advisory, no grade or automatic slot changes. Local single-writer guard applies; timing is saved periodically and at page transitions. Subject reports include only selected subject timing. No interaction logs are stored.

@@ -1,3 +1,4 @@
+import {createStudyClock,emptyTime,mergeTime,timeFor,dayStudyTime,formatStudyTime,timeGuidance} from "./study-time.js";
 import {buildReport} from "./reports.js";
 import {foundationRecommendations} from "./foundation-route.js";
 import {bindFoundationDemo,bindListening} from "./foundation-demos.js";
@@ -23,6 +24,46 @@ function persist(next=state){
  try{localStorage.setItem(KEY,JSON.stringify(next));state=next;return true}catch(e){notify("Не удалось сохранить: проверь свободное место или разрешения браузера.");return false}
 }
 function change(fn){const next=structuredClone(state);fn(next);return persist(next)}
+let lessonClock=null,timingCourse=null,manualStudyPause=false,pendingTime={},lastTimeSave=0;
+const inForeground=()=>!storageBroken&&document.visibilityState==="visible"&&document.hasFocus();
+function collectTime(cid,day,delta){
+ pendingTime[cid]??={};pendingTime[cid][day]=mergeTime(pendingTime[cid][day],delta);
+}
+function flushStudyTime(){
+ if(storageBroken||!Object.keys(pendingTime).length)return;
+ const pending=pendingTime;
+ if(change(s=>{s.studyTime??={};for(const [cid,days] of Object.entries(pending)){s.studyTime[cid]??={};for(const [day,v] of Object.entries(days))s.studyTime[cid][day]=mergeTime(s.studyTime[cid][day],v);}})){pendingTime={};lastTimeSave=Date.now();}
+}
+function currentTime(cid,date=new Date()){
+ return mergeTime(timeFor(state,cid,date),pendingTime[cid]?.[localDay(date)]);
+}
+function showStudyClock(){
+ const root=document.querySelector("#study-clock");if(!root||!lessonClock||!timingCourse)return;
+ const value=currentTime(timingCourse.id),status=lessonClock.status(Date.now()),target=dailyPlan(state,courses).find(x=>x.course.id===timingCourse.id)?.minutes;
+ root.querySelector(".study-time-value").textContent=formatStudyTime(value.activeMs);
+ root.querySelector(".study-foreground-value").textContent=formatStudyTime(value.foregroundMs);
+ root.querySelector(".study-clock-status").textContent=storageBroken?"Учёт остановлен: перезагрузи страницу":({active:"Учёт активен",manual:"Пауза вручную",away:"Пауза: приложение не в фокусе",idle:"Пауза: нет действий"})[status];
+ root.querySelector(".study-clock-toggle").textContent=manualStudyPause?"Продолжить учёт":"Пауза";
+ const hint=root.querySelector(".study-time-hint");
+ if(target){const g=timeGuidance(value.activeMs,target);hint.textContent=g.reached?"Ориентир на сегодня достигнут. Можно закончить или продолжить по желанию.":"Ориентир "+target+" мин · осталось примерно "+g.remainingMinutes+" мин активной работы. Это не лимит."}else hint.textContent="Свободное занятие · без обязательного лимита.";
+}
+function sampleStudy({activity=false,save=false,away=false}={}){
+ if(!lessonClock)return;
+ lessonClock.update(Date.now(),{foreground:!away&&inForeground(),paused:manualStudyPause,activity});
+ if(save||Date.now()-lastTimeSave>=15000)flushStudyTime();
+ showStudyClock();
+}
+function endStudyClock(){sampleStudy({save:true,away:true});lessonClock=null;timingCourse=null;}
+function mountStudyClock(c){
+ timingCourse=c;lessonClock=createStudyClock({now:Date.now(),foreground:inForeground(),paused:manualStudyPause,onDelta:(day,delta)=>collectTime(c.id,day,delta)});
+ app.insertAdjacentHTML("afterbegin",'<section id="study-clock" class="card study-clock"><div class="study-clock-top"><span class="study-clock-status muted"></span><button type="button" class="study-clock-toggle">Пауза</button></div><div class="study-clock-values"><div><small>Активное время сегодня · оценка</small><strong class="study-time-value"></strong></div><div><small>Учебные экраны в фокусе</small><strong class="study-foreground-value"></strong></div></div><p class="study-time-hint muted"></p><small>Без действий 3 минуты — автоматическая пауза. При чтении без действий учёт приблизительный. Действия возобновляют учёт, ручная пауза — только по кнопке. Время не влияет на оценки.</small></section>');
+ const toggle=document.querySelector(".study-clock-toggle");toggle.onclick=()=>{sampleStudy();manualStudyPause=!manualStudyPause;sampleStudy({activity:!manualStudyPause,save:true});};
+ showStudyClock();
+}
+function studyTimeSummary(c,minutes){
+ const x=timeFor(state,c.id),g=timeGuidance(x.activeMs,minutes);
+ return '<div class="study-time-summary"><p><strong>'+formatStudyTime(x.activeMs)+'</strong> · активная работа сегодня (оценка)<br><small>'+formatStudyTime(x.foregroundMs)+' на учебных экранах в фокусе</small></p>'+(g.reached?'<p class="muted">Ориентир достигнут. Можно закончить; незавершённые этапы останутся доступными.</p>':'<p class="muted">До ориентира ≈ '+g.remainingMinutes+' мин активной работы. Не обязательный лимит.</p>')+'</div>';
+}
 function go(hash){if(location.hash===hash)render();else location.hash=hash}
 function header(k,t,d){return '<div class="eyebrow">'+esc(k)+'</div><h1>'+esc(t)+'</h1><p class="muted">'+esc(d)+'</p>'}
 function progress(c){return c.lessons.filter(l=>evidence(state,c,l).closed).length}
@@ -40,7 +81,7 @@ function guidedSession(c,session=sessionForDate(state,c,courses)){
  const first=session.items[0],extra=first?null:optionalCourseAction(state,c),total=session.rows.reduce((a,x)=>a+x.minutes,0);
  const wait=session.upcoming[0];
  return '<section class="card hero guided-session"><div class="eyebrow">'+(session.scheduled?"ПЛАН НА СЕГОДНЯ":"СВОБОДНОЕ ЗАНЯТИЕ")+'</div><h2>'+esc(first?.title||(session.kind==="day-done"?"План на сегодня выполнен":session.kind==="complete"?"Все самостоятельные проверки пройдены":"На сегодня нет доступных этапов"))+'</h2>'+
- '<p>'+session.completed+' / '+session.rows.length+' этапов выполнено · ≈ '+total+' мин (ориентир '+session.minutes+' мин)</p>'+
+ '<p>'+session.completed+' / '+session.rows.length+' этапов выполнено · расчётный объём '+total+' мин (ориентир '+session.minutes+' мин)</p>'+studyTimeSummary(c,session.minutes)+
  (first?button(first.label,actionHref(c,first),true):extra?'<div class="optional-study"><small>ДОПОЛНИТЕЛЬНО · ПО ЖЕЛАНИЮ</small><strong>'+esc(extra.title)+'</strong><p>Обязательный план не увеличится. Можно продолжить сейчас или в следующий учебный день.</p>'+button("Продолжить обучение · "+extra.label,actionHref(c,extra),true)+'</div>':'<p>Сейчас нет доступного учебного этапа. Можно повторить теорию или вернуться в следующий учебный день.</p>')+
  (session.rows.length?'<ol class="session-steps">'+session.rows.map(x=>'<li><span class="step-index">'+(x.done?"✓":x.blocked?"–":"○")+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.stage==="practice"?"Практика и письменная работа":x.stage==="control"?"Контрольная":x.stage==="retention"?"Проверка через сутки":x.stage==="revision"?"Исправление письменной работы":"Диагностика")+' · '+(x.done?"выполнено":x.blocked?x.stage==="control"?"после своей практики и работы":"ожидает условия":"в плане")+'</small></div><small>'+x.minutes+' мин</small></li>').join("")+'</ol>':"")+
  (wait?'<p class="muted">Ближайшая отложенная проверка: '+esc(wait.title)+' · '+esc(dateTime(wait.dueAt))+' ('+session.upcoming.length+' ожидают). У каждой темы свой срок.</p>':"")+
@@ -64,7 +105,7 @@ function home(){
  else if(options.length&&pendingDiagnostic(state,options[0].c)){const c=options[0].c,block=pendingDiagnostic(state,c);html+='<h2>Диагностика · '+esc(c.title)+'</h2><p>'+esc(block.title)+' · осталось '+(diagTotal-diagDone)+' тематических блоков. Не угадывай: пропуск лучше случайного ответа.</p>'+button("Начать диагностику",route(c,block.id),true)}
  else if(options.length){const {c,step}=options[0];html+='<h2>'+esc(step.title)+'</h2><p>'+esc(c.title)+' · '+esc(step.label)+'</p>'+button(step.label,actionHref(c,step),true)}
  else html+='<h2>Нет доступного следующего этапа</h2><p>Проверь расписание отложенных работ и статус проверки преподавателем. Не нужно проходить тесты ради количества.</p>'+button("Контроль пробелов","#review",true);
- html+='</div><div class="grid"><div class="card"><small>Практика пройдена</small><div class="number">'+courses.reduce((a,c)=>a+courseProgress(state,c).practiced,0)+' / '+total+'</div>'+bar(courses.reduce((a,c)=>a+courseProgress(state,c).practiced,0),total)+'</div><div class="card"><small>Самостоятельные проверки пройдены</small><div class="number">'+passed+' / '+total+'</div>'+bar(passed,total)+'</div><div class="card"><small>Входные проверки</small><div class="number">'+diagDone+' / '+diagTotal+'</div>'+bar(diagDone,diagTotal)+'</div></div><h2>План на сегодня</h2>';
+ html+='</div><div class="card study-time-summary"><small>Активная работа сегодня · оценка</small><div class="number">'+formatStudyTime(dayStudyTime(state).activeMs)+'</div><small>'+formatStudyTime(dayStudyTime(state).foregroundMs)+' на учебных экранах в фокусе · без учёта фонового времени</small></div><div class="grid"><div class="card"><small>Практика пройдена</small><div class="number">'+courses.reduce((a,c)=>a+courseProgress(state,c).practiced,0)+' / '+total+'</div>'+bar(courses.reduce((a,c)=>a+courseProgress(state,c).practiced,0),total)+'</div><div class="card"><small>Самостоятельные проверки пройдены</small><div class="number">'+passed+' / '+total+'</div>'+bar(passed,total)+'</div><div class="card"><small>Входные проверки</small><div class="number">'+diagDone+' / '+diagTotal+'</div>'+bar(diagDone,diagTotal)+'</div></div><h2>План на сегодня</h2>';
  if(!planned.length)html+='<div class="card">Нет обязательных занятий.</div>';
  for(const {course:c,minutes} of planned){const st=sessionForDate(state,c,courses).items[0];html+='<div class="card row spread"><div><strong>'+esc(c.title)+'</strong><br><small>≈ '+minutes+' мин · '+esc(st?st.title+" · "+st.label:"План выполнен или этапы ожидают проверки")+'</small></div>'+(st?button("Начать занятие",actionHref(c,st),true):button("План занятия","#course/"+c.id))+'</div>'}
  return html+dailyHome()+'<p class="muted">'+(shift?"График 2/2 · "+state.shiftMinutes+" мин в выходной · в среднем "+(state.shiftMinutes*3.5/60).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ч/нед.":"Недельный план · "+(state.weeklyMinutes/60).toFixed(1)+" ч/нед. · "+state.studyDays+" дней.")+' '+button("Настроить","#settings")+'</p>';
@@ -176,7 +217,7 @@ function review(){
  }
  return html+(n?'':'<div class="card">Пока нет начатых незакрытых тем. Начни с входной диагностики.</div>');
 }
-function grades(){const rows=[...state.attempts].reverse();return header("РЕЗУЛЬТАТЫ","Зачётная книжка","Сохраняются все попытки. Практика, контрольная и отложенная проверка — 100%. Полностью закрытая тема требует ещё и принятой письменной работы.")+'<div class="gradebook-grid">'+courses.map(c=>{const p=courseProgress(state,c);return '<section class="card gradebook-card"><div class="gradebook-heading"><div><small>'+esc(c.track)+'</small><h2>'+esc(c.title)+'</h2></div><div class="gradebook-percent"><strong>'+Math.round(100*p.practiced/Math.max(1,p.total))+'%</strong><small>Практика</small></div></div>'+progressPanel(c,p)+button("Открыть курс","#course/"+c.id)+'</section>';}).join("")+'</div><h2>Последние попытки</h2>'+(rows.length?rows.slice(0,100).map(a=>{const c=courses.find(x=>x.id===a.course),l=c?.lessons.find(x=>x.id===parseStage(a.lesson).id);return '<div class="card attempt-row"><div class="attempt-description"><strong>'+esc(c?.title)+' · '+esc(l?l.title+" · "+({practice:"практика",control:"контрольная",retention:"через сутки"})[parseStage(a.lesson).stage]:"Диагностика · "+(c?diagnosticStage(c,a.lesson)?.title||"Обзор":"Обзор"))+'</strong><br><small>'+dateTime(a.at)+' · '+Math.round(a.seconds/60)+' мин. (время открытого занятия)</small></div><strong class="attempt-score'+(a.correct===a.total?" good":"")+'">'+a.correct+'/'+a.total+' · '+a.percent+'%</strong></div>'}).join(""):'<div class="card">Попыток пока нет.</div>')+'<p class="muted">Все попытки, включая старые, попадут в экспорт.</p><button id="report" class="primary">Экспорт отчёта JSON</button>'}
+function grades(){const rows=[...state.attempts].reverse();return header("РЕЗУЛЬТАТЫ","Зачётная книжка","Сохраняются все попытки. Практика, контрольная и отложенная проверка — 100%. Полностью закрытая тема требует ещё и принятой письменной работы.")+'<div class="gradebook-grid">'+courses.map(c=>{const p=courseProgress(state,c);return '<section class="card gradebook-card"><div class="gradebook-heading"><div><small>'+esc(c.track)+'</small><h2>'+esc(c.title)+'</h2></div><div class="gradebook-percent"><strong>'+Math.round(100*p.practiced/Math.max(1,p.total))+'%</strong><small>Практика</small></div></div>'+progressPanel(c,p)+button("Открыть курс","#course/"+c.id)+'</section>';}).join("")+'</div><h2>Последние попытки</h2>'+(rows.length?rows.slice(0,100).map(a=>{const c=courses.find(x=>x.id===a.course),l=c?.lessons.find(x=>x.id===parseStage(a.lesson).id);return '<div class="card attempt-row"><div class="attempt-description"><strong>'+esc(c?.title)+' · '+esc(l?l.title+" · "+({practice:"практика",control:"контрольная",retention:"через сутки"})[parseStage(a.lesson).stage]:"Диагностика · "+(c?diagnosticStage(c,a.lesson)?.title||"Обзор":"Обзор"))+'</strong><br><small>'+dateTime(a.at)+' · '+(a.activeSeconds===undefined?formatStudyTime(a.seconds*1000)+' (старый учёт: экран открыт)':formatStudyTime(a.activeSeconds*1000)+' активно (оценка) · '+formatStudyTime(a.foregroundSeconds*1000)+' в фокусе · '+formatStudyTime(a.seconds*1000)+' от открытия')+'</small></div><strong class="attempt-score'+(a.correct===a.total?" good":"")+'">'+a.correct+'/'+a.total+' · '+a.percent+'%</strong></div>'}).join(""):'<div class="card">Попыток пока нет.</div>')+'<p class="muted">Все попытки, включая старые, попадут в экспорт.</p><button id="report" class="primary">Экспорт отчёта JSON</button>'}
 function calendarOverrides(){
  const rows=Object.entries(state.dayOverrides||{}).sort(([a],[b])=>a.localeCompare(b));
  return '<section class="card"><h2>Исключения из расписания</h2><p>Для смен, праздников или отдельного занятия. Обычный график не меняется.</p><form id="calendar-override"><label>Дата<input type="date" name="date" required></label><label>Режим на эту дату<select name="override"><option value="off">Без обязательных занятий</option><option value="math">Только математика · 60 мин</option><option value="">Вернуть обычный график</option></select></label><button class="primary">Сохранить исключение</button></form>'+rows.map(([d,v])=>'<p>'+esc(d)+' · '+(v==="off"?"Без обязательных занятий":"Только математика · 60 мин")+'</p>').join("")+'</section>';
@@ -185,7 +226,7 @@ function settings(){return header("УПРАВЛЕНИЕ","Сервис","Лок�
 function missing(){return header("ATLAS","Раздел не найден","Вернись к списку курсов.")+button("Курсы","#courses")}
 function exportFile(type,subjectId=null){
  if(storageBroken){notify("Сначала восстанови читаемые локальные данные.");return;}
- const now=Date.now(),payload=type==="backup"?{format:"atlas-backup",version:1,exportedAt:now,state}:buildReport(state,courses,subjectId,now);
+ sampleStudy({save:true});flushStudyTime();const now=Date.now(),payload=type==="backup"?{format:"atlas-backup",version:1,exportedAt:now,state}:buildReport(state,courses,subjectId,now);
  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));a.href=url;a.download="ATLAS-"+type+(subjectId?"-"+subjectId:"")+"-"+localDay(new Date(now))+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 function bindStudy(c,lid){
@@ -200,7 +241,7 @@ function bindStudy(c,lid){
  form.onsubmit=e=>{
   e.preventDefault();if(!isDiagnostic(c,lid)){const p=parseStage(lid),l=c.lessons.find(x=>x.id===p.id);if(!access(state,c,l,p.stage).ok){notify("Этап больше недоступен");return}}if(state.attempts.length>=MAX_ATTEMPTS){notify("Достигнут предел истории. Экспортируй данные.");return}
   const a=answers();if(Object.keys(a).length<qs.length&&!confirm("Некоторые ответы пустые. Сохранить их как пропуски?"))return;
-  const g=grade(qs,a), attempt={id:crypto.randomUUID?.()||Date.now()+"-"+Math.random(),course:c.id,lesson:lid,at:Date.now(),seconds:Math.max(0,Math.round((Date.now()-clockStart)/1000)),...g};
+  sampleStudy({save:true});const timing=lessonClock?.totals(),seconds=Math.max(0,Math.round((Date.now()-clockStart)/1000)),g=grade(qs,a),attempt={id:crypto.randomUUID?.()||Date.now()+"-"+Math.random(),course:c.id,lesson:lid,at:Date.now(),seconds,...(timing?{foregroundSeconds:Math.min(seconds,Math.round(timing.foregroundMs/1000)),activeSeconds:Math.min(seconds,Math.round(timing.activeMs/1000))}:{}),...g};
   if(isDiagnostic(c,lid)||["math","physics","english"].includes(c.id))attempt.guessIds=guessIds().filter(id=>Object.hasOwn(a,id)&&a[id]!=="-");
   if(!change(s=>{s.attempts.push(attempt);delete s.drafts[key];delete s.diagnosticFlags[key]}))return;
   form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
@@ -255,6 +296,7 @@ function bindSettings(){
 
 }
 function render(){
+ endStudyClock();
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
  document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"?"courses":page)?"page":"false"));
  if(page==="literature"){mountLiterature(app,notify);window.scrollTo(0,0);return;}
@@ -267,14 +309,23 @@ function render(){
  if(page==="theory"&&c&&lid){bindDemo();bindWritten(c,lid);}
  if(page==="review"){const math=courses.find(c=>c.id==="math");for(const el of document.querySelectorAll(".recall-result"))el.onclick=()=>{try{if(change(s=>finishMathRecall(s,math,el.dataset.lesson,el.dataset.result==="yes")))render()}catch(e){notify(e.message)}};}
  if(page==="settings")bindSettings();
+ if(c&&lid&&!storageBroken&&["study","theory","written"].includes(page)&&app.querySelector("#quiz,#homework,#notes"))mountStudyClock(c);
  document.querySelector("#report")?.addEventListener("click",()=>exportFile("report"));
  document.querySelector("#subject-report")?.addEventListener("click",()=>exportFile("report",c.id));
  window.scrollTo(0,0);
 }
+// The existing single-writer storage guard also stops timing in stale tabs.
+for(const type of ["pointerdown","keydown","input","wheel","touchstart","scroll"])window.addEventListener(type,()=>sampleStudy({activity:true}),{passive:true,capture:true});
+document.addEventListener("visibilitychange",()=>sampleStudy({save:true}));
+window.addEventListener("blur",()=>sampleStudy({save:true,away:true}));
+window.addEventListener("focus",()=>sampleStudy({activity:true,save:true}));
+window.addEventListener("pagehide",()=>sampleStudy({save:true,away:true}));
+window.addEventListener("pageshow",()=>sampleStudy({activity:true}));
+setInterval(()=>sampleStudy(),5000);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.querySelector("#install").hidden=false});
 document.querySelector("#install").onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;document.querySelector("#install").hidden=true}};
 navigator.serviceWorker?.addEventListener("controllerchange",()=>notify("Новая версия готова. После сохранения занятия обнови страницу."));
-window.addEventListener("storage",e=>{if(e.key===KEY){storageBroken=true;notify("Прогресс изменён в другой вкладке. Перезагрузи страницу перед продолжением.")}});
+window.addEventListener("storage",e=>{if(e.key===KEY){storageBroken=true;sampleStudy({away:true});notify("Прогресс изменён в другой вкладке. Перезагрузи страницу перед продолжением.")}});
 (async()=>{
  try{const response=await fetch("./courses.json");if(!response.ok)throw Error("Курсы недоступны");base=validatePack(await response.json()).courses;
   try{const r=await fetch("./textbook.json");if(r.ok)textbook=await r.json()}catch(e){console.warn("Expanded textbook unavailable",e)}
