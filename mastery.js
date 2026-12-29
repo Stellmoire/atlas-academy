@@ -3,6 +3,8 @@ import {diagnosticStage,pendingDiagnostic} from "./diagnostics.js";
 // Mastery policy. Practice and certification are separate, and old results remain intact.
 import {latest} from "./core.js";
 export const DAY=86400000;
+// A correct answer marked uncertain is not independent mastery evidence.
+const perfect=a=>!!a&&a.correct===a.total&&a.total>0&&!(a.guessIds||[]).length;
 export function parseStage(id){
  const m=/^([a-z0-9-]+)~(control|retention)$/.exec(id);
  return m?{id:m[1],stage:m[2]}:{id,stage:"practice"};
@@ -18,10 +20,10 @@ export function evidence(s,c,l,now=Date.now()){
  const written=typeof s.homework[key]==="string"&&s.homework[key].trim().length>0;
  const review=s.teacherReviews?.[key], approved=written&&review?.status==="accepted"&&review.response===s.homework[key];
  const hasChecks=Array.isArray(l.control)&&Array.isArray(l.retention);
- const practiced=!!practice&&practice.correct===practice.total&&practice.total>0&&(!control||control.correct===control.total||practice.at>control.at);
- const controlled=practiced&&hasChecks&&!!control&&control.correct===control.total&&control.total>0&&control.at>=practice.at;
- const dueAt=controlled?Math.max(control.at,retention&&retention.correct!==retention.total?retention.at:0)+DAY:null;
- const retained=controlled&&!!retention&&retention.correct===retention.total&&retention.total>0&&retention.at>=dueAt&&retention.at<=now;
+ const practiced=perfect(practice)&&(!control||perfect(control)||practice.at>control.at);
+ const controlled=practiced&&hasChecks&&perfect(control)&&control.at>=practice.at;
+ const dueAt=controlled?Math.max(control.at,retention&&!perfect(retention)?retention.at:0)+DAY:null;
+ const retained=controlled&&perfect(retention)&&retention.at>=dueAt&&retention.at<=now;
  const revisionRequired=review?.status==="revise";
  const ready=retained&&written&&!revisionRequired;
  let phase="practice";
@@ -70,7 +72,7 @@ export function gaps(s,c){
   const e=evidence(s,c,l);
   return [e.practice,e.control,e.retention].filter(Boolean).flatMap(a=>{
    const qs=questionSet(c,a.lesson);
-   return a.details.filter(d=>!d.correct).map(d=>({lesson:l.title,stage:parseStage(a.lesson).stage,prompt:qs?.find(q=>q.id===d.id)?.prompt||d.id}));
+   return a.details.filter(d=>!d.correct||a.guessIds?.includes(d.id)).map(d=>({lesson:l.title,stage:parseStage(a.lesson).stage,prompt:qs?.find(q=>q.id===d.id)?.prompt||d.id,reason:d.answer===null?"blank":d.answer==="-"?"unknown":a.guessIds?.includes(d.id)?"guess":"wrong"}));
   });
  });
 }

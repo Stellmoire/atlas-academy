@@ -55,3 +55,5 @@ The service worker refreshes versioned assets with cache reload and Service → 
 
 ## Alpha 06 — mathematics foundation
 39 new original micro-lessons, plus the 3 existing checkpoints with unchanged IDs and keys. Each new lesson has separate practice, control and retention sets (4 numeric questions per set) and an expanded chapter. Diagnostic recommendations link to real lessons; formative math study is open after diagnostics, while certification remains sequential. Strong diagnostic results are not mastery. Unknown answers use an explicit "-" marker, including existing numeric records; blank and wrong remain separate. Choice presentation is seeded by attempt; retries still reuse the same stage bank. No paid APIs, no remote student data. Advanced exam syllabus and adaptive independent retake banks remain incomplete.
+
+Math practice, control and retention now support uncertainty markers. Correct guesses do not satisfy mastery gates. Additional offline visual models cover the number line, percent changes, equality, rectangle/triangle geometry and linear functions.

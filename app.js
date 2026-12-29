@@ -1,4 +1,5 @@
 import {mathRecommendations} from "./math-route.js";
+import {bindMathDemo} from "./math-demos.js";
 import {mountLiterature,dailyHome} from "./literature-ui.js";
 import {diagnosticStages,diagnosticStage,isDiagnostic,diagnosticSummary,pendingDiagnostic} from "./diagnostics.js";
 import {shiftDay,validateShift} from "./schedule.js";
@@ -79,6 +80,7 @@ function renderTextbook(l){
 }
 function bindDemo(){
  const d=document.querySelector("#demo");if(!d)return;
+ if(bindMathDemo(d))return;
  if(d.dataset.demo==="fraction"){
   d.innerHTML='<label>Всего равных частей <input id="den" type="range" min="2" max="12" value="8"></label><label>Выбрано частей <input id="num" type="range" min="0" max="8" value="3"></label><div id="demo-out" aria-live="polite"></div>';
   const den=d.querySelector("#den"),num=d.querySelector("#num"),out=d.querySelector("#demo-out");
@@ -110,7 +112,7 @@ function study(c,lid){
   if(q.type==="choice")html+='<label class="option"><input type="radio" name="'+q.id+'" value="-" '+(draft[q.id]==="-"?"checked":"")+'><span>Не знаю / не помню</span></label>';
    else html+='<button type="button" class="unknown-answer" data-question="'+esc(q.id)+'">Не знаю / не помню</button>';
    if(practice&&textbook[l.id]?.hints?.[i])html+='<details><summary>Подсказка к упражнению</summary><p>'+esc(textbook[l.id].hints[i])+'</p></details>';
-  if(diag)html+='<label class="option confidence"><input type="checkbox" name="guess-'+q.id+'" '+((state.diagnosticFlags[key]||[]).includes(q.id)?"checked":"")+'><span>Не уверена / догадка</span></label>';
+  if(diag||c.id==="math")html+='<label class="option confidence"><input type="checkbox" name="guess-'+q.id+'" '+((state.diagnosticFlags[key]||[]).includes(q.id)?"checked":"")+'><span>Не уверена / догадка</span></label>';
   html+='</fieldset>';
  }
  html+='<div class="row"><button class="primary" type="submit">Проверить ответы</button><button type="button" id="save-exit">Сохранить и выйти</button></div></form><section id="feedback" aria-live="polite"></section>';
@@ -142,7 +144,7 @@ function bindStudy(c,lid){
  const key=c.id+"/"+lid,qs=questionSet(c,lid);
  const answers=()=>{const out={};for(const q of qs){const v=new FormData(form).get(q.id);if(v!==null&&String(v).trim()!=="")out[q.id]=v==="-"?"-":q.type==="choice"?Number(v):String(v).slice(0,200)}return out};
  const guessIds=()=>qs.filter(q=>form.elements["guess-"+q.id]?.checked).map(q=>q.id);
- const save=()=>change(s=>{s.drafts[key]=answers();if(isDiagnostic(c,lid))s.diagnosticFlags[key]=guessIds()});
+ const save=()=>change(s=>{s.drafts[key]=answers();if(isDiagnostic(c,lid)||c.id==="math")s.diagnosticFlags[key]=guessIds()});
  form.addEventListener("input",save);
  for(const btn of form.querySelectorAll(".unknown-answer"))btn.onclick=()=>{const el=form.elements[btn.dataset.question];el.value="-";save();el.focus()};
  document.querySelector("#save-exit").onclick=()=>{if(save())go("#course/"+c.id)};
@@ -150,13 +152,13 @@ function bindStudy(c,lid){
   e.preventDefault();if(!isDiagnostic(c,lid)){const p=parseStage(lid),l=c.lessons.find(x=>x.id===p.id);if(!access(state,c,l,p.stage).ok){notify("Этап больше недоступен");return}}if(state.attempts.length>=MAX_ATTEMPTS){notify("Достигнут предел истории. Экспортируй данные.");return}
   const a=answers();if(Object.keys(a).length<qs.length&&!confirm("Некоторые ответы пустые. Сохранить их как пропуски?"))return;
   const g=grade(qs,a), attempt={id:crypto.randomUUID?.()||Date.now()+"-"+Math.random(),course:c.id,lesson:lid,at:Date.now(),seconds:Math.max(0,Math.round((Date.now()-clockStart)/1000)),...g};
-  if(isDiagnostic(c,lid))attempt.guessIds=guessIds().filter(id=>Object.hasOwn(a,id)&&a[id]!=="-");
+  if(isDiagnostic(c,lid)||c.id==="math")attempt.guessIds=guessIds().filter(id=>Object.hasOwn(a,id)&&a[id]!=="-");
   if(!change(s=>{s.attempts.push(attempt);delete s.drafts[key];delete s.diagnosticFlags[key]}))return;
   form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
   const target=document.querySelector("#feedback");
   const nextBlock=isDiagnostic(c,lid)&&pendingDiagnostic(state,c);
   if(nextBlock){target.innerHTML='<div class="card"><h2>Блок сохранён</h2><p>Разбор ответов появится после завершения диагностики предмета, чтобы не подсказывать следующие ответы.</p>'+button("Следующий блок",route(c,nextBlock.id),true)+' '+button("К курсу","#course/"+c.id)+'</div>';target.scrollIntoView({block:"start"});return;}
-  target.innerHTML='<div class="card"><h2>Результат: '+g.correct+'/'+g.total+' ('+g.percent+'%)</h2><p>'+esc(isDiagnostic(c,lid)?"Первый результат сохраняется. Неуверенные ответы и пропуски помогут составить план. Это не прогноз ЦТ и не определение уровня CEFR.":g.correct===g.total?"Все ответы верны. Проверь следующий обязательный этап в курсе.":"Есть пробелы. Разбери ошибки. После провала контрольной вернись к практике; после провала отложенной проверки повтор доступен через сутки. Набор при повторе тот же.")+'</p>'+qs.map((q,i)=>'<div class="divider"></div><p class="'+(g.details[i].correct?"good":"bad")+'">'+(g.details[i].correct?"Верно":g.details[i].answer==="-"?"Не знаю":g.details[i].answer===null?"Пропуск":"Неверно")+' · '+esc(q.prompt)+'</p><p>Ответ: '+esc(q.type==="choice"?q.options[q.answer]:q.answer)+'</p><p class="muted">'+esc(q.explanation)+'</p>').join("")+'<div class="row"><button id="retry">Повторить</button>'+button("К курсу","#course/"+c.id,true)+'</div></div>';
+  target.innerHTML='<div class="card"><h2>Результат: '+g.correct+'/'+g.total+' ('+g.percent+'%)</h2><p>'+esc(isDiagnostic(c,lid)?"Первый результат сохраняется. Неуверенные ответы и пропуски помогут составить план. Это не прогноз ЦТ и не определение уровня CEFR.":g.correct===g.total&&!attempt.guessIds?.length?"Все ответы верны. Проверь следующий обязательный этап в курсе.":g.correct===g.total?"Ответы верны, но есть догадки. Повтори материал и реши самостоятельно.":"Есть пробелы. Разбери ошибки. После провала контрольной вернись к практике; после провала отложенной проверки повтор доступен через сутки. Набор при повторе тот же.")+'</p>'+qs.map((q,i)=>'<div class="divider"></div><p class="'+(g.details[i].correct?"good":"bad")+'">'+(g.details[i].correct?"Верно":g.details[i].answer==="-"?"Не знаю":g.details[i].answer===null?"Пропуск":"Неверно")+' · '+esc(q.prompt)+'</p><p>Ответ: '+esc(q.type==="choice"?q.options[q.answer]:q.answer)+'</p><p class="muted">'+esc(q.explanation)+'</p>'+(attempt.guessIds?.includes(q.id)?'<p class="muted">Ответ отмечен как догадка — не засчитывается как самостоятельное владение.</p>':"")).join("")+'<div class="row"><button id="retry">Повторить</button>'+button("К курсу","#course/"+c.id,true)+'</div></div>';
   document.querySelector("#retry").onclick=()=>render();target.scrollIntoView({block:"start",behavior:"smooth"});
  };
  for(const name of ["homework","notes"]){const el=document.querySelector("#"+name);if(el){el.maxLength=20000;el.oninput=()=>change(s=>s[name][key]=el.value)}}

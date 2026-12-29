@@ -116,7 +116,7 @@ export function validateState(s,base){
   require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(x.answer==="-"||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200)))),"Некорректные ответы попытки");
   const answers=Object.fromEntries(a.details.map(x=>[x.id,x.answer]));
   Object.assign(a,grade(qs,answers));
-  if(a.guessIds!==undefined)require(diagnosticStage(courses.find(c=>c.id===a.course),a.lesson)&&Array.isArray(a.guessIds)&&new Set(a.guessIds).size===a.guessIds.length&&a.guessIds.every(id=>a.details.some(d=>d.id===id&&d.answer!==null)),"Некорректные отметки уверенности");
+  if(a.guessIds!==undefined)require((a.course==="math"||diagnosticStage(courses.find(c=>c.id===a.course),a.lesson))&&Array.isArray(a.guessIds)&&new Set(a.guessIds).size===a.guessIds.length&&a.guessIds.every(id=>a.details.some(d=>d.id===id&&d.answer!==null)),"Некорректные отметки уверенности");
  }
  for(const k of ["drafts","notes","homework"])require(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])&&Object.keys(s[k]).length<=10000,"Некорректные записи");
  for(const k of ["notes","homework"])for(const [key,value] of Object.entries(s[k]))require(key.includes("/")&&typeof value==="string"&&value.length<=20000,"Некорректная запись");
@@ -132,7 +132,8 @@ export function validateState(s,base){
  require(s.diagnosticFlags&&typeof s.diagnosticFlags==="object"&&!Array.isArray(s.diagnosticFlags)&&Object.keys(s.diagnosticFlags).length<=10000,"Некорректные отметки диагностики");
  for(const [key,flags] of Object.entries(s.diagnosticFlags)){
   const [cid,lid,...rest]=key.split("/"),c=courses.find(x=>x.id===cid),block=c&&diagnosticStage(c,lid);
-  require(!rest.length&&block&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>block.questions.some(q=>q.id===id)),"Некорректные отметки диагностики");
+  const qs=block?.questions||(cid==="math"?get(cid,lid):undefined);
+  require(!rest.length&&qs&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>qs.some(q=>q.id===id)),"Некорректные отметки диагностики");
  }
  s.teacherReviews??={};
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
