@@ -12,6 +12,8 @@ export function buildReport(state,courses,subjectId=null,now=Date.now()){
  homework:byKey(state.homework),notes:byKey(state.notes),
  reviewableHomework:selected.flatMap(c=>c.lessons.filter(l=>state.homework[c.id+"/"+l.id]?.trim()).map(l=>({subject:c.title,lesson:l.title,task:l.homework,response:state.homework[c.id+"/"+l.id],course:c.id,lessonId:l.id,status:"manual-review"}))),
  teacherReviews:byKey(state.teacherReviews),
+ teacherReviewHistory:byKey(state.teacherReviewHistory),
+ ...(!scoped||subjectId==="english"?{englishVocabulary:state.englishVocabulary||{}}:{}),
  mathRecall:!scoped||subjectId==="math"?state.mathRecall||{}:{},
  studyTime:scoped?Object.fromEntries(Object.entries(state.studyTime||{}).filter(([id])=>id===subjectId)):state.studyTime||{},
  dailySessions:scoped?Object.fromEntries(Object.entries(state.dailySessions||{}).filter(([id])=>id===subjectId)):state.dailySessions||{},

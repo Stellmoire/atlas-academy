@@ -1,3 +1,5 @@
+import {correctionLabels} from "./corrections.js";
+import {vocabularyCards,vocabularyGroups,vocabularyQueue,recordWord,checkWord} from "./english-vocabulary.js";
 import {createStudyClock,emptyTime,mergeTime,timeFor,dayStudyTime,formatStudyTime,timeGuidance} from "./study-time.js";
 import {buildReport} from "./reports.js";
 import {foundationRecommendations} from "./foundation-route.js";
@@ -139,7 +141,7 @@ function coursePage(c){
  const session=sessionForDate(state,c,courses),current=(session.items[0]||optionalCourseAction(state,c))?.lessonId;
  return header(c.track,c.title,"Следующий шаг, учебная программа и результаты.")+
  '<div class="row"><button id="subject-report" type="button">Экспорт предмета для преподавателя</button><small class="muted">Только этот предмет · JSON</small></div>'+progressPanel(c)+
- guidedSession(c,session)+reviewQueue(c)+diagnosticPanel(c)+mathRoutePanel(c)+foundationPanel(c)+'<h2>Учебная программа</h2>'+
+ guidedSession(c,session)+(c.id==="english"?englishExtras():"")+reviewQueue(c)+diagnosticPanel(c)+mathRoutePanel(c)+foundationPanel(c)+'<h2>Учебная программа</h2>'+
  curriculumGroups(c).map(g=>'<details class="card course-fold curriculum-group"'+(g.lessons.some(l=>l.id===current)||!["math","physics","english"].includes(c.id)?" open":"")+'><summary><span><strong>'+esc(g.title)+'</strong><small>'+g.lessons.filter(l=>evidence(state,c,l).practiced).length+' / '+g.lessons.length+' практик пройдено</small></span></summary>'+g.lessons.map(l=>{
  const e=evidence(state,c,l),key=c.id+"/"+l.id,feedback=state.teacherReviews?.[key];
  return '<div class="lesson curriculum-lesson'+(l.id===current?" current-lesson":"")+'"><span class="dot" style="background:'+(e.closed?"#9ad5b2":e.controlled?"#e8c287":e.practiced?c.color:"#566070")+'"></span><div class="label"><strong>'+esc(l.title)+'</strong><br><small>'+esc(phaseName(e))+' · '+l.minutes+' мин'+(l.id===current?" · следующий шаг":"")+'</small>'+lessonStages(e)+(feedback?'<p class="muted">'+esc(feedback.feedback)+'</p>':"")+'</div>'+actionFor(c,l)+'</div>';
@@ -174,11 +176,60 @@ function bindDemo(){
 }
 
 function theoryPage(c,lid){const l=c.lessons.find(x=>x.id===lid);if(!l||!access(state,c,l,"practice").ok)return missing();const key=c.id+"/"+l.id,e=evidence(state,c,l),r=state.teacherReviews?.[key];return button("‹ "+c.title,"#course/"+c.id)+header("ТЕОРИЯ · БЕЗ ИЗМЕНЕНИЯ ОЦЕНКИ",l.title,"Повторение главы не сбрасывает контрольную или отложенную проверку.")+renderTextbook(l)+'<details class="card course-fold"><summary><span><strong>Мой конспект и работа</strong><small>Сохранённые материалы</small></span></summary><label>Личный конспект<textarea id="notes" maxlength="20000">'+esc(state.notes[key])+'</textarea></label>'+(e.written?'<p class="preserve">'+esc(state.homework[key])+'</p>':"")+(r?'<p>'+esc(r.feedback)+'</p>':"")+(e.practiced?button("Открыть письменную работу","#written/"+c.id+"/"+l.id):"")+'</details>';}
+function correctionView(r){
+ return '<p class="preserve">'+esc(r.feedback)+'</p><details class="review-original"><summary>Исходный ответ преподавателю</summary><p class="preserve">'+esc(r.response)+'</p></details>'+
+ (r.corrections?.length?'<div class="correction-list">'+r.corrections.map(x=>'<article class="correction-item"><small>'+esc(correctionLabels[x.category])+'</small><div class="correction-pair"><div><small>Было</small><del>'+esc(x.original)+'</del></div><div><small>Стало</small><ins>'+esc(x.corrected)+'</ins></div></div><p>'+esc(x.explanation)+'</p></article>').join("")+'</div>':"")+
+ (r.correctedText?'<details class="review-corrected" open><summary>Исправленный вариант целиком</summary><p class="preserve">'+esc(r.correctedText)+'</p></details>':"");
+}
+function reviewHistory(key){
+ const rows=state.teacherReviewHistory?.[key]||[];
+ return rows.length?'<details class="card course-fold"><summary>История проверок · '+rows.length+'</summary>'+[...rows].reverse().map(r=>'<details class="review-history-entry"><summary>'+esc(dateTime(r.at))+' · '+(r.status==="accepted"?"Принято":"На доработку")+'</summary>'+correctionView(r)+'</details>').join("")+'</details>':"";
+}
+function englishExtras(){
+ const q=vocabularyQueue(state);
+ return '<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение, аудирование, письменная речь и разговорная практика будут расширяться; это не полный IELTS-курс.</p></section>';
+}
+let vocabGroup="all";
+function vocabularyPage(c){
+ const q=vocabularyQueue(state,vocabGroup);
+ return button("‹ "+c.title,"#course/english")+header("АНГЛИЙСКИЙ · СЛОВАРЬ","Активный словарь","Вспоминай слово самостоятельно, не выбирая из вариантов. Ошибки не влияют на зачёт курса.")+
+ '<section class="card"><label>Тема<select id="vocab-group"><option value="all"'+(vocabGroup==="all"?" selected":"")+'>Все темы</option>'+vocabularyGroups.map(g=>'<option value="'+g.id+'"'+(vocabGroup===g.id?" selected":"")+'>'+esc(g.title)+'</option>').join("")+'</select></label><p>'+q.seen+' / '+q.total+' изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются</p></section><section id="vocab-card" class="card"></section><details class="card course-fold"><summary>Словарь темы · справочник</summary>'+vocabularyCards.filter(x=>vocabGroup==="all"||x.group===vocabGroup).map(x=>'<div class="vocab-reference"><strong>'+esc(x.word)+'</strong> — '+esc(x.meaning)+'<p class="muted">'+esc(x.example)+'</p></div>').join("")+'</details>';
+}
+function bindVocabulary(){
+ const group=document.querySelector("#vocab-group"),root=document.querySelector("#vocab-card");
+ group.onchange=()=>{vocabGroup=group.value;render()};
+ function draw(){
+  const q=vocabularyQueue(state,vocabGroup),c=q.next;
+  if(!c){root.innerHTML='<h2>На сегодня достаточно</h2><p>В этой теме нет новых слов или слов к повторению. Можно выбрать другую тему.</p>';return;}
+  const fresh=!state.englishVocabulary?.[c.id];
+  root.innerHTML='<small class="muted">'+(fresh?"НОВОЕ СЛОВО":"ПОВТОРЕНИЕ")+'</small><h2>'+esc(c.meaning)+'</h2><div id="vocab-example"></div><div id="vocab-action"></div>';
+  const example=root.querySelector("#vocab-example"),action=root.querySelector("#vocab-action");
+  function showRecall(){
+   example.innerHTML="";action.innerHTML='<form id="vocab-form"><label>Введи английское слово или выражение<input name="word" maxlength="160" autocomplete="off" spellcheck="false"></label><div class="row"><button class="primary">Проверить</button><button type="button" id="vocab-unknown">Не помню</button></div></form>';
+   const form=action.querySelector("form");
+   function finish(answer){
+    const ok=checkWord(c,answer);
+    try{if(!change(s=>recordWord(s,c.id,answer)))return;}catch(e){notify(e.message);return;}
+    sampleStudy({save:true});
+    const v=state.englishVocabulary[c.id];
+    example.innerHTML='<p><strong>'+esc(c.word)+'</strong> — '+esc(c.meaning)+'</p><p>'+esc(c.example)+'</p>';
+    action.innerHTML='<p class="'+(ok?"good":"muted")+'">'+(ok?"Верно.":"Твой ответ: "+esc(answer||"Не помню")+". Повторим через 10 минут.")+'</p><p class="muted">Следующая проверка: '+esc(dateTime(v.dueAt))+'</p><button id="vocab-next" class="primary">Следующее слово</button>';
+    action.querySelector("#vocab-next").onclick=()=>render();
+   }
+   form.onsubmit=e=>{e.preventDefault();const answer=form.elements.word.value.trim();if(!answer){notify("Введи ответ или выбери «Не помню»");return;}finish(answer);};
+   action.querySelector("#vocab-unknown").onclick=()=>finish("");
+   form.elements.word.focus();
+  }
+  if(fresh){example.innerHTML='<p class="vocab-word">'+esc(c.word)+'</p><p>'+esc(c.example)+'</p>';action.innerHTML='<button class="primary" id="vocab-recall">Скрыть и вспомнить</button>';action.querySelector("#vocab-recall").onclick=showRecall;}else showRecall();
+ }
+ draw();
+}
+
 function writtenPage(c,lid){
  const l=c.lessons.find(x=>x.id===lid);if(!l||!access(state,c,l,"practice").ok)return missing();
  const key=c.id+"/"+l.id,e=evidence(state,c,l),r=state.teacherReviews?.[key];if(!e.practiced)return study(c,l.id);
  return button("‹ "+c.title,"#course/"+c.id)+header("ПИСЬМЕННАЯ РАБОТА",l.title,"Запиши решение своими словами. Ответ сохраняется локально. Изменение принятой работы отменяет её прежнее принятие.")+
- (r?'<section class="card"><h2>Замечания преподавателя</h2><p class="muted">'+esc(e.approved?"Работа принята":reviewStatus(state,c,l))+'</p><p class="preserve">'+esc(r.feedback)+'</p>'+button("Открыть объяснение",theoryRoute(c,l.id))+'</section>':"")+'<section class="card"><h2>Задание</h2><p>'+esc(l.homework)+'</p><label>Решение / код<textarea id="homework" maxlength="20000" spellcheck="false">'+esc(state.homework[key])+'</textarea></label><button id="finish-written" class="primary">Сохранить работу и продолжить</button></section>'+button("Повторить теорию",theoryRoute(c,l.id));
+ (r?'<section class="card"><h2>Замечания преподавателя</h2><p class="muted">'+esc(e.approved?"Работа принята":reviewStatus(state,c,l))+'</p>'+correctionView(r)+button("Открыть объяснение",theoryRoute(c,l.id))+'</section>':"")+reviewHistory(key)+'<section class="card"><h2>Задание</h2><p>'+esc(l.homework)+'</p><label>Решение / код<textarea id="homework" maxlength="20000" spellcheck="false">'+esc(state.homework[key])+'</textarea></label><button id="finish-written" class="primary">Сохранить работу и продолжить</button></section>'+button("Повторить теорию",theoryRoute(c,l.id));
 }
 function study(c,lid){
  const diagnostic=diagnosticStage(c,lid),diag=!!diagnostic,stage=parseStage(lid),l=diag?null:c.lessons.find(x=>x.id===stage.id);if(!diag&&!l)return missing();
@@ -222,7 +273,7 @@ function calendarOverrides(){
  const rows=Object.entries(state.dayOverrides||{}).sort(([a],[b])=>a.localeCompare(b));
  return '<section class="card"><h2>Исключения из расписания</h2><p>Для смен, праздников или отдельного занятия. Обычный график не меняется.</p><form id="calendar-override"><label>Дата<input type="date" name="date" required></label><label>Режим на эту дату<select name="override"><option value="off">Без обязательных занятий</option><option value="math">Только математика · 60 мин</option><option value="">Вернуть обычный график</option></select></label><button class="primary">Сохранить исключение</button></form>'+rows.map(([d,v])=>'<p>'+esc(d)+' · '+(v==="off"?"Без обязательных занятий":"Только математика · 60 мин")+'</p>').join("")+'</section>';
 }
-function settings(){return header("УПРАВЛЕНИЕ","Сервис","Локальные данные не отправляются на сервер. У браузерного хранения есть ограничения: делай резервные копии.")+'<div class="card"><h2>Расписание</h2><form id="schedule"><label>Режим<select name="mode"><option value="shift" '+(state.scheduleMode==="shift"?"selected":"")+'>2 рабочих / 2 выходных</option><option value="weekly" '+(state.scheduleMode==="weekly"?"selected":"")+'>Обычная неделя</option></select></label><div id="shift-settings"><label>Дата первого из двух выходных<input type="date" name="anchor" value="'+esc(state.shiftAnchor)+'"></label><label>Минут учёбы в выходной<select name="shiftMinutes">'+[60,90,120,150,180,210,240,270,300].map(m=>'<option value="'+m+'" '+(state.shiftMinutes===m?"selected":"")+'>'+m+'</option>').join("")+'</select></label><p class="muted">Дата — первый выходной, не первый рабочий день. Цикл повторяется автоматически.</p></div><div id="weekly-settings"><label>Часов в неделю<input type="number" min="3" max="35" step="0.5" name="hours" value="'+state.weeklyMinutes/60+'" required></label><label>Учебных дней (с понедельника)<select name="days">'+[3,4,5,6,7].map(d=>'<option '+(state.studyDays===d?"selected":"")+'>'+d+'</option>').join("")+'</select></label></div><button class="primary">Сохранить</button></form></div>'+calendarOverrides()+'<div class="card"><h2>Курсы и данные</h2><p>Импорт нового курса добавляет дисциплину. Новые уроки можно добавлять в существующий курс. Старые задания и ключи не перезаписываются.</p><div class="row"><button id="import-course">Импорт курса</button><button id="report">Экспорт отчёта</button><button id="backup">Резервная копия</button><button id="restore">Восстановить копию</button><button id="teacher-import">Импорт проверки преподавателя</button></div><input hidden type="file" id="file" accept=".json,application/json"></div><div class="card"><h2>Установка и обновления</h2><p class="muted">Текущая версия: ATLAS Alpha 06.6 · 0.6.6</p><p>В Chrome на Android: меню ⋮ → «Добавить на главный экран» или «Установить приложение». На ПК — значок установки в адресной строке (если доступен). После первого успешного кеширования учебные материалы работают офлайн.</p><p id="offline-state" class="muted"></p><button id="update">Проверить обновления</button></div><div class="card"><h2>Учебные ориентиры</h2><p>Авторские материалы. Программа не является официальным курсом ЦТ; спецификации конкретного года надо сверять отдельно.</p><ul class="source-list"><li><a href="https://adu.by/" target="_blank" rel="noopener noreferrer">Национальный образовательный портал Беларуси</a></li><li><a href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener noreferrer">Электронные школьные учебники</a></li><li><a href="https://rikc.by/" target="_blank" rel="noopener noreferrer">РИКЗ: экзамены и репетиционное тестирование</a></li><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Официальный Python Tutorial</a></li><li><a href="https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" target="_blank" rel="noopener noreferrer">CEFR: уровни английского</a></li></ul></div>'}
+function settings(){return header("УПРАВЛЕНИЕ","Сервис","Локальные данные не отправляются на сервер. У браузерного хранения есть ограничения: делай резервные копии.")+'<div class="card"><h2>Расписание</h2><form id="schedule"><label>Режим<select name="mode"><option value="shift" '+(state.scheduleMode==="shift"?"selected":"")+'>2 рабочих / 2 выходных</option><option value="weekly" '+(state.scheduleMode==="weekly"?"selected":"")+'>Обычная неделя</option></select></label><div id="shift-settings"><label>Дата первого из двух выходных<input type="date" name="anchor" value="'+esc(state.shiftAnchor)+'"></label><label>Минут учёбы в выходной<select name="shiftMinutes">'+[60,90,120,150,180,210,240,270,300].map(m=>'<option value="'+m+'" '+(state.shiftMinutes===m?"selected":"")+'>'+m+'</option>').join("")+'</select></label><p class="muted">Дата — первый выходной, не первый рабочий день. Цикл повторяется автоматически.</p></div><div id="weekly-settings"><label>Часов в неделю<input type="number" min="3" max="35" step="0.5" name="hours" value="'+state.weeklyMinutes/60+'" required></label><label>Учебных дней (с понедельника)<select name="days">'+[3,4,5,6,7].map(d=>'<option '+(state.studyDays===d?"selected":"")+'>'+d+'</option>').join("")+'</select></label></div><button class="primary">Сохранить</button></form></div>'+calendarOverrides()+'<div class="card"><h2>Курсы и данные</h2><p>Импорт нового курса добавляет дисциплину. Новые уроки можно добавлять в существующий курс. Старые задания и ключи не перезаписываются.</p><div class="row"><button id="import-course">Импорт курса</button><button id="report">Экспорт отчёта</button><button id="backup">Резервная копия</button><button id="restore">Восстановить копию</button><button id="teacher-import">Импорт проверки преподавателя</button></div><input hidden type="file" id="file" accept=".json,application/json"></div><div class="card"><h2>Установка и обновления</h2><p class="muted">Текущая версия: ATLAS Alpha 06.7 · 0.6.7</p><p>В Chrome на Android: меню ⋮ → «Добавить на главный экран» или «Установить приложение». На ПК — значок установки в адресной строке (если доступен). После первого успешного кеширования учебные материалы работают офлайн.</p><p id="offline-state" class="muted"></p><button id="update">Проверить обновления</button></div><div class="card"><h2>Учебные ориентиры</h2><p>Авторские материалы. Программа не является официальным курсом ЦТ; спецификации конкретного года надо сверять отдельно.</p><ul class="source-list"><li><a href="https://adu.by/" target="_blank" rel="noopener noreferrer">Национальный образовательный портал Беларуси</a></li><li><a href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener noreferrer">Электронные школьные учебники</a></li><li><a href="https://rikc.by/" target="_blank" rel="noopener noreferrer">РИКЗ: экзамены и репетиционное тестирование</a></li><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Официальный Python Tutorial</a></li><li><a href="https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" target="_blank" rel="noopener noreferrer">CEFR: уровни английского</a></li></ul></div>'}
 function missing(){return header("ATLAS","Раздел не найден","Вернись к списку курсов.")+button("Курсы","#courses")}
 function exportFile(type,subjectId=null){
  if(storageBroken){notify("Сначала восстанови читаемые локальные данные.");return;}
@@ -298,17 +349,18 @@ function bindSettings(){
 function render(){
  endStudyClock();
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
- document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"?"courses":page)?"page":"false"));
+ document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"||page==="vocab"?"courses":page)?"page":"false"));
  if(page==="literature"){mountLiterature(app,notify);window.scrollTo(0,0);return;}
  const c=courses.find(x=>x.id===cid);clockStart=Date.now();
  const targets=page==="home"?dailyPlan(state,courses).map(x=>x.course):c&&["course","study","written"].includes(page)?[c]:[];
  if(targets.some(x=>state.dailySessions?.[x.id]?.day!==localDay(new Date()))&&!storageBroken)change(s=>{for(const x of targets)ensureDailySession(s,x,courses)});
- app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
+ app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="vocab"&&c?.id==="english"?vocabularyPage(c):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
  if(storageBroken)app.insertAdjacentHTML("afterbegin",'<div class="card bad">Локальные данные не удалось прочитать. Не перезаписываем их автоматически. В сервисе можно восстановить копию.</div>');
  if((page==="study"||page==="written")&&c&&lid){bindStudy(c,lid);bindDemo();}
  if(page==="theory"&&c&&lid){bindDemo();bindWritten(c,lid);}
  if(page==="review"){const math=courses.find(c=>c.id==="math");for(const el of document.querySelectorAll(".recall-result"))el.onclick=()=>{try{if(change(s=>finishMathRecall(s,math,el.dataset.lesson,el.dataset.result==="yes")))render()}catch(e){notify(e.message)}};}
  if(page==="settings")bindSettings();
+ if(page==="vocab"&&c?.id==="english"){bindVocabulary();if(!storageBroken)mountStudyClock(c);}
  if(c&&lid&&!storageBroken&&["study","theory","written"].includes(page)&&app.querySelector("#quiz,#homework,#notes"))mountStudyClock(c);
  document.querySelector("#report")?.addEventListener("click",()=>exportFile("report"));
  document.querySelector("#subject-report")?.addEventListener("click",()=>exportFile("report",c.id));

@@ -1,3 +1,5 @@
+import {validReviewRecord,reviewArchiveValid} from "./corrections.js";
+import {validVocabulary} from "./english-vocabulary.js";
 import {validStudyTime} from "./study-time.js";
 import {diagnosticStage} from "./diagnostics.js";
 import {shiftPlan,validateShift,localDate} from "./schedule.js";
@@ -161,7 +163,9 @@ export function validateState(s,base){
  }
  s.teacherReviews??={};
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
- for(const [key,r] of Object.entries(s.teacherReviews))require(key.includes("/")&&r&&["accepted","revise"].includes(r.status)&&typeof r.response==="string"&&r.response.length<=20000&&typeof r.feedback==="string"&&r.feedback.length<=20000&&Number.isFinite(r.at),"Некорректный отзыв");
+ for(const [key,r] of Object.entries(s.teacherReviews))require(key.includes("/")&&validReviewRecord(r),"Некорректный отзыв");
+ s.teacherReviewHistory??={};require(reviewArchiveValid(s.teacherReviewHistory,courses),"Некорректная история проверок");
+ s.englishVocabulary??={};require(validVocabulary(s.englishVocabulary),"Некорректный словарь");
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
  return validateShift(s);
 }
