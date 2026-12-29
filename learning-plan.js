@@ -69,6 +69,12 @@ export function makeDailySession(s,c,minutes=45,date=new Date()){
  for(const x of candidates(s,c,date.getTime())){
   if(seen.has(x.id+"/"+x.stage)||used+x.minutes>minutes)continue;
   slots.push(x);seen.add(x.id+"/"+x.stage);used+=x.minutes;
+  // Reserve the control up front if it fits. The action only unlocks once its own
+  // practice and written work are complete; no slots are appended after saving.
+  const l=c.lessons.find(l=>l.id===x.id);
+  if(x.stage==="practice"&&l?.control?.length&&l.retention?.length&&!seen.has(x.id+"/control")&&used+10<=minutes){
+   slots.push({id:x.id,stage:"control",minutes:10});seen.add(x.id+"/control");used+=10;
+  }
  }
  return {day:localDay(date),minutes,slots};
 }
