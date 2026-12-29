@@ -30,7 +30,7 @@ function guidedSession(c,session=sessionForDate(state,c,courses)){
  const first=session.items[0],required=session.firstRequired,total=session.items.reduce((a,x)=>a+x.minutes,0);
  const wait=required?.dueAt?"Проверка по теме «"+required.title+"» откроется "+dateTime(required.dueAt)+".":"";
  return '<section class="card hero guided-session"><div class="eyebrow">'+(session.scheduled?"ПЛАН НА СЕГОДНЯ":"СВОБОДНОЕ ЗАНЯТИЕ")+'</div><h2>'+esc(first?.title||(session.kind==="complete"?"Все самостоятельные проверки пройдены":required?.title||"Пока нет доступного этапа"))+'</h2>'+
- (first?'<p>'+esc(first.label)+' · ≈ '+total+' мин'+(session.scheduled?' из '+session.minutes+' запланированных':' · вне обязательного графика')+'</p>'+button(first.label,actionHref(c,first),true):'<p>'+esc(wait||(session.kind==="complete"?"Можно повторять темы. Полное закрытие требует принятой письменной работы.":"Следующий этап станет доступен после выполнения условий."))+'</p>'+button("К повторению","#review",true))+
+ (first?'<p>'+esc(first.label)+' · ≈ '+total+' мин'+(session.scheduled?(total>session.minutes?' · занятие можно разделить (выделено '+session.minutes+' мин)':' из '+session.minutes+' запланированных'):' · вне обязательного графика')+'</p>'+button(first.label,actionHref(c,first),true):'<p>'+esc(wait||(session.kind==="complete"?"Можно повторять темы. Полное закрытие требует принятой письменной работы.":"Следующий этап станет доступен после выполнения условий."))+'</p>'+button("К повторению","#review",true))+
  (wait&&first?'<p class="muted">'+esc(wait)+'</p>':"")+
  (session.items.length>1?'<ol class="session-steps">'+session.items.map((x,i)=>'<li><span class="step-index">'+(i+1)+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.label)+(i===0?" · сейчас":" · далее")+'</small></div><small>'+x.minutes+' мин</small></li>').join("")+'</ol>':"")+
  (c.id==="math"&&required&&session.kind!=="complete"?'<p class="muted session-note">Зачёт идёт по порядку. '+esc(required.title)+' — первая незакрытая обязательная тема. Остальные занятия помогают подготовиться, пока проверка недоступна.</p>':"")+'</section>';
@@ -45,12 +45,12 @@ function home(){
  html+='<div class="card hero"><div class="eyebrow">СЛЕДУЮЩЕЕ ЗАНЯТИЕ</div>';
  const saved=Object.entries(state.drafts).find(([key,value])=>{
   if(!Object.keys(value).length)return false;const [cid,id]=key.split("/"),c=courses.find(x=>x.id===cid);if(!c)return false;
-  if(isDiagnostic(c,id))return true;const p=parseStage(id),l=c.lessons.find(x=>x.id===p.id);return l&&access(state,c,l,p.stage).ok;
+  if(isDiagnostic(c,id))return !pendingDiagnostic(state,c)||!latest(state,c.id,id);const p=parseStage(id),l=c.lessons.find(x=>x.id===p.id);return l&&access(state,c,l,p.stage).ok;
  });
- const options=[...planned.map(x=>x.course),...courses].map(c=>({c,step:sessionForDate(state,c,courses).items[0]})).filter(x=>x.step);
+ const options=[...new Map([...planned.map(x=>x.course),...courses].map(c=>[c.id,c])).values()].map(c=>({c,step:sessionForDate(state,c,courses).items[0]})).filter(x=>x.step);
  if(off){html+=cycle===null?'<h2>Настрой график 2/2</h2><p>Укажи дату первого из двух выходных. Рабочие дни будут свободны.</p>'+button("Настроить","#settings",true):'<h2>Сегодня рабочий день</h2><p>Обязательных занятий нет. Отложенные проверки дождутся выходного.</p>'}
  else if(saved){const [cid,id]=saved[0].split("/"),c=courses.find(x=>x.id===cid);html+='<h2>Продолжи незавершённое занятие</h2><p>'+esc(c.title)+'</p>'+button("Продолжить",route(c,id),true)}
- else if(diag.length&&!planned.some(x=>!pendingDiagnostic(state,x.course)&&stepFor(state,x.course))){const c=planned.map(x=>x.course).find(x=>pendingDiagnostic(state,x))||diag[0],block=pendingDiagnostic(state,c);html+='<h2>Диагностика · '+esc(c.title)+'</h2><p>'+esc(block.title)+' · осталось '+(diagTotal-diagDone)+' тематических блоков. Не угадывай: пропуск лучше случайного ответа.</p>'+button("Начать диагностику",route(c,block.id),true)}
+ else if(diag.length&&!planned.some(x=>!pendingDiagnostic(state,x.course)&&sessionForDate(state,x.course,courses).items.length)){const c=planned.map(x=>x.course).find(x=>pendingDiagnostic(state,x))||diag[0],block=pendingDiagnostic(state,c);html+='<h2>Диагностика · '+esc(c.title)+'</h2><p>'+esc(block.title)+' · осталось '+(diagTotal-diagDone)+' тематических блоков. Не угадывай: пропуск лучше случайного ответа.</p>'+button("Начать диагностику",route(c,block.id),true)}
  else if(options.length){const {c,step}=options[0];html+='<h2>'+esc(step.title)+'</h2><p>'+esc(c.title)+' · '+esc(step.label)+'</p>'+button(step.label,actionHref(c,step),true)}
  else html+='<h2>Нет доступного следующего этапа</h2><p>Проверь расписание отложенных работ и статус проверки преподавателем. Не нужно проходить тесты ради количества.</p>'+button("Контроль пробелов","#review",true);
  html+='</div><div class="grid"><div class="card"><small>Темы закрыты полностью</small><div class="number">'+done+' / '+total+'</div>'+bar(done,total)+'</div><div class="card"><small>Самостоятельные проверки пройдены</small><div class="number">'+passed+' / '+total+'</div>'+bar(passed,total)+'</div><div class="card"><small>Входные проверки</small><div class="number">'+diagDone+' / '+diagTotal+'</div>'+bar(diagDone,diagTotal)+'</div></div><h2>План на сегодня</h2>';
@@ -109,11 +109,11 @@ function bindDemo(){
  }
 }
 
-function theoryPage(c,lid){const l=c.lessons.find(x=>x.id===lid);if(!l||!access(state,c,l,"practice").ok)return missing();return button("‹ "+c.title,"#course/"+c.id)+header("ТЕОРИЯ · БЕЗ ИЗМЕНЕНИЯ ОЦЕНКИ",l.title,"Повторение главы не сбрасывает контрольную или отложенную проверку.")+renderTextbook(l);}
+function theoryPage(c,lid){const l=c.lessons.find(x=>x.id===lid);if(!l||!access(state,c,l,"practice").ok)return missing();const key=c.id+"/"+l.id,e=evidence(state,c,l),r=state.teacherReviews?.[key];return button("‹ "+c.title,"#course/"+c.id)+header("ТЕОРИЯ · БЕЗ ИЗМЕНЕНИЯ ОЦЕНКИ",l.title,"Повторение главы не сбрасывает контрольную или отложенную проверку.")+renderTextbook(l)+'<details class="card course-fold"><summary><span><strong>Мой конспект и работа</strong><small>Сохранённые материалы</small></span></summary><label>Личный конспект<textarea id="notes" maxlength="20000">'+esc(state.notes[key])+'</textarea></label>'+(e.written?'<p class="preserve">'+esc(state.homework[key])+'</p>':"")+(r?'<p>'+esc(r.feedback)+'</p>':"")+(e.practiced?button("Открыть письменную работу","#written/"+c.id+"/"+l.id):"")+'</details>';}
 function writtenPage(c,lid){
  const l=c.lessons.find(x=>x.id===lid);if(!l||!access(state,c,l,"practice").ok)return missing();
  const key=c.id+"/"+l.id,e=evidence(state,c,l);if(!e.practiced)return study(c,l.id);
- return button("‹ "+c.title,"#course/"+c.id)+header("ПИСЬМЕННАЯ РАБОТА",l.title,"Запиши решение своими словами. Ответ сохраняется локально.")+
+ return button("‹ "+c.title,"#course/"+c.id)+header("ПИСЬМЕННАЯ РАБОТА",l.title,"Запиши решение своими словами. Ответ сохраняется локально. Изменение принятой работы отменяет её прежнее принятие.")+
  '<section class="card"><p>'+esc(l.homework)+'</p><label>Решение / код<textarea id="homework" maxlength="20000" spellcheck="false">'+esc(state.homework[key])+'</textarea></label><button id="finish-written" class="primary">Сохранить работу и продолжить</button></section>'+button("Повторить теорию",theoryRoute(c,l.id));
 }
 function study(c,lid){
@@ -233,7 +233,7 @@ function render(){
  app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
  if(storageBroken)app.insertAdjacentHTML("afterbegin",'<div class="card bad">Локальные данные не удалось прочитать. Не перезаписываем их автоматически. В сервисе можно восстановить копию.</div>');
  if((page==="study"||page==="written")&&c&&lid){bindStudy(c,lid);bindDemo();}
- if(page==="theory"&&c&&lid)bindDemo();
+ if(page==="theory"&&c&&lid){bindDemo();bindWritten(c,lid);}
  if(page==="review"){const math=courses.find(c=>c.id==="math");for(const el of document.querySelectorAll(".recall-result"))el.onclick=()=>{try{if(change(s=>finishMathRecall(s,math,el.dataset.lesson,el.dataset.result==="yes")))render()}catch(e){notify(e.message)}};}
  if(page==="settings")bindSettings();
  document.querySelector("#report")?.addEventListener("click",()=>exportFile("report"));
