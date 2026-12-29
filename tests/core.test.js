@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import {validatePack,validateState,blank,grade,normalizeNumber,best,mastered,due,dailyPlan,mergeCourses,shuffled} from '../core.js';
 const pack=JSON.parse(fs.readFileSync(new URL('../courses.json',import.meta.url)));
 const courses=validatePack(pack).courses;
-test('six subjects, 58 actual lessons, 280 introductory and practice questions',()=>{
- assert.equal(courses.length,6);assert.equal(courses.reduce((a,c)=>a+c.lessons.length,0),58);
- assert.equal(courses.reduce((a,c)=>a+c.diagnostic.length+c.lessons.reduce((s,l)=>s+l.questions.length,0),0),280);
+test('six subjects, 87 actual lessons, 396 introductory and practice questions',()=>{
+ assert.equal(courses.length,6);assert.equal(courses.reduce((a,c)=>a+c.lessons.length,0),87);
+ assert.equal(courses.reduce((a,c)=>a+c.diagnostic.length+c.lessons.reduce((s,l)=>s+l.questions.length,0),0),396);
 });
 test('all keys round trip as correct and blanks never score',()=>{
  for(const c of courses)for(const qs of [c.diagnostic,...c.lessons.map(l=>l.questions)]){
