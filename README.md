@@ -74,3 +74,6 @@ Rewritten eight arithmetic chapters with explicit definitions, worked examples a
 
 ## Alpha 06.5
 Subject-only report export on every course: attempts, homework, notes, reviews, diagnostics and catalog restricted to selected subject. Full report and backup remain separate. Expanded physics and English foundation chapters and topic groups; English diagnostic gaps prioritize A1/A2 practice without automatic mastery. Physics follows a conceptual sequence with old lesson access preserved for existing work. Local-only listening if an English local voice is available; reading quizzes do not certify listening or speaking. Existing lesson objects and diagnostic keys unchanged. Advanced roadmap topics not yet lessons.
+
+## Alpha 06.6
+Responsive gradebook with two columns on desktop and one on narrow screens. Shared progress bars show intact counts and distinguish accepted, revision-required and pending written reviews. No changes to grading, state or curriculum.

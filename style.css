@@ -12,4 +12,36 @@
 .course-progress{margin:0 0 16px}.guided-session{padding:24px}.guided-session h2{font-size:clamp(23px,4vw,31px);margin-bottom:8px}.guided-session>.button{min-width:210px}.session-steps{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}.session-steps li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.session-steps li>div{flex:1;min-width:0}.session-steps small,.course-fold summary small{display:block;color:var(--muted);font-size:13px;font-weight:400}.step-index{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;font-size:13px;color:var(--accent)}.session-note{font-size:13px;margin:12px 0 0}.course-fold{margin:12px 0;padding:16px 18px}.course-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;color:var(--text);min-height:44px}.course-fold>summary::-webkit-details-marker{display:none}.course-fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:5px;flex:none}.course-fold[open]>summary::after{transform:rotate(225deg)}.course-fold>summary:focus-visible{outline:3px solid #e8c287;outline-offset:3px;border-radius:4px}.course-fold[open]>summary{padding-bottom:12px;border-bottom:1px solid var(--line)}.curriculum-lesson{padding:12px 0}.current-lesson .label strong{color:var(--accent)}.lesson-action{display:grid;gap:5px;justify-items:end;max-width:42%}.lesson-action small{text-align:right;font-size:12px}.study-sequence{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;color:var(--muted);font-size:12px}.study-sequence span{padding:5px 9px;border:1px solid var(--line);border-radius:8px}.study-sequence .active{color:var(--accent);border-color:var(--accent)}#next-after-check{margin-top:12px}#finish-written{margin-top:12px}
 @media(max-width:600px){.guided-session{padding:18px}.guided-session>.button{width:100%;min-width:0}.curriculum-lesson{flex-wrap:wrap;gap:8px}.curriculum-lesson .label{min-width:70%}.lesson-action{max-width:none;width:100%;justify-items:stretch;padding-left:20px}.lesson-action small{text-align:left}.course-fold{padding:12px 14px}.session-steps li>small{white-space:nowrap}}
 
-.progress-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.progress-stages>div{padding:10px;border:1px solid var(--line);border-radius:8px;min-width:0}.progress-stages strong,.progress-stages small{display:block}.progress-stages strong{font-size:20px;margin:5px 0}.stage-strip{display:flex;flex-wrap:wrap;gap:4px 9px;margin:7px 0;font-size:12px}.stage-done{color:#9ad5b2}.stage-pending{color:var(--muted)}@media(max-width:600px){.progress-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage-strip{display:flex;flex-wrap:wrap;gap:4px 9px;margin:7px 0;font-size:12px}.stage-done{color:var(--green)}.stage-pending{color:var(--muted)}
+
+/* Shared progress: stable labels and scores, no nested cards. */
+.gradebook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gradebook-card{min-width:0;margin:0;display:flex;flex-direction:column;gap:16px;padding:20px}
+.gradebook-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gradebook-heading>div:first-child{min-width:0}
+.gradebook-heading h2{margin:4px 0 0;font-size:21px;overflow-wrap:normal}
+.gradebook-percent{text-align:right;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gradebook-percent strong{display:block;font-size:26px;line-height:1.2;color:var(--accent)}
+.gradebook-percent small{display:block;font-size:12px}
+.course-progress{min-width:0;margin:16px 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.gradebook-card .course-progress{margin:0;padding:0;border:0;background:transparent;border-radius:0}
+.progress-stages{display:grid;gap:13px;margin:0}
+.progress-stage{min-width:0}
+.progress-stage-line,.written-summary-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.progress-stage-line>span,.written-summary-line>span{font-size:14px;color:var(--muted);overflow-wrap:normal}
+.progress-stage-line>strong,.written-summary-line>strong{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.progress-stage .bar{margin:6px 0 0;height:5px}
+.progress-stage:not(.has-progress) strong{color:var(--muted)}
+.progress-stage.is-complete .bar span{background:var(--green)}
+.progress-stage.is-complete strong{color:var(--green)}
+.written-summary{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.written-statuses{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:12px;color:var(--muted)}
+.revision-status{color:#e8c287}
+.gradebook-card>.button{align-self:flex-start;margin-top:auto}
+.attempt-row{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.attempt-description{flex:1 1 240px;min-width:0}
+.attempt-score{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.number{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid>*{min-width:0}
+@media(max-width:720px){.gradebook-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.gradebook-card{padding:16px;gap:14px}.course-progress{padding:14px}.gradebook-heading h2{font-size:19px}.gradebook-percent strong{font-size:23px}.gradebook-card>.button{width:100%}.progress-stage-line>span,.written-summary-line>span{font-size:13px}}
