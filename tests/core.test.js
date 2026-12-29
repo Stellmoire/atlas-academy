@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import {validatePack,validateState,blank,grade,normalizeNumber,best,mastered,due,dailyPlan,mergeCourses,shuffled} from '../core.js';
 const pack=JSON.parse(fs.readFileSync(new URL('../courses.json',import.meta.url)));
 const courses=validatePack(pack).courses;
-test('six subjects, 18 actual lessons, 120 keyed questions',()=>{
- assert.equal(courses.length,6);assert.equal(courses.reduce((a,c)=>a+c.lessons.length,0),18);
- assert.equal(courses.reduce((a,c)=>a+c.diagnostic.length+c.lessons.reduce((s,l)=>s+l.questions.length,0),0),120);
+test('six subjects, 57 actual lessons, 276 introductory and practice questions',()=>{
+ assert.equal(courses.length,6);assert.equal(courses.reduce((a,c)=>a+c.lessons.length,0),57);
+ assert.equal(courses.reduce((a,c)=>a+c.diagnostic.length+c.lessons.reduce((s,l)=>s+l.questions.length,0),0),276);
 });
 test('all keys round trip as correct and blanks never score',()=>{
  for(const c of courses)for(const qs of [c.diagnostic,...c.lessons.map(l=>l.questions)]){
@@ -49,7 +49,7 @@ test('import preserves existing courses and rejects collisions',()=>{
 });
 test('offline shell includes each required local resource',()=>{
  const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
- for(const p of ['index.html','app.js','core.js','mastery.js','courses.json','style.css','manifest.webmanifest','icon-192.png','icon-512.png']){
+ for(const p of ['index.html','app.js','core.js','mastery.js','math-route.js','courses.json','style.css','manifest.webmanifest','icon-192.png','icon-512.png']){
   assert.ok(sw.includes('./'+p));assert.ok(fs.statSync(new URL('../'+p,import.meta.url)).size>0);
  }
  const m=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url)));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');
@@ -59,7 +59,7 @@ test('additive course updates preserve old lesson IDs and grades',()=>{
  const l=structuredClone(c.lessons[0]);l.id="math-extension";l.title="Новый урок";l.questions.forEach((q,i)=>q.id="math-ext-"+i);l.control.forEach((q,i)=>q.id="math-ext-c"+i);l.retention.forEach((q,i)=>q.id="math-ext-r"+i);
  extended.lessons=[l];
  const merged=mergeCourses(courses,[extended]);
- assert.equal(merged[0].lessons.length,4);assert.deepEqual(merged[0].lessons[0],c.lessons[0]);
+ assert.equal(merged[0].lessons.length,c.lessons.length+1);assert.deepEqual(merged[0].lessons[0],c.lessons[0]);
  const s=blank();s.imported=[extended];assert.equal(validateState(s,courses).imported.length,1);
  const conflict=structuredClone(c);conflict.lessons[0].questions[0].answer=1;assert.throws(()=>mergeCourses(courses,[conflict]));
 });

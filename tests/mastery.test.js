@@ -12,15 +12,15 @@ function attempt(s,id,at,pass=true){
 function prepared(){const s=blank();attempt(s,"diagnostic",t);for(const b of c.diagnosticBlocks)attempt(s,b.id,t);attempt(s,l.id,t+1);s.homework[key]="Моё решение";return s}
 function completed(){const s=prepared();attempt(s,l.id+"~control",t+2);attempt(s,l.id+"~retention",t+2+DAY);return s}
 function feedback(s,status="accepted"){return {format:"atlas-teacher-review",version:1,reviews:[{course:c.id,lesson:l.id,response:s.homework[key],status,feedback:"Проверено"}]}}
-test("144 additional questions, distinct IDs, correct keys",()=>{
+test("456 additional control and retention questions, distinct IDs, correct keys",()=>{
  let count=0;for(const c of courses)for(const l of c.lessons){
   const all=[...l.questions,...l.control,...l.retention];assert.equal(new Set(all.map(q=>q.id)).size,all.length);
   for(const qs of [l.control,l.retention]){count+=qs.length;assert.equal(grade(qs,Object.fromEntries(qs.map(q=>[q.id,q.answer]))).percent,100);}
- }assert.equal(count,144);
+ }assert.equal(count,456);
 });
-test("diagnostic and previous topics cannot be skipped",()=>{
+test("diagnostics required; math practice is open but certification is ordered",()=>{
  const s=blank();assert.equal(access(s,c,l).ok,false);attempt(s,"diagnostic",t,false);assert.equal(access(s,c,l).ok,false);for(const b of c.diagnosticBlocks)attempt(s,b.id,t,false);
- assert.equal(access(s,c,l).ok,true);assert.equal(access(s,c,c.lessons[1]).ok,false);
+ assert.equal(access(s,c,l).ok,true);assert.equal(access(s,c,c.lessons[1]).ok,true);assert.equal(access(s,c,c.lessons[1],"control").ok,false);
  assert.equal(access(s,c,l,"control").ok,false);
 });
 test("perfect practice and nonempty homework required",()=>{
@@ -32,7 +32,7 @@ test("control and delayed test are gated by elapsed time",()=>{
  const s=prepared();attempt(s,l.id+"~control",t+2);
  assert.equal(evidence(s,c,l,t+2).phase,"waiting");assert.equal(access(s,c,l,"retention",t+DAY+1).ok,false);
  assert.equal(access(s,c,l,"retention",t+DAY+2).ok,true);
- assert.equal(access(s,c,c.lessons[1],"practice",t+DAY+2).ok,false);
+ assert.equal(access(s,c,c.lessons[1],"practice",t+DAY+2).ok,true);assert.equal(access(s,c,c.lessons[1],"control",t+DAY+2).ok,false);
 });
 test("successful delayed test allows next topic but not final closure",()=>{
  const s=completed(),now=t+DAY+3;assert.equal(evidence(s,c,l,now).ready,true);assert.equal(evidence(s,c,l,now).closed,false);
@@ -43,7 +43,7 @@ test("successful delayed test allows next topic but not final closure",()=>{
 test("revision blocks further progression until accepted",()=>{
  const s=completed(),now=t+DAY+3;const reviewed=applyTeacherReviews(s,courses,feedback(s,"revise"));
  assert.equal(evidence(reviewed,c,l,now).ready,false);reviewed.homework[key]+=" исправлено";
- assert.equal(evidence(reviewed,c,l,now).ready,false);assert.equal(access(reviewed,c,c.lessons[1],"practice",now).ok,false);
+ assert.equal(evidence(reviewed,c,l,now).ready,false);assert.equal(access(reviewed,c,c.lessons[1],"practice",now).ok,true);assert.equal(access(reviewed,c,c.lessons[1],"control",now).ok,false);
  assert.throws(()=>applyTeacherReviews(reviewed,courses,feedback(s)));
  assert.equal(evidence(applyTeacherReviews(reviewed,courses,feedback(reviewed)),c,l,now).closed,true);
 });
