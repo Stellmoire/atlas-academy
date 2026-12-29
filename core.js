@@ -113,10 +113,10 @@ export function validateState(s,base){
  for(const a of s.attempts){
   require(typeof a.id==="string"&&!ids.has(a.id)&&Number.isFinite(a.at)&&a.at>0&&Number.isFinite(a.seconds)&&a.seconds>=0,"Некорректная попытка");ids.add(a.id);
   const qs=get(a.course,a.lesson);require(qs&&Array.isArray(a.details)&&a.details.length===qs.length,"Попытка не соответствует курсу");
-  require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200))),"Некорректные ответы попытки");
+  require(a.details.every((x,i)=>x&&x.id===qs[i].id&&(x.answer===null||(x.answer==="-"||(qs[i].type==="choice"?Number.isInteger(x.answer)&&x.answer>=0&&x.answer<qs[i].options.length:typeof x.answer==="string"&&x.answer.length<=200)))),"Некорректные ответы попытки");
   const answers=Object.fromEntries(a.details.map(x=>[x.id,x.answer]));
   Object.assign(a,grade(qs,answers));
-  if(a.guessIds!==undefined)require(diagnosticStage(courses.find(c=>c.id===a.course),a.lesson)&&Array.isArray(a.guessIds)&&new Set(a.guessIds).size===a.guessIds.length&&a.guessIds.every(id=>a.details.some(d=>d.id===id&&d.answer!==null)),"Некорректные отметки уверенности");
+  if(a.guessIds!==undefined)require((a.course==="math"||diagnosticStage(courses.find(c=>c.id===a.course),a.lesson))&&Array.isArray(a.guessIds)&&new Set(a.guessIds).size===a.guessIds.length&&a.guessIds.every(id=>a.details.some(d=>d.id===id&&d.answer!==null)),"Некорректные отметки уверенности");
  }
  for(const k of ["drafts","notes","homework"])require(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])&&Object.keys(s[k]).length<=10000,"Некорректные записи");
  for(const k of ["notes","homework"])for(const [key,value] of Object.entries(s[k]))require(key.includes("/")&&typeof value==="string"&&value.length<=20000,"Некорректная запись");
@@ -125,14 +125,21 @@ export function validateState(s,base){
   require(extra.length===0&&qs&&value&&typeof value==="object"&&!Array.isArray(value),"Некорректный черновик");
   for(const [qid,v] of Object.entries(value)){
    const q=qs.find(x=>x.id===qid);
-   require(q&&(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200),"Некорректный ответ черновика");
+   require(q&&(v==="-"||(q.type==="choice"?Number.isInteger(v)&&v>=0&&v<q.options.length:typeof v==="string"&&v.length<=200)),"Некорректный ответ черновика");
   }
  }
  s.diagnosticFlags??={};
  require(s.diagnosticFlags&&typeof s.diagnosticFlags==="object"&&!Array.isArray(s.diagnosticFlags)&&Object.keys(s.diagnosticFlags).length<=10000,"Некорректные отметки диагностики");
  for(const [key,flags] of Object.entries(s.diagnosticFlags)){
   const [cid,lid,...rest]=key.split("/"),c=courses.find(x=>x.id===cid),block=c&&diagnosticStage(c,lid);
-  require(!rest.length&&block&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>block.questions.some(q=>q.id===id)),"Некорректные отметки диагностики");
+  const qs=block?.questions||(cid==="math"?get(cid,lid):undefined);
+  require(!rest.length&&qs&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>qs.some(q=>q.id===id)),"Некорректные отметки диагностики");
+ }
+ s.mathRecall??={};
+ require(s.mathRecall&&typeof s.mathRecall==="object"&&!Array.isArray(s.mathRecall)&&Object.keys(s.mathRecall).length<=150,"Некорректное повторение математики");
+ for(const [lid,r] of Object.entries(s.mathRecall)){
+  const a=s.attempts.find(a=>a.id===r?.retentionId&&a.course==="math"&&a.lesson===lid+"~retention");
+  require(a&&a.correct===a.total&&a.total>0&&!(a.guessIds||[]).length&&Number.isInteger(r.done)&&r.done>=0&&r.done<=4&&Number.isFinite(r.lastAt)&&r.lastAt>=a.at&&Number.isFinite(r.retryAt)&&(r.retryAt===0||r.retryAt>=r.lastAt),"Некорректная запись повторения");
  }
  s.teacherReviews??={};
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
@@ -140,11 +147,11 @@ export function validateState(s,base){
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");
  return validateShift(s);
 }
-export function shuffled(q){
+export function shuffled(q,attempt=0){
  if(q.type!=="choice")return [];
  const arr=q.options.map((_,i)=>i);
  // Stable presentation per question, independent of the answer.
- let seed=2166136261;for(const c of q.id)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+ let seed=2166136261;for(const c of q.id+":"+attempt)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
  for(let i=arr.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}
  return arr;
 }
