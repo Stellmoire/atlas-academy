@@ -1,7 +1,7 @@
 import {buildReport} from "./reports.js";
 import {foundationRecommendations} from "./foundation-route.js";
 import {bindFoundationDemo,bindListening} from "./foundation-demos.js";
-import {curriculumGroups,lessonAction,sessionForDate,afterCheckAction,courseProgress,ensureDailySession,localDay,needsRevision,reviewStatus} from "./learning-plan.js";
+import {curriculumGroups,lessonAction,sessionForDate,afterCheckAction,courseProgress,ensureDailySession,localDay,needsRevision,reviewStatus,optionalCourseAction} from "./learning-plan.js";
 import {bindSameRouteNavigation} from "./navigation.js";
 import {mathRecommendations} from "./math-route.js";
 import {bindMathDemo} from "./math-demos.js";
@@ -37,11 +37,11 @@ function progressPanel(c,p=courseProgress(state,c)){
 }
 function lessonStages(e){return '<div class="stage-strip">'+[["Практика",e.practiced],["Работа",e.written],["Контроль",e.controlled],["Через сутки",e.retained],["Зачёт",e.closed]].map(([label,done])=>'<span class="'+(done?"stage-done":"stage-pending")+'">'+(done?"✓ ":"○ ")+label+'</span>').join("")+'</div>'}
 function guidedSession(c,session=sessionForDate(state,c,courses)){
- const first=session.items[0],total=session.rows.reduce((a,x)=>a+x.minutes,0);
+ const first=session.items[0],extra=first?null:optionalCourseAction(state,c),total=session.rows.reduce((a,x)=>a+x.minutes,0);
  const wait=session.upcoming[0];
  return '<section class="card hero guided-session"><div class="eyebrow">'+(session.scheduled?"ПЛАН НА СЕГОДНЯ":"СВОБОДНОЕ ЗАНЯТИЕ")+'</div><h2>'+esc(first?.title||(session.kind==="day-done"?"План на сегодня выполнен":session.kind==="complete"?"Все самостоятельные проверки пройдены":"На сегодня нет доступных этапов"))+'</h2>'+
  '<p>'+session.completed+' / '+session.rows.length+' этапов выполнено · ≈ '+total+' мин (ориентир '+session.minutes+' мин)</p>'+
- (first?button(first.label,actionHref(c,first),true):'<p>Новые уроки автоматически не добавляются. При желании можно выбрать дополнительное занятие в программе.</p>')+
+ (first?button(first.label,actionHref(c,first),true):extra?'<div class="optional-study"><small>ДОПОЛНИТЕЛЬНО · ПО ЖЕЛАНИЮ</small><strong>'+esc(extra.title)+'</strong><p>Обязательный план не увеличится. Можно продолжить сейчас или в следующий учебный день.</p>'+button("Продолжить обучение · "+extra.label,actionHref(c,extra),true)+'</div>':'<p>Сейчас нет доступного учебного этапа. Можно повторить теорию или вернуться в следующий учебный день.</p>')+
  (session.rows.length?'<ol class="session-steps">'+session.rows.map(x=>'<li><span class="step-index">'+(x.done?"✓":x.blocked?"–":"○")+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.stage==="practice"?"Практика и письменная работа":x.stage==="control"?"Контрольная":x.stage==="retention"?"Проверка через сутки":x.stage==="revision"?"Исправление письменной работы":"Диагностика")+' · '+(x.done?"выполнено":x.blocked?x.stage==="control"?"после своей практики и работы":"ожидает условия":"в плане")+'</small></div><small>'+x.minutes+' мин</small></li>').join("")+'</ol>':"")+
  (wait?'<p class="muted">Ближайшая отложенная проверка: '+esc(wait.title)+' · '+esc(dateTime(wait.dueAt))+' ('+session.upcoming.length+' ожидают). У каждой темы свой срок.</p>':"")+
  '<p class="muted session-note">План фиксируется на день. Контрольные доступны независимо по изученным темам. Зачёт требует отложенной проверки и принятой письменной работы.</p></section>';
@@ -66,7 +66,7 @@ function home(){
  else html+='<h2>Нет доступного следующего этапа</h2><p>Проверь расписание отложенных работ и статус проверки преподавателем. Не нужно проходить тесты ради количества.</p>'+button("Контроль пробелов","#review",true);
  html+='</div><div class="grid"><div class="card"><small>Практика пройдена</small><div class="number">'+courses.reduce((a,c)=>a+courseProgress(state,c).practiced,0)+' / '+total+'</div>'+bar(courses.reduce((a,c)=>a+courseProgress(state,c).practiced,0),total)+'</div><div class="card"><small>Самостоятельные проверки пройдены</small><div class="number">'+passed+' / '+total+'</div>'+bar(passed,total)+'</div><div class="card"><small>Входные проверки</small><div class="number">'+diagDone+' / '+diagTotal+'</div>'+bar(diagDone,diagTotal)+'</div></div><h2>План на сегодня</h2>';
  if(!planned.length)html+='<div class="card">Нет обязательных занятий.</div>';
- for(const {course:c,minutes} of planned){const st=sessionForDate(state,c,courses).items[0];html+='<div class="card row spread"><div><strong>'+esc(c.title)+'</strong><br><small>≈ '+minutes+' мин · '+esc(st?st.title+" · "+st.label:"План выполнен или этапы ожидают проверки")+'</small></div>'+button("План занятия","#course/"+c.id)+'</div>'}
+ for(const {course:c,minutes} of planned){const st=sessionForDate(state,c,courses).items[0];html+='<div class="card row spread"><div><strong>'+esc(c.title)+'</strong><br><small>≈ '+minutes+' мин · '+esc(st?st.title+" · "+st.label:"План выполнен или этапы ожидают проверки")+'</small></div>'+(st?button("Начать занятие",actionHref(c,st),true):button("План занятия","#course/"+c.id))+'</div>'}
  return html+dailyHome()+'<p class="muted">'+(shift?"График 2/2 · "+state.shiftMinutes+" мин в выходной · в среднем "+(state.shiftMinutes*3.5/60).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ч/нед.":"Недельный план · "+(state.weeklyMinutes/60).toFixed(1)+" ч/нед. · "+state.studyDays+" дней.")+' '+button("Настроить","#settings")+'</p>';
 }
 function listCourses(){return header("УЧЕБНЫЙ ПЛАН","Дисциплины","Вступительные предметы и навыки будущего программиста.")+'<div class="grid">'+courses.map(c=>'<div class="card"><div class="row"><span class="dot" style="background:'+c.color+'"></span><small>'+esc(c.track)+'</small></div><h2 style="margin-top:12px">'+esc(c.title)+'</h2><p>'+courseProgress(state,c).practiced+'/'+c.lessons.length+' практик пройдено · '+progress(c)+' зачтено</p>'+bar(courseProgress(state,c).practiced,c.lessons.length)+button("Открыть курс","#course/"+c.id,true)+'</div>').join("")+'</div>'}
@@ -95,7 +95,7 @@ function foundationPanel(c){
  return '<details class="card course-fold"><summary><span><strong>Персональный маршрут</strong><small>'+esc(note)+'</small></span></summary>'+rec.map(b=>'<div class="lesson"><div class="label"><strong>'+esc(b.title)+'</strong><p class="muted">'+esc(b.reason)+'</p><p>'+b.lessonIds.map(id=>c.lessons.find(l=>l.id===id)).filter(Boolean).map(l=>esc(l.title)+(evidence(state,c,l).practiced?" (практика пройдена)":"")).join(" · ")+'</p></div></div>').join("")+'</details>';
 }
 function coursePage(c){
- const session=sessionForDate(state,c,courses),current=session.items[0]?.lessonId;
+ const session=sessionForDate(state,c,courses),current=(session.items[0]||optionalCourseAction(state,c))?.lessonId;
  return header(c.track,c.title,"Следующий шаг, учебная программа и результаты.")+
  '<div class="row"><button id="subject-report" type="button">Экспорт предмета для преподавателя</button><small class="muted">Только этот предмет · JSON</small></div>'+progressPanel(c)+
  guidedSession(c,session)+reviewQueue(c)+diagnosticPanel(c)+mathRoutePanel(c)+foundationPanel(c)+'<h2>Учебная программа</h2>'+
