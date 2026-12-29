@@ -1,4 +1,4 @@
-import {pendingDiagnostic,isDiagnostic} from "./diagnostics.js";
+import {pendingDiagnostic,isDiagnostic,diagnosticStages} from "./diagnostics.js";
 import {evidence,access,parseStage} from "./mastery.js";
 import {mathGroups,mathPriority} from "./math-route.js";
 import {dailyPlan} from "./core.js";
@@ -18,20 +18,77 @@ export function lessonAction(s,c,l,now=Date.now()){
  if(gate.ok)return {kind:"study",label:stage==="control"?"Сдать контрольную":stage==="retention"?"Пройти проверку":e.practice?"Разобрать и повторить":"Начать урок",id:l.id+(stage==="practice"?"":"~"+stage)};
  return {kind:"theory",label:"Повторить теорию",id:l.id,reason:gate.reason};
 }
-export function courseSession(s,c,minutes=45,now=Date.now()){
- const diag=pendingDiagnostic(s,c);
- if(diag)return {kind:"diagnostic",items:[{kind:"study",id:diag.id,title:diag.title,label:"Продолжить диагностику",minutes:Math.min(minutes,10)}],minutes};
- const first=c.lessons.find(l=>!evidence(s,c,l,now).ready);
- if(!first)return {kind:"complete",items:[],minutes};
- const a=lessonAction(s,c,first,now),items=[];
- const add=(l,a)=>{if(!["study","written"].includes(a.kind)||items.some(x=>x.lessonId===l.id))return;const estimate=a.kind==="written"||a.id.includes("~")?10:l.minutes;const used=items.reduce((sum,x)=>sum+x.minutes,0);if(!items.length||used+estimate<=minutes)items.push({lessonId:l.id,title:l.title,...a,minutes:estimate})};
- add(first,a);
- if(c.id==="math")for(const l of mathPriority(s,c)){const e=evidence(s,c,l,now);if(e.ready||e.practiced&&e.written)continue;const candidate=lessonAction(s,c,l,now);if((candidate.kind==="study"&&!candidate.id.includes("~"))||candidate.kind==="written")add(l,candidate);}
- return {kind:items.length?"study":"waiting",items,minutes,firstRequired:{id:first.id,title:first.title,phase:evidence(s,c,first,now).phase,dueAt:a.dueAt||null}};
+export function courseProgress(s,c,now=Date.now()){
+ const es=c.lessons.map(l=>evidence(s,c,l,now));
+ return {total:es.length,practiced:es.filter(e=>e.practiced).length,controlled:es.filter(e=>e.controlled).length,retained:es.filter(e=>e.retained).length,closed:es.filter(e=>e.closed).length,written:es.filter(e=>e.written).length,reviewPending:es.filter(e=>e.written&&!e.approved).length,waiting:es.filter(e=>e.phase==="waiting").length};
+}
+export function localDay(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-")}
+const good=a=>a.total>0&&a.correct===a.total&&!(a.guessIds||[]).length;
+function candidates(s,c,now){
+ const diag=pendingDiagnostic(s,c);if(diag)return [{id:diag.id,stage:"diagnostic",minutes:10}];
+ const ordered=c.id==="math"?mathPriority(s,c):c.lessons;
+ const rows=[];
+ for(const phase of ["retention","control","homework","practice"]){
+  for(const l of ordered){
+   const e=evidence(s,c,l,now);if(e.phase!==phase)continue;
+   const a=lessonAction(s,c,l,now);if(!["study","written"].includes(a.kind))continue;
+   const stage=phase==="retention"?"retention":phase==="control"?"control":"practice";
+   rows.push({id:l.id,stage,minutes:stage==="practice"?l.minutes:10});
+  }
+ }
+ return rows;
+}
+function status(s,c,slot,now){
+ if(slot.stage==="diagnostic"){
+  const b=diagnosticStages(c).find(b=>b.id===slot.id);
+  if(!b)return null;
+  const done=s.attempts.some(a=>a.course===c.id&&a.lesson===b.id);
+  return {...slot,title:b.title,kind:"study",label:"Продолжить диагностику",done,blocked:!done&&pendingDiagnostic(s,c)?.id!==b.id};
+ }
+ const l=c.lessons.find(l=>l.id===slot.id);if(!l)return null;
+ const e=evidence(s,c,l,now),a=lessonAction(s,c,l,now);
+ const done=slot.stage==="practice"?e.practiced&&e.written:slot.stage==="control"?e.controlled:e.retained;
+ const stageOK=slot.stage==="practice"?(a.kind==="written"||a.kind==="study"&&!a.id.includes("~")):a.kind==="study"&&a.id===l.id+"~"+slot.stage;
+ return {...slot,...a,id:a.id||l.id,lessonId:l.id,title:l.title,done,blocked:!done&&!stageOK};
+}
+function historical(s,c,date){
+ const day=localDay(date),now=date.getTime(),slots=[],seen=new Set();
+ for(const a of s.attempts){
+  if(a.course!==c.id||a.at>now||localDay(new Date(a.at))!==day)continue;
+  const p=parseStage(a.lesson),l=c.lessons.find(l=>l.id===p.id),stage=l?p.stage:"diagnostic";
+  if(!l&&!isDiagnostic(c,a.lesson))continue;
+  if(stage!=="diagnostic"&&!good(a))continue;
+  const id=l?l.id:a.lesson,key=id+"/"+stage;if(seen.has(key))continue;seen.add(key);
+  slots.push({id,stage,minutes:stage==="practice"?l.minutes:10});
+ }
+ return slots;
+}
+export function makeDailySession(s,c,minutes=45,date=new Date()){
+ const slots=historical(s,c,date),seen=new Set(slots.map(x=>x.id+"/"+x.stage));
+ let used=slots.reduce((a,x)=>a+x.minutes,0);
+ for(const x of candidates(s,c,date.getTime())){
+  if(seen.has(x.id+"/"+x.stage)||used+x.minutes>minutes)continue;
+  slots.push(x);seen.add(x.id+"/"+x.stage);used+=x.minutes;
+ }
+ return {day:localDay(date),minutes,slots};
+}
+export function courseSession(s,c,minutes=45,now=Date.now(),record=null){
+ const date=new Date(now),r=record?.day===localDay(date)?record:makeDailySession(s,c,minutes,date);
+ const rows=r.slots.map(x=>status(s,c,x,now)).filter(Boolean);
+ const items=rows.filter(x=>!x.done&&!x.blocked),completed=rows.filter(x=>x.done).length;
+ const upcoming=c.lessons.map(l=>({l,e:evidence(s,c,l,now)})).filter(x=>x.e.phase==="waiting").sort((a,b)=>a.e.dueAt-b.e.dueAt).map(({l,e})=>({id:l.id,title:l.title,dueAt:e.dueAt}));
+ const all=c.lessons.every(l=>evidence(s,c,l,now).ready);
+ return {kind:items.length?"study":rows.length&&completed===rows.length?"day-done":all?"complete":"waiting",items,rows,completed,minutes:r.minutes,upcoming};
 }
 export function sessionForDate(s,c,courses,date=new Date()){
  const planned=dailyPlan(s,courses,date).find(x=>x.course.id===c.id);
- return {...courseSession(s,c,planned?.minutes||45,date.getTime()),scheduled:!!planned};
+ return {...courseSession(s,c,planned?.minutes||45,date.getTime(),s.dailySessions?.[c.id]),scheduled:!!planned};
+}
+// Only the current day per course is stored; the attempt history is the durable evidence.
+export function ensureDailySession(s,c,courses,date=new Date()){
+ if(s.dailySessions?.[c.id]?.day===localDay(date))return false;
+ const planned=dailyPlan(s,courses,date).find(x=>x.course.id===c.id);
+ s.dailySessions??={};s.dailySessions[c.id]=makeDailySession(s,c,planned?.minutes||45,date);return true;
 }
 
 // After a failed attempt prioritize the actual failed lesson, not an unrelated plan item.

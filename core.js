@@ -135,6 +135,17 @@ export function validateState(s,base){
   const qs=block?.questions||(cid==="math"?get(cid,lid):undefined);
   require(!rest.length&&qs&&Array.isArray(flags)&&new Set(flags).size===flags.length&&flags.every(id=>qs.some(q=>q.id===id)),"Некорректные отметки диагностики");
  }
+ s.dailySessions??={};
+ require(s.dailySessions&&typeof s.dailySessions==="object"&&!Array.isArray(s.dailySessions)&&Object.keys(s.dailySessions).length<=1000,"Некорректный дневной план");
+ for(const [cid,r] of Object.entries(s.dailySessions)){
+  const c=courses.find(x=>x.id===cid);
+  require(c&&r&&/^\d{4}-\d{2}-\d{2}$/.test(r.day)&&Number.isInteger(r.minutes)&&r.minutes>0&&r.minutes<=2100&&Array.isArray(r.slots)&&r.slots.length<=1000,"Некорректный дневной план");
+  const keys=new Set();
+  for(const x of r.slots){
+   require(x&&typeof x.id==="string"&&["diagnostic","practice","control","retention"].includes(x.stage)&&Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=2100&&!keys.has(x.id+"/"+x.stage)&&(x.stage==="diagnostic"?!!diagnosticStage(c,x.id):!!get(cid,x.id+(x.stage==="practice"?"":"~"+x.stage))),"Некорректное занятие дня");
+   keys.add(x.id+"/"+x.stage);
+  }
+ }
  s.mathRecall??={};
  require(s.mathRecall&&typeof s.mathRecall==="object"&&!Array.isArray(s.mathRecall)&&Object.keys(s.mathRecall).length<=150,"Некорректное повторение математики");
  for(const [lid,r] of Object.entries(s.mathRecall)){
