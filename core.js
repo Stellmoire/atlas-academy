@@ -1,5 +1,5 @@
 import {diagnosticStage} from "./diagnostics.js";
-import {shiftPlan,validateShift} from "./schedule.js";
+import {shiftPlan,validateShift,localDate} from "./schedule.js";
 export const FORMAT="atlas-courses",VERSION=1,MAX_ATTEMPTS=5000;
 const validId=x=>typeof x==="string"&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(x);
 const str=(x,n=20000)=>typeof x==="string"&&x.trim().length>0&&x.length<=n;
@@ -67,6 +67,9 @@ export function due(s,courses,now=Date.now()){
 }
 export function nextLesson(s,c){return c.lessons.find(l=>!mastered(s,c.id,l.id))}
 export function dailyPlan(s,courses,date=new Date()){
+ const override=s.dayOverrides?.[localDate(date)];
+ if(override==="off")return [];
+ if(override==="math"){const course=courses.find(c=>c.id==="math");return course?[{course,minutes:60}]:[];}
  if(s.scheduleMode==="shift")return shiftPlan(s,courses,date);
  const day=(date.getDay()+6)%7;
  if(day>=s.studyDays)return [];
@@ -142,7 +145,7 @@ export function validateState(s,base){
   require(c&&r&&/^\d{4}-\d{2}-\d{2}$/.test(r.day)&&Number.isInteger(r.minutes)&&r.minutes>0&&r.minutes<=2100&&Array.isArray(r.slots)&&r.slots.length<=1000,"Некорректный дневной план");
   const keys=new Set();
   for(const x of r.slots){
-   require(x&&typeof x.id==="string"&&["diagnostic","practice","control","retention"].includes(x.stage)&&Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=2100&&!keys.has(x.id+"/"+x.stage)&&(x.stage==="diagnostic"?!!diagnosticStage(c,x.id):!!get(cid,x.id+(x.stage==="practice"?"":"~"+x.stage))),"Некорректное занятие дня");
+   require(x&&typeof x.id==="string"&&["diagnostic","practice","control","retention","revision"].includes(x.stage)&&Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=2100&&!keys.has(x.id+"/"+x.stage)&&(x.stage==="diagnostic"?!!diagnosticStage(c,x.id):!!get(cid,x.id+(x.stage==="practice"||x.stage==="revision"?"":"~"+x.stage))),"Некорректное занятие дня");
    keys.add(x.id+"/"+x.stage);
   }
  }

@@ -23,6 +23,8 @@ export function validateShift(s){
  s.scheduleMode??="shift";
  s.shiftAnchor??="";
  s.shiftMinutes??=150;
+ s.dayOverrides??={};
+ if(!s.dayOverrides||typeof s.dayOverrides!=="object"||Array.isArray(s.dayOverrides)||Object.keys(s.dayOverrides).length>366||Object.entries(s.dayOverrides).some(([d,v])=>!Number.isFinite(dayNumber(d))||!["off","math"].includes(v)))throw Error("Некорректное исключение расписания");
  if(!["shift","weekly"].includes(s.scheduleMode)||typeof s.shiftAnchor!=="string"||(s.shiftAnchor!==""&&!Number.isFinite(dayNumber(s.shiftAnchor)))||!Number.isInteger(s.shiftMinutes)||s.shiftMinutes<60||s.shiftMinutes>300||s.shiftMinutes%30!==0)throw Error("Некорректный сменный график");
  return s;
 }

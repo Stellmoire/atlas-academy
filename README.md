@@ -68,3 +68,6 @@ Same-route lesson actions explicitly rerender instead of relying on hashchange. 
 
 ## Alpha 06.3
 Independent lesson control and delayed checks; non-math new practice requires previous practice and written work, not delayed checks. Stage counters and written-review queue. Daily session slots are frozen locally per course/day and credit successful work already done that day. No automatic replenishment; manual extra study remains possible. Estimates are not time tracking. Existing attempts, question keys and teacher review requirements preserved.
+
+## Alpha 06.4
+Rewritten eight arithmetic chapters with explicit definitions, worked examples and separate rules for all operations. One additional subtraction/division lesson with distinct practice/control/retention banks; existing question IDs and keys unchanged. Written-review feedback is shown directly; fixed plans prioritize due checks and corrections, with no new practice while current corrections remain. Gap map shows practice and verification separately. Local calendar exceptions allow no compulsory study or a math-only 60-minute day without changing the cycle. No private learner data included. Independent retake banks and other subject chapters remain future work.
