@@ -6,7 +6,7 @@ import {blank,validatePack,validateState,dailyPlan} from "../core.js";
 const courses=validatePack(JSON.parse(fs.readFileSync(new URL("../courses.json",import.meta.url)))).courses;
 const book=JSON.parse(fs.readFileSync(new URL("../textbook.json",import.meta.url)));
 test("first full chapter in each subject with matching practice hints",()=>{
- assert.equal(Object.keys(book).length,48);
+ assert.equal(Object.keys(book).length,81);
  for(const c of courses){const l=c.id==="math"?c.lessons.find(x=>x.id==="math-1"):c.lessons[0],t=book[l.id];assert.ok(t.goal.length>20);assert.ok(t.sections.length>=4);assert.equal(t.examples.length,4);assert.equal(t.hints.length,l.questions.length);assert.ok(t.mistakes.length>=3);}
 });
 test("2/2 schedule repeats correctly including dates before anchor and month boundaries",()=>{

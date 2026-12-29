@@ -1,9 +1,11 @@
+import {foundationGroups,englishPriority} from "./foundation-route.js";
 import {pendingDiagnostic,isDiagnostic,diagnosticStages} from "./diagnostics.js";
 import {evidence,access,parseStage} from "./mastery.js";
 import {mathGroups,mathPriority} from "./math-route.js";
 import {dailyPlan} from "./core.js";
 const names={"diag-arithmetic":"Арифметика","diag-fractions":"Обыкновенные дроби","diag-decimal":"Десятичные числа и проценты","diag-algebra":"Алгебра, степени и корни","diag-geometry":"Геометрия","diag-functions":"Функции, логарифмы и вероятность"};
 export function curriculumGroups(c){
+ if(foundationGroups[c.id]){const groups=foundationGroups[c.id].map(g=>({id:g.id,title:g.title,lessons:c.lessons.filter(l=>g.ids.includes(l.id))})).filter(g=>g.lessons.length);const ids=new Set(groups.flatMap(g=>g.lessons.map(l=>l.id))),extra=c.lessons.filter(l=>!ids.has(l.id));if(extra.length)groups.push({id:"extra",title:"Дополнительные уроки",lessons:extra});return groups;}
  if(c.id!=="math")return [{id:"course",title:"Доступные уроки",lessons:c.lessons}];
  const seen=new Set(),out=Object.entries(mathGroups).map(([id,ids])=>({id,title:names[id],lessons:c.lessons.filter(l=>ids.includes(l.id)&&!seen.has(l.id)&&(seen.add(l.id),true))})).filter(g=>g.lessons.length);
  const rest=c.lessons.filter(l=>!seen.has(l.id));if(rest.length)out.push({id:"extra",title:"Дополнительные уроки",lessons:rest});return out;
@@ -28,7 +30,7 @@ export const reviewStatus=(s,c,l)=>{const key=c.id+"/"+l.id,r=s.teacherReviews?.
 const good=a=>a.total>0&&a.correct===a.total&&!(a.guessIds||[]).length;
 function candidates(s,c,now){
  const diag=pendingDiagnostic(s,c);if(diag)return diagnosticStages(c).filter(b=>!s.attempts.some(a=>a.course===c.id&&a.lesson===b.id)).map(b=>({id:b.id,stage:"diagnostic",minutes:10}));
- const priority=c.id==="math"?mathPriority(s,c):c.lessons;const first=c.lessons.find(l=>!evidence(s,c,l,now).practiced);const ordered=first&&!c.lessons.some(l=>evidence(s,c,l,now).practiced)?[first,...priority.filter(l=>l.id!==first.id)]:priority;
+ const priority=c.id==="math"?mathPriority(s,c):c.id==="english"?englishPriority(s,c):c.lessons;const first=c.lessons.find(l=>!evidence(s,c,l,now).practiced);const ordered=c.id!=="english"&&first&&!c.lessons.some(l=>evidence(s,c,l,now).practiced)?[first,...priority.filter(l=>l.id!==first.id)]:priority;
  const revisions=ordered.filter(l=>needsRevision(s,c,l)&&evidence(s,c,l,now).practiced);
  const rows=[];
  for(const phase of ["retention","revision","control","homework","practice"]){

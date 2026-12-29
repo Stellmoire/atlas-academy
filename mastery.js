@@ -1,3 +1,4 @@
+import {englishPriority} from "./foundation-route.js";
 import {mathPriority} from "./math-route.js";
 import {diagnosticStage,pendingDiagnostic} from "./diagnostics.js";
 // Mastery policy. Practice and certification are separate, and old results remain intact.
@@ -36,7 +37,7 @@ export function access(s,c,l,stage="practice",now=Date.now()){
  if(i<0)return {ok:false,reason:"Урок не найден."};
  // Certification is local to the lesson. Non-math study keeps its learning sequence,
  // but previous delayed checks and teacher review no longer block new practice.
- if(stage==="practice"&&c.id!=="math")for(let j=0;j<i;j++){
+ if(stage==="practice"&&!["math","english"].includes(c.id)&&!(c.id==="physics"&&(latest(s,c.id,l.id)||Object.hasOwn(s.drafts||{},c.id+"/"+l.id)||Object.hasOwn(s.homework||{},c.id+"/"+l.id))))for(let j=0;j<i;j++){
   const prev=c.lessons[j],p=evidence(s,c,prev,now);
   if(!p.practiced||!p.written)return {ok:false,reason:"Сначала изучи предыдущую тему: "+prev.title};
  }
@@ -51,7 +52,7 @@ export function access(s,c,l,stage="practice",now=Date.now()){
 }
 export function stepFor(s,c,now=Date.now()){
  const pending=pendingDiagnostic(s,c);if(pending)return {id:pending.id,label:"Диагностика · "+pending.title};
- const ordered=c.id==="math"?mathPriority(s,c):c.lessons;
+ const ordered=c.id==="math"?mathPriority(s,c):c.id==="english"?englishPriority(s,c):c.lessons;
  for(const phase of ["retention","control","homework","practice"]){
   const l=ordered.find(l=>{const e=evidence(s,c,l,now);return e.phase===phase&&access(s,c,l,phase==="retention"||phase==="control"?phase:"practice",now).ok});
   if(l)return {id:l.id+(phase==="retention"||phase==="control"?"~"+phase:""),label:l.title+" · "+({practice:"практика",homework:"письменная работа",control:"контрольная",retention:"проверка через сутки"})[phase]};
