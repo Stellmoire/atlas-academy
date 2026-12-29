@@ -1,3 +1,4 @@
+import {validChats} from "./english-chat.js";
 import {validProduction} from "./english-production.js";
 import {emptyComprehension,validateComprehension} from "./english-comprehension.js";
 import {validReviewRecord,reviewArchiveValid} from "./corrections.js";
@@ -167,7 +168,8 @@ export function validateState(s,base){
  require(typeof s.teacherReviews==="object"&&!Array.isArray(s.teacherReviews)&&Object.keys(s.teacherReviews).length<=10000,"Некорректные отзывы");
  for(const [key,r] of Object.entries(s.teacherReviews))require(key.includes("/")&&validReviewRecord(r),"Некорректный отзыв");
  s.teacherReviewHistory??={};require(reviewArchiveValid(s.teacherReviewHistory,courses),"Некорректная история проверок");
- s.englishVocabulary??={};require(validVocabulary(s.englishVocabulary),"Некорректный словарь");
+ s.englishChats??={};require(validChats(s.englishChats),"Некорректная история занятий с преподавателем");
+ s.englishVocabulary??={};require(validVocabulary(s.englishVocabulary,s),"Некорректный словарь");
  s.englishComprehension??=emptyComprehension();require(validateComprehension(s.englishComprehension),"Некорректная языковая практика");
  s.englishProduction??={};require(validProduction(s.englishProduction),"Некорректные письменные упражнения");
  require(Number.isInteger(s.weeklyMinutes)&&s.weeklyMinutes>=180&&s.weeklyMinutes<=2100&&Number.isInteger(s.studyDays)&&s.studyDays>=3&&s.studyDays<=7,"Неверное расписание");

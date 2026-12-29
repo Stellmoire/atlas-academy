@@ -1,8 +1,9 @@
+import {chatTopics,chatTopic,createChatSession,buildChatBrief,applyChatReview,learnerText} from "./english-chat.js";
 import {productionCatalog,findProduction,productionKey,productionKinds,productionStatus,productionStatusLabels,saveProduction,submitProduction} from "./english-production.js";
 import {englishStudyRoute} from "./english-study-route.js";
 import {skillMenu,comprehensionPage,bindComprehension} from "./english-comprehension-ui.js";
 import {correctionLabels} from "./corrections.js";
-import {vocabularyCards,vocabularyGroups,vocabularyQueue,recordWord,checkWord} from "./english-vocabulary.js";
+import {vocabularyCards,vocabularyGroups,vocabularyQueue,recordWord,checkWord,allVocabularyCards} from "./english-vocabulary.js";
 import {createStudyClock,emptyTime,mergeTime,timeFor,dayStudyTime,formatStudyTime,timeGuidance} from "./study-time.js";
 import {buildReport} from "./reports.js";
 import {foundationRecommendations} from "./foundation-route.js";
@@ -198,7 +199,7 @@ function englishRoutePanel(c){
  return '<section class="card"><div class="eyebrow">МАРШРУТ ЯЗЫКОВОЙ ПРАКТИКИ</div><h2>'+p.minutes+' мин · гибкий ориентир</h2><p class="muted">Альтернативный маршрут, а не ещё один обязательный план. Время входит в общий учёт английского. Галочка означает, что сегодня была практика, не зачёт навыка.</p><ol class="session-steps">'+p.slots.map(x=>'<li><span class="step-index">'+(x.done?"✓":"○")+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+x.minutes+' мин</small></div>'+button(x.done?"Повторить":"Открыть",x.href)+'</li>').join("")+'</ol>'+(p.next?button("Начать / продолжить маршрут",p.next.href,true):'<p class="good">Сегодня попробованы все четыре направления.</p>')+'</section>';
 }
 function productionMenu(){
- return '<div class="skill-grid">'+Object.entries(productionKinds).filter(([kind])=>!kind.startsWith("ielts-")).map(([kind,title])=>{const tasks=productionCatalog.filter(t=>t.kind===kind),accepted=tasks.filter(t=>productionStatus(state,t)==="accepted").length;return '<section class="skill-tile"><h3>'+esc(title)+'</h3><p>'+accepted+' / '+tasks.length+' принято преподавателем</p>'+button("Открыть практику","#production/english/"+kind)+'</section>';}).join("")+'</div>';
+ return '<div class="skill-grid">'+Object.entries(productionKinds).filter(([kind])=>!kind.startsWith("ielts-")&&kind!=="speaking").map(([kind,title])=>{const tasks=productionCatalog.filter(t=>t.kind===kind),accepted=tasks.filter(t=>productionStatus(state,t)==="accepted").length;return '<section class="skill-tile"><h3>'+esc(title)+'</h3><p>'+accepted+' / '+tasks.length+' принято преподавателем</p>'+button("Открыть практику","#production/english/"+kind)+'</section>';}).join("")+'</div>';
 }
 function productionPage(id){
  const t=findProduction(id);
@@ -208,7 +209,7 @@ function productionPage(id){
  }
  const key=productionKey(id),x=state.englishProduction?.[id],r=state.teacherReviews?.[key],sub=x?.submission;
  return button("‹ "+productionKinds[t.kind],"#production/english/"+t.kind)+header("АНГЛИЙСКИЙ · "+t.level,t.title,"Пиши своими словами. Черновик сохраняется локально; отправка фиксирует версию для преподавателя.")+
- '<section class="card"><h2>Задание</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+rehearsalPanel(t)+
+ '<section class="card"><h2>Задание</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+(chatTopic(id)?'<section class="card"><h2>Занятие с преподавателем</h2><p>Обсуди эту тему в ChatGPT, а не с таймером. Самостоятельный письменный ответ ниже остаётся дополнительной практикой.</p>'+button("Перейти к диалогу","#teacher/english/"+id,true)+'</section>':"")+rehearsalPanel(t)+
  (r?'<section class="card"><h2>Замечания преподавателя</h2><p class="muted">'+esc(r.response===sub?.response?(r.status==="accepted"?"Принято":"На доработку"):"Замечания к предыдущей отправленной версии")+'</p>'+correctionView(r)+'</section>':"")+reviewHistory(key)+
  '<section class="card"><label>Твой ответ<textarea id="production-answer" maxlength="20000" spellcheck="false">'+esc(x?.draft||"")+'</textarea></label><p id="production-word-count" class="muted">'+wordCount(x?.draft||"")+' слов'+(t.minWords?' · ориентир от '+t.minWords:"")+'</p><p id="production-status" class="muted">'+esc(productionStatusLabels[productionStatus(state,t)])+'</p><button id="production-submit" type="button" class="primary">Сохранить версию для проверки</button><p class="muted">После сохранения экспортируй английский и передай преподавателю. Если изменишь ответ, отправь новую версию.</p></section>'+
  (sub?'<details class="card course-fold"><summary>Последняя отправленная версия</summary><p class="preserve">'+esc(sub.response)+'</p></details>':"")+
@@ -222,11 +223,11 @@ function bindProduction(id){
 }
 
 function examPanel(){
- return '<section class="card"><div class="eyebrow">IELTS · ПОДГОТОВКА</div><h2>Знакомство с форматом экзамена</h2><p>Учебные мини-задания, не официальный пробный экзамен и не прогноз band. Academic и General Training различаются чтением и письмом; Listening и Speaking общие.</p><div class="skill-grid"><div class="skill-tile"><h3>Reading</h3><p>Информация в тексте, True / False / Not Given.</p>'+button("B2 · чтение","#skills/english/r-b2-library")+' '+button("C1 · чтение","#skills/english/r-c1-evidence")+'</div><div class="skill-tile"><h3>Listening</h3><p>Заполнение заметок по локальной озвучке.</p>'+button("B2 · аудирование","#skills/english/l-b2-research")+' '+button("C1 · аудирование","#skills/english/l-c1-policy")+'</div><div class="skill-tile"><h3>Writing</h3><p>Academic: Task 1 от 150 слов, Task 2 от 250. General Training: письмо и эссе.</p>'+button("Открыть задания","#production/english/ielts-writing")+'</div><div class="skill-tile"><h3>Speaking</h3><p>Три части. Письменная подготовка, добровольная устная репетиция с таймером.</p>'+button("Открыть задания","#production/english/ielts-speaking")+'</div></div><details><summary>Как будем оценивать</summary><p>Writing: выполнение задания, связность, словарь, грамматический диапазон и точность. Speaking: беглость и связность, словарь, грамматика, произношение. По письменному ответу нельзя оценить произношение и реальную беглость. Без проверенного аудио балл Speaking не выставляется.</p><p><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test" target="_blank" rel="noopener noreferrer">Официальный формат IELTS</a> · <a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer">Официальные образцы</a></p></details></section>';
+ return '<section class="card"><div class="eyebrow">IELTS · ПОДГОТОВКА</div><h2>Знакомство с форматом экзамена</h2><p>Учебные мини-задания, не официальный пробный экзамен и не прогноз band. Academic и General Training различаются чтением и письмом; Listening и Speaking общие.</p><div class="skill-grid"><div class="skill-tile"><h3>Reading</h3><p>Информация в тексте, True / False / Not Given.</p>'+button("B2 · чтение","#skills/english/r-b2-library")+' '+button("C1 · чтение","#skills/english/r-c1-evidence")+'</div><div class="skill-tile"><h3>Listening</h3><p>Заполнение заметок по локальной озвучке.</p>'+button("B2 · аудирование","#skills/english/l-b2-research")+' '+button("C1 · аудирование","#skills/english/l-c1-policy")+'</div><div class="skill-tile"><h3>Writing</h3><p>Academic: Task 1 от 150 слов, Task 2 от 250. General Training: письмо и эссе.</p>'+button("Открыть задания","#production/english/ielts-writing")+'</div><div class="skill-tile"><h3>Speaking</h3><p>Три части. Общение с преподавателем в ChatGPT. Таймер только для экзаменационной подготовки.</p>'+button("Занятие с преподавателем","#teacher/english/ep-ielts-speaking-1")+'</div></div><details><summary>Как будем оценивать</summary><p>Writing: выполнение задания, связность, словарь, грамматический диапазон и точность. Speaking: беглость и связность, словарь, грамматика, произношение. По письменному ответу нельзя оценить произношение и реальную беглость. Без проверенного аудио балл Speaking не выставляется.</p><p><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test" target="_blank" rel="noopener noreferrer">Официальный формат IELTS</a> · <a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer">Официальные образцы</a></p></details></section>';
 }
 function rehearsalPanel(t){
- if(!t.seconds)return "";
- return '<section class="card rehearsal"><h2>'+(t.kind.includes("speaking")?"Репетиция вслух · по желанию":"Экзаменационный ориентир")+'</h2><p class="muted">'+(t.kind.includes("speaking")?"Микрофон не используется. Проговори ответ самостоятельно. Таймер не доказывает, что ты говорила.":"Таймер добровольный, ответ можно сохранить после его окончания.")+'</p>'+(t.prepare?'<button type="button" id="rehearsal-prepare">Подготовка · '+t.prepare+' с</button>':"")+'<div class="rehearsal-clock" id="rehearsal-clock" aria-live="off"></div><div class="row"><button id="rehearsal-start" type="button">Начать '+(t.kind.includes("speaking")?"ответ":"таймер")+'</button><button id="rehearsal-pause" type="button">Пауза</button><button id="rehearsal-reset" type="button">Сброс</button></div><p id="rehearsal-status" class="muted" aria-live="polite"></p></section>';
+ if(!t.seconds||!t.kind.startsWith("ielts-"))return "";
+ return '<section class="card rehearsal"><h2>'+(t.kind.includes("speaking")?"Репетиция вслух · по желанию":"Экзаменационный ориентир")+'</h2><p class="muted">'+(t.kind.includes("speaking")?"Необязательный экзаменационный таймер. Основной разговор проходит в ChatGPT.":"Таймер добровольный, ответ можно сохранить после его окончания.")+'</p>'+(t.prepare?'<button type="button" id="rehearsal-prepare">Подготовка · '+t.prepare+' с</button>':"")+'<div class="rehearsal-clock" id="rehearsal-clock" aria-live="off"></div><div class="row"><button id="rehearsal-start" type="button">Начать '+(t.kind.includes("speaking")?"ответ":"таймер")+'</button><button id="rehearsal-pause" type="button">Пауза</button><button id="rehearsal-reset" type="button">Сброс</button></div><p id="rehearsal-status" class="muted" aria-live="polite"></p></section>';
 }
 let cleanupRehearsal=()=>{};
 function bindRehearsal(t){
@@ -242,15 +243,47 @@ function bindRehearsal(t){
 }
 function wordCount(value){return (String(value).trim().match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;}
 
+function teacherChatCard(){
+ const rows=Object.values(state.englishChats||{}),done=rows.filter(x=>x.result).length;
+ return '<section class="skill-tile teacher-chat-card"><h3>Занятие с преподавателем · ChatGPT</h3><p>Живой диалог в чате, сначала текстом. Голос — только по твоему желанию.</p><p>'+done+' проверенных занятий · '+(rows.length-done)+' открытых</p>'+button("Выбрать тему","#teacher/english",true)+'</section>';
+}
+function teacherPage(id){
+ const session=state.englishChats?.[id],topic=chatTopic(id);
+ if(session){
+  const t=chatTopic(session.topicId),r=session.result;
+  return button("‹ Занятия с преподавателем","#teacher/english")+header("АНГЛИЙСКИЙ · "+t.level,t.title,session.mode==="text"?"Текстовый диалог в ChatGPT":"Голосовой диалог в ChatGPT · по желанию")+
+ '<section class="card"><h2>Тема</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+
+ (!r?'<section class="card"><h2>Перенеси занятие в чат</h2><p>Скачай задание и прикрепи JSON в разговоре с преподавателем. Общайтесь там; после завершения попроси файл проверки atlas-conversation-review. Ничего не отправляется автоматически.</p><div class="row"><button id="chat-export" class="primary">Скачать задание JSON</button><button id="chat-copy">Копировать задание</button><a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT</a></div><p>Верни файл проверки через импорт ниже.</p><button id="chat-import">Импорт результата занятия</button><input id="chat-file" type="file" accept=".json,application/json" hidden></section>':
+ '<section class="card"><h2>Разбор занятия</h2><p class="muted">Импортировано из чата · '+esc(dateTime(r.completedAt))+' · '+(session.mode==="text"?"письменная речь, не Speaking band":"голосовое занятие по отчёту преподавателя; аудио не хранится")+'</p>'+correctionView({...r,response:learnerText(r.turns)})+'</section><section class="card"><h2>Диалог</h2>'+r.turns.map(turn=>'<div class="chat-turn"><small>'+ (turn.role==="teacher"?"Преподаватель":"Ты")+'</small><p class="preserve">'+esc(turn.text)+'</p></div>').join("")+'</section><section class="card"><h2>Новая лексика</h2>'+r.vocabulary.map(v=>'<div class="vocab-reference"><strong>'+esc(v.word)+'</strong> — '+esc(v.meaning)+'<p>'+esc(v.example)+'</p></div>').join("")+button("Повторить слова","#vocab/english")+'</section>');
+ }
+ const topics=topic?[topic]:chatTopics,rows=Object.values(state.englishChats||{}).sort((a,b)=>b.createdAt-a.createdAt);
+ return button("‹ Английский","#course/english")+header("АНГЛИЙСКИЙ","Занятие с преподавателем","Выбери тему. Диалог проходит в ChatGPT; ATLAS хранит задание, проверку и лексику. Голос необязателен.")+
+ '<section class="card"><h2>Новое занятие</h2><label>Тема<select id="chat-topic">'+topics.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.level+" · "+t.title)+'</option>').join("")+'</select></label><label>Формат<select id="chat-mode"><option value="text">Письменный диалог</option><option value="voice">Голосовой диалог (по желанию)</option></select></label><button id="chat-create" class="primary">Подготовить занятие</button>'+(topic?button("Все темы","#teacher/english"):"")+'</section>'+
+ '<section class="card"><h2>История занятий</h2>'+(rows.length?rows.map(x=>'<div class="lesson"><div class="label"><strong>'+esc(chatTopic(x.topicId).title)+'</strong><p class="muted">'+esc(dateTime(x.createdAt))+' · '+(x.mode==="text"?"Текст":"Голос")+' · '+(x.result?"Проверено":"Ожидает результата")+'</p></div>'+button("Открыть","#teacher/english/"+x.id)+'</div>').join(""):'<p class="muted">Пока нет занятий.</p>')+'</section>';
+}
+function downloadChatBrief(session){
+ const payload=buildChatBrief(session),a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+ a.href=url;a.download="ATLAS-conversation-"+session.id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function bindTeacherPage(id){
+ const create=document.querySelector("#chat-create"),session=state.englishChats?.[id];
+ if(create)create.onclick=()=>{try{const sid=crypto.randomUUID?.()||"session-"+Date.now()+"-"+Math.random().toString(36).slice(2);if(change(s=>createChatSession(s,document.querySelector("#chat-topic").value,document.querySelector("#chat-mode").value,sid)))go("#teacher/english/"+sid)}catch(e){notify(e.message)}};
+ if(!session||session.result)return;
+ document.querySelector("#chat-export").onclick=()=>downloadChatBrief(session);
+ document.querySelector("#chat-copy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(buildChatBrief(session),null,2));notify("Задание скопировано")}catch(e){notify("Копирование недоступно. Скачай JSON.")}};
+ const f=document.querySelector("#chat-file");document.querySelector("#chat-import").onclick=()=>f.click();
+ f.onchange=async()=>{try{const file=f.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error("Файл больше 5 МБ");const obj=JSON.parse(await file.text());if(obj.sessionId!==id)throw Error("Файл относится к другому занятию");const next=applyChatReview(state,obj);if(persist(next)){notify("Занятие сохранено");render()}}catch(e){notify(e.message)}finally{f.value=""}};
+}
+
 function englishExtras(){
  const q=vocabularyQueue(state),c=courses.find(c=>c.id==="english");
- return englishRoutePanel(c)+'<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение и аудирование — самостоятельные короткие ответы.</p>'+skillMenu(state)+productionMenu()+'<p class="muted">Диалоги письменные, устная репетиция добровольная. Уровни ориентировочные; это не полный IELTS-курс.</p></section>'+examPanel();
+ return englishRoutePanel(c)+'<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение и аудирование — самостоятельные короткие ответы.</p>'+skillMenu(state)+teacherChatCard()+productionMenu()+'<p class="muted">Общение с преподавателем проходит в ChatGPT. Уровни ориентировочные; это не полный IELTS-курс.</p></section>'+examPanel();
 }
 let vocabGroup="all";
 function vocabularyPage(c){
- const q=vocabularyQueue(state,vocabGroup);
+ const q=vocabularyQueue(state,vocabGroup),cards=allVocabularyCards(state),groups=[...vocabularyGroups,...(cards.some(c=>c.group==="teacher-chat")?[{id:"teacher-chat",title:"Из наших занятий"}]:[])];
  return button("‹ "+c.title,"#course/english")+header("АНГЛИЙСКИЙ · СЛОВАРЬ","Активный словарь","Вспоминай изученное английское выражение самостоятельно, не выбирая из вариантов. Другие правильные переводы здесь не оцениваются. Ошибки не влияют на зачёт курса.")+
- '<section class="card"><label>Тема<select id="vocab-group"><option value="all"'+(vocabGroup==="all"?" selected":"")+'>Все темы</option>'+vocabularyGroups.map(g=>'<option value="'+g.id+'"'+(vocabGroup===g.id?" selected":"")+'>'+esc(g.title)+'</option>').join("")+'</select></label><p>'+q.seen+' / '+q.total+' начато · '+q.due.length+' к повторению · '+q.learned+' закрепляются</p></section><section id="vocab-card" class="card"></section><details class="card course-fold"><summary>Словарь темы · справочник</summary>'+vocabularyCards.filter(x=>vocabGroup==="all"||x.group===vocabGroup).map(x=>'<div class="vocab-reference"><strong>'+esc(x.word)+'</strong> — '+esc(x.meaning)+'<p class="muted">'+esc(x.example)+'</p></div>').join("")+'</details>';
+ '<section class="card"><label>Тема<select id="vocab-group"><option value="all"'+(vocabGroup==="all"?" selected":"")+'>Все темы</option>'+groups.map(g=>'<option value="'+g.id+'"'+(vocabGroup===g.id?" selected":"")+'>'+esc(g.title)+'</option>').join("")+'</select></label><p>'+q.seen+' / '+q.total+' начато · '+q.due.length+' к повторению · '+q.learned+' закрепляются</p></section><section id="vocab-card" class="card"></section><details class="card course-fold"><summary>Словарь темы · справочник</summary>'+cards.filter(x=>vocabGroup==="all"||x.group===vocabGroup).map(x=>'<div class="vocab-reference"><strong>'+esc(x.word)+'</strong> — '+esc(x.meaning)+'<p class="muted">'+esc(x.example)+'</p></div>').join("")+'</details>';
 }
 function bindVocabulary(){
  const group=document.querySelector("#vocab-group"),root=document.querySelector("#vocab-card");
@@ -379,7 +412,7 @@ function bindSettings(){
  for(const [id,m] of [["import-course","course"],["restore","restore"],["teacher-import","teacher"]])document.querySelector("#"+id).onclick=()=>{mode=m;f.click()};
  f.onchange=async()=>{try{const file=f.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error("Файл больше 5 МБ");const obj=JSON.parse(await file.text());
   if(mode==="course"){const p=validatePack(obj);const merged=mergeCourses(courses,p.courses);const next=structuredClone(state);next.imported=merged.filter(c=>!base.some(b=>b.id===c.id&&JSON.stringify(b)===JSON.stringify(c)));validateState(next,base);if(persist(next)){courses=merged;notify("Курс добавлен");render()}}
-  else if(mode==="teacher"){const next=applyTeacherReviews(state,courses,obj);if(persist(next)){notify("Письменные работы проверены");render()}}
+  else if(mode==="teacher"){const chat=obj.format==="atlas-conversation-review",next=chat?applyChatReview(state,obj):applyTeacherReviews(state,courses,obj);if(persist(next)){notify(chat?"Занятие сохранено":"Письменные работы проверены");render()}}
   else {if(obj.format!=="atlas-backup"||obj.version!==1)throw new Error("Нужна резервная копия ATLAS");const next=validateState(obj.state,base);if(!confirm("Заменить текущий прогресс и импортированные курсы данными копии? Сначала сохрани текущий архив."))return;
    const before=storageBroken;storageBroken=false;if(persist(next)){courses=mergeCourses(base,state.imported);notify("Копия восстановлена");render()}else storageBroken=before}
  }catch(e){notify(e.message||"Не удалось импортировать")}finally{f.value=""}};
@@ -407,17 +440,18 @@ let cleanupSkill=()=>{};
 function render(){
  cleanupSkill();cleanupSkill=()=>{};cleanupRehearsal();cleanupRehearsal=()=>{};endStudyClock();
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
- document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"||page==="vocab"||page==="skills"||page==="production"?"courses":page)?"page":"false"));
+ document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"||page==="vocab"||page==="skills"||page==="production"||page==="teacher"?"courses":page)?"page":"false"));
  if(page==="literature"){mountLiterature(app,notify);window.scrollTo(0,0);return;}
  const c=courses.find(x=>x.id===cid);clockStart=Date.now();
  const targets=page==="home"?dailyPlan(state,courses).map(x=>x.course):c&&["course","study","written"].includes(page)?[c]:[];
  if(targets.some(x=>state.dailySessions?.[x.id]?.day!==localDay(new Date()))&&!storageBroken)change(s=>{for(const x of targets)ensureDailySession(s,x,courses)});
- app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="vocab"&&c?.id==="english"?vocabularyPage(c):page==="skills"&&c?.id==="english"?comprehensionPage(state,lid):page==="production"&&c?.id==="english"?productionPage(lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
+ app.innerHTML=(page==="home"?home():page==="courses"?listCourses():page==="course"&&c?coursePage(c):page==="study"&&c&&lid?study(c,lid):page==="theory"&&c&&lid?theoryPage(c,lid):page==="written"&&c&&lid?writtenPage(c,lid):page==="vocab"&&c?.id==="english"?vocabularyPage(c):page==="skills"&&c?.id==="english"?comprehensionPage(state,lid):page==="production"&&c?.id==="english"?productionPage(lid):page==="teacher"&&c?.id==="english"?teacherPage(lid):page==="review"?review():page==="grades"?grades():page==="settings"?settings():missing());
  if(storageBroken)app.insertAdjacentHTML("afterbegin",'<div class="card bad">Локальные данные не удалось прочитать. Не перезаписываем их автоматически. В сервисе можно восстановить копию.</div>');
  if((page==="study"||page==="written")&&c&&lid){bindStudy(c,lid);bindDemo();}
  if(page==="theory"&&c&&lid){bindDemo();bindWritten(c,lid);}
  if(page==="review"){const math=courses.find(c=>c.id==="math");for(const el of document.querySelectorAll(".recall-result"))el.onclick=()=>{try{if(change(s=>finishMathRecall(s,math,el.dataset.lesson,el.dataset.result==="yes")))render()}catch(e){notify(e.message)}};}
  if(page==="settings")bindSettings();
+ if(page==="teacher"&&c?.id==="english")bindTeacherPage(lid);
  if(page==="production"&&c?.id==="english"&&findProduction(lid)){bindProduction(lid);if(!storageBroken)mountStudyClock(c);}
  if(page==="vocab"&&c?.id==="english"){bindVocabulary();if(!storageBroken)mountStudyClock(c);}
  if(page==="skills"&&c?.id==="english"&&app.querySelector("#skill-form")){cleanupSkill=bindComprehension({id:lid,root:app,getState:()=>state,change,notify,flush:()=>sampleStudy({save:true})});if(!storageBroken)mountStudyClock(c);}

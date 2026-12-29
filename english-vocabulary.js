@@ -1,3 +1,4 @@
+import {chatCards} from "./english-chat.js";
 export const vocabularyGroups=[
   {
     "id": "identity",
@@ -966,13 +967,14 @@ export const vocabularyCards=[
     "example": "We cannot draw a conclusion yet."
   }
 ];
-const ids=new Set(vocabularyCards.map(c=>c.id)),DAY=86400000;
+const DAY=86400000;
+export function allVocabularyCards(s){const seen=new Set(vocabularyCards.map(c=>normalizeWord(c.word)));return [...vocabularyCards,...chatCards(s).filter(c=>{const key=normalizeWord(c.word);if(seen.has(key))return false;seen.add(key);return true;})];}
 export const intervals=[1,3,7,14,30];
-export function validVocabulary(v){return v&&typeof v==="object"&&!Array.isArray(v)&&Object.entries(v).every(([id,x])=>ids.has(id)&&x&&Number.isInteger(x.streak)&&x.streak>=0&&x.streak<=5&&Number.isSafeInteger(x.correct)&&x.correct>=0&&Number.isSafeInteger(x.wrong)&&x.wrong>=0&&x.streak<=x.correct&&x.correct+x.wrong>0&&Number.isSafeInteger(x.lastAt)&&x.lastAt>0&&Number.isSafeInteger(x.dueAt)&&x.dueAt>x.lastAt);}
+export function validVocabulary(v,s={}){const ids=new Set(allVocabularyCards(s).map(c=>c.id));return v&&typeof v==="object"&&!Array.isArray(v)&&Object.entries(v).every(([id,x])=>ids.has(id)&&x&&Number.isInteger(x.streak)&&x.streak>=0&&x.streak<=5&&Number.isSafeInteger(x.correct)&&x.correct>=0&&Number.isSafeInteger(x.wrong)&&x.wrong>=0&&x.streak<=x.correct&&x.correct+x.wrong>0&&Number.isSafeInteger(x.lastAt)&&x.lastAt>0&&Number.isSafeInteger(x.dueAt)&&x.dueAt>x.lastAt);}
 export function normalizeWord(x){return String(x).normalize("NFKC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ");}
 export function checkWord(card,answer){return normalizeWord(answer)===normalizeWord(card.word);}
 export function recordWord(s,id,answer,now=Date.now()){
- const c=vocabularyCards.find(x=>x.id===id);if(!c||!Number.isSafeInteger(now)||now<=0)throw Error("Некорректная карточка");
+ const c=allVocabularyCards(s).find(x=>x.id===id);if(!c||!Number.isSafeInteger(now)||now<=0)throw Error("Некорректная карточка");
  s.englishVocabulary??={};const old=s.englishVocabulary[id]||{streak:0,correct:0,wrong:0};
  if(old.dueAt>now)throw Error("Слово уже проверено. Вернись к нему позже.");
  const ok=checkWord(c,answer),streak=ok?Math.min(5,old.streak+1):0;
@@ -980,7 +982,7 @@ export function recordWord(s,id,answer,now=Date.now()){
  return ok;
 }
 export function vocabularyQueue(s,group="all",now=Date.now()){
- const pool=vocabularyCards.filter(c=>group==="all"||c.group===group),v=s.englishVocabulary||{};
+ const pool=allVocabularyCards(s).filter(c=>group==="all"||c.group===group),v=s.englishVocabulary||{};
  const due=pool.filter(c=>v[c.id]&&v[c.id].dueAt<=now).sort((a,b)=>v[a.id].dueAt-v[b.id].dueAt),fresh=pool.filter(c=>!v[c.id]);
  return {due,fresh,next:due[0]||fresh[0]||null,learned:pool.filter(c=>v[c.id]?.streak>=3).length,total:pool.length,seen:pool.filter(c=>v[c.id]).length};
 }
