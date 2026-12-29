@@ -1,5 +1,5 @@
-import {pendingDiagnostic} from "./diagnostics.js";
-import {evidence,access} from "./mastery.js";
+import {pendingDiagnostic,isDiagnostic} from "./diagnostics.js";
+import {evidence,access,parseStage} from "./mastery.js";
 import {mathGroups,mathPriority} from "./math-route.js";
 import {dailyPlan} from "./core.js";
 const names={"diag-arithmetic":"Арифметика","diag-fractions":"Обыкновенные дроби","diag-decimal":"Десятичные числа и проценты","diag-algebra":"Алгебра, степени и корни","diag-geometry":"Геометрия","diag-functions":"Функции, логарифмы и вероятность"};
@@ -32,4 +32,14 @@ export function courseSession(s,c,minutes=45,now=Date.now()){
 export function sessionForDate(s,c,courses,date=new Date()){
  const planned=dailyPlan(s,courses,date).find(x=>x.course.id===c.id);
  return {...courseSession(s,c,planned?.minutes||45,date.getTime()),scheduled:!!planned};
+}
+
+// After a failed attempt prioritize the actual failed lesson, not an unrelated plan item.
+export function afterCheckAction(s,c,lid,attempt,now=Date.now()){
+ if(isDiagnostic(c,lid))return null;
+ const p=parseStage(lid),l=c.lessons.find(x=>x.id===p.id);if(!l)return null;
+ const success=attempt.total>0&&attempt.correct===attempt.total&&!(attempt.guessIds||[]).length;
+ if(!success&&(p.stage==="practice"||p.stage==="control")&&access(s,c,l,"practice",now).ok)return {kind:"study",id:l.id,title:l.title,label:"Разобрать и повторить"};
+ if(success&&p.stage==="practice"&&evidence(s,c,l,now).practiced&&!evidence(s,c,l,now).written)return {kind:"written",id:l.id,title:l.title,label:"Перейти к письменной работе"};
+ return null;
 }
