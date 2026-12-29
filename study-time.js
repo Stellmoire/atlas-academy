@@ -13,7 +13,7 @@ export function timeFor(s,cid,date=new Date()){return s.studyTime?.[cid]?.[local
 export function dayStudyTime(s,date=new Date()){
  return Object.keys(s.studyTime||{}).reduce((a,cid)=>{const x=timeFor(s,cid,date);return {activeMs:a.activeMs+x.activeMs,foregroundMs:a.foregroundMs+x.foregroundMs}},emptyTime());
 }
-export function formatStudyTime(ms){const secs=Math.floor(ms/1000);return secs<60?secs+" с":Math.floor(secs/60)+" мин"+(secs>=3600?" ("+Math.floor(secs/3600)+" ч "+Math.floor(secs%3600/60)+" мин)":"")}
+export function formatStudyTime(ms){const secs=Math.floor(ms/1000);return secs<60?secs+" с":secs<3600?Math.floor(secs/60)+" мин":Math.floor(secs/3600)+" ч "+Math.floor(secs%3600/60)+" мин"}
 export function timeGuidance(ms,minutes){
  const target=minutes*60000;return {reached:ms>=target,remainingMinutes:Math.max(0,Math.ceil((target-ms)/60000))};
 }
