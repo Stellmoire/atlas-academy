@@ -34,11 +34,11 @@ export function access(s,c,l,stage="practice",now=Date.now()){
  if(pendingDiagnostic(s,c))return {ok:false,reason:"Сначала пройди все блоки входной диагностики этого предмета."};
  const i=c.lessons.findIndex(x=>x.id===l.id);
  if(i<0)return {ok:false,reason:"Урок не найден."};
- // Mathematics formative study is open after diagnostics. Certification remains ordered.
- if(c.id==="math"&&stage==="practice")return {ok:true};
- for(let j=0;j<i;j++){
-  const prev=c.lessons[j];
-  if(!evidence(s,c,prev,now).ready)return {ok:false,reason:"Сначала заверши предыдущую тему: "+prev.title};
+ // Certification is local to the lesson. Non-math study keeps its learning sequence,
+ // but previous delayed checks and teacher review no longer block new practice.
+ if(stage==="practice"&&c.id!=="math")for(let j=0;j<i;j++){
+  const prev=c.lessons[j],p=evidence(s,c,prev,now);
+  if(!p.practiced||!p.written)return {ok:false,reason:"Сначала изучи предыдущую тему: "+prev.title};
  }
  const e=evidence(s,c,l,now);
  if(stage==="practice")return {ok:true};
@@ -51,19 +51,10 @@ export function access(s,c,l,stage="practice",now=Date.now()){
 }
 export function stepFor(s,c,now=Date.now()){
  const pending=pendingDiagnostic(s,c);if(pending)return {id:pending.id,label:"Диагностика · "+pending.title};
- if(c.id==="math"){
-  const first=c.lessons.find(l=>!evidence(s,c,l,now).ready);
-  if(first){const e=evidence(s,c,first,now);if(e.phase==="control"||e.phase==="retention")return {id:first.id+"~"+e.phase,label:first.title+(e.phase==="control"?" · контрольная":" · проверка через сутки")};}
-  const candidate=mathPriority(s,c).find(l=>{const e=evidence(s,c,l,now);return !e.practiced||!e.written||e.phase==="homework"});
-  if(candidate)return {id:candidate.id,label:candidate.title+" · "+(evidence(s,c,candidate,now).practiced?"письменная работа":"объяснение и практика")};
-  return null;
- }
- for(const l of c.lessons){
-  const e=evidence(s,c,l,now);
-  if(e.ready)continue;
-  if(e.phase==="waiting"||e.phase==="unavailable")return null;
-  const id=l.id+(e.phase==="control"?"~control":e.phase==="retention"?"~retention":"");
-  return {id,label:l.title+" · "+({practice:"практика",homework:"письменная работа",control:"контрольная",retention:"проверка через сутки"}[e.phase]||"повторение")};
+ const ordered=c.id==="math"?mathPriority(s,c):c.lessons;
+ for(const phase of ["retention","control","homework","practice"]){
+  const l=ordered.find(l=>{const e=evidence(s,c,l,now);return e.phase===phase&&access(s,c,l,phase==="retention"||phase==="control"?phase:"practice",now).ok});
+  if(l)return {id:l.id+(phase==="retention"||phase==="control"?"~"+phase:""),label:l.title+" · "+({practice:"практика",homework:"письменная работа",control:"контрольная",retention:"проверка через сутки"})[phase]};
  }
  return null;
 }

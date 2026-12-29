@@ -62,3 +62,9 @@ Read-only theory route does not modify mastery. Targeted review recommendations 
 
 ## Alpha 06.1 — guided study navigation
 All course pages put the next actionable step and remaining estimated session first. Completed diagnostics and gap maps collapse, math curriculum is grouped, and each lesson has one stage-specific action. Ordered certification prerequisites remain mandatory; while waiting, math practice can continue on recommended skills. Unscheduled sessions are explicitly voluntary. Separate written-work and theory routes preserve existing local records. The remaining session is recalculated from progress, not a fixed daily quota or measured time.
+
+## Alpha 06.2 — retry navigation
+Same-route lesson actions explicitly rerender instead of relying on hashchange. Failed practice/control directs to the exact lesson's practice, failed retention keeps its required waiting period. The result screen has a single next action plus a return to the course, and distinguishes submitted answers from correct answers. Existing attempts and grading rules are unchanged.
+
+## Alpha 06.3
+Independent lesson control and delayed checks; non-math new practice requires previous practice and written work, not delayed checks. Stage counters and written-review queue. Daily session slots are frozen locally per course/day and credit successful work already done that day. No automatic replenishment; manual extra study remains possible. Estimates are not time tracking. Existing attempts, question keys and teacher review requirements preserved.

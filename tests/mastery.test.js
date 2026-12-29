@@ -18,7 +18,7 @@ test("456 additional control and retention questions, distinct IDs, correct keys
   for(const qs of [l.control,l.retention]){count+=qs.length;assert.equal(grade(qs,Object.fromEntries(qs.map(q=>[q.id,q.answer]))).percent,100);}
  }assert.equal(count,456);
 });
-test("diagnostics required; math practice is open but certification is ordered",()=>{
+test("diagnostics required; math practice is open; own evidence required for certification",()=>{
  const s=blank();assert.equal(access(s,c,l).ok,false);attempt(s,"diagnostic",t,false);assert.equal(access(s,c,l).ok,false);for(const b of c.diagnosticBlocks)attempt(s,b.id,t,false);
  assert.equal(access(s,c,l).ok,true);assert.equal(access(s,c,c.lessons[1]).ok,true);assert.equal(access(s,c,c.lessons[1],"control").ok,false);
  assert.equal(access(s,c,l,"control").ok,false);
@@ -40,7 +40,7 @@ test("successful delayed test allows next topic but not final closure",()=>{
  const reviewed=applyTeacherReviews(s,courses,feedback(s));
  assert.equal(evidence(reviewed,c,l,now).closed,true);reviewed.homework[key]+=" изменено";assert.equal(evidence(reviewed,c,l,now).closed,false);
 });
-test("revision blocks further progression until accepted",()=>{
+test("revision blocks closure of its own work until accepted",()=>{
  const s=completed(),now=t+DAY+3;const reviewed=applyTeacherReviews(s,courses,feedback(s,"revise"));
  assert.equal(evidence(reviewed,c,l,now).ready,false);reviewed.homework[key]+=" исправлено";
  assert.equal(evidence(reviewed,c,l,now).ready,false);assert.equal(access(reviewed,c,c.lessons[1],"practice",now).ok,true);assert.equal(access(reviewed,c,c.lessons[1],"control",now).ok,false);
