@@ -83,3 +83,6 @@ The local timer tracks foreground study screens and estimated active time (three
 
 ## Alpha 06.7
 English vocabulary: 64 thematic expressions, typed productive recall, due-first review at 1/3/7/14/30 days, wrong answer retry after 10 minutes, local subject export. Optional vocabulary route, no automatic credit or changes to fixed day plan. Teacher review v1 accepts optional corrections (exact original substring, corrected, category, explanation) and correctedText; archived previous snapshots, 50 older reviews per lesson with fail-closed limit. Legacy reviews stay readable. IELTS four-skill expansion remains incomplete; no formal band scoring. Original lesson banks unchanged.
+
+## Alpha 06.8
+128 vocabulary entries across 16 themes; 12 independent comprehension exercises (6 reading, 6 local-TTS listening; A1/A2/B1-oriented) with 48 short typed questions. Drafts and attempts stored locally; listening requires completed local playback, transcript reveal is explicitly reading fallback. Scores compare listed alternatives only and do not certify IELTS or CEFR. Export includes English-only catalog, drafts, attempts and skill counts. Old lesson banks, vocabulary IDs and daily plan remain unchanged. Actual audio voice availability varies by device; no cloud speech.

@@ -31,6 +31,40 @@ export const vocabularyGroups=[
     "id": "academic",
     "title": "Академическая лексика"
   }
+,
+
+  {
+    "id": "home",
+    "title": "Дом и повседневные дела"
+  },
+  {
+    "id": "communication",
+    "title": "Общение и понимание"
+  },
+  {
+    "id": "travel",
+    "title": "Поездки и направления"
+  },
+  {
+    "id": "shopping",
+    "title": "Покупки и услуги"
+  },
+  {
+    "id": "feelings",
+    "title": "Эмоции и отношения"
+  },
+  {
+    "id": "education",
+    "title": "Образование и навыки"
+  },
+  {
+    "id": "environment",
+    "title": "Город и окружающая среда"
+  },
+  {
+    "id": "analysis",
+    "title": "Анализ и сравнение"
+  }
 ];
 export const vocabularyCards=[
   {
@@ -480,6 +514,456 @@ export const vocabularyCards=[
     "word": "conclusion",
     "meaning": "вывод",
     "example": "The conclusion summarizes the main points."
+  }
+,
+
+  {
+    "id": "home-1",
+    "group": "home",
+    "word": "get up",
+    "meaning": "вставать с постели",
+    "example": "I get up at seven."
+  },
+  {
+    "id": "home-2",
+    "group": "home",
+    "word": "get dressed",
+    "meaning": "одеваться",
+    "example": "I get dressed before breakfast."
+  },
+  {
+    "id": "home-3",
+    "group": "home",
+    "word": "do the dishes",
+    "meaning": "мыть посуду",
+    "example": "I do the dishes after dinner."
+  },
+  {
+    "id": "home-4",
+    "group": "home",
+    "word": "tidy up",
+    "meaning": "прибирать",
+    "example": "Let's tidy up the room."
+  },
+  {
+    "id": "home-5",
+    "group": "home",
+    "word": "go shopping",
+    "meaning": "ходить за покупками",
+    "example": "We go shopping on Saturdays."
+  },
+  {
+    "id": "home-6",
+    "group": "home",
+    "word": "run out of",
+    "meaning": "исчерпать запас чего-либо",
+    "example": "We have run out of milk."
+  },
+  {
+    "id": "home-7",
+    "group": "home",
+    "word": "take care of",
+    "meaning": "заботиться о",
+    "example": "I take care of my cat."
+  },
+  {
+    "id": "home-8",
+    "group": "home",
+    "word": "on time",
+    "meaning": "вовремя",
+    "example": "Please arrive on time."
+  },
+  {
+    "id": "communication-1",
+    "group": "communication",
+    "word": "mean",
+    "meaning": "означать",
+    "example": "What does this word mean?"
+  },
+  {
+    "id": "communication-2",
+    "group": "communication",
+    "word": "repeat",
+    "meaning": "повторять",
+    "example": "Could you repeat that?"
+  },
+  {
+    "id": "communication-3",
+    "group": "communication",
+    "word": "speak slowly",
+    "meaning": "говорить медленно",
+    "example": "Please speak slowly."
+  },
+  {
+    "id": "communication-4",
+    "group": "communication",
+    "word": "make sense",
+    "meaning": "иметь смысл, быть понятным",
+    "example": "Does that make sense?"
+  },
+  {
+    "id": "communication-5",
+    "group": "communication",
+    "word": "as far as I know",
+    "meaning": "насколько я знаю",
+    "example": "As far as I know, the shop is open."
+  },
+  {
+    "id": "communication-6",
+    "group": "communication",
+    "word": "let me know",
+    "meaning": "дай мне знать",
+    "example": "Let me know if you need help."
+  },
+  {
+    "id": "communication-7",
+    "group": "communication",
+    "word": "find out",
+    "meaning": "выяснять",
+    "example": "Let's find out what happened."
+  },
+  {
+    "id": "communication-8",
+    "group": "communication",
+    "word": "keep in touch",
+    "meaning": "поддерживать связь",
+    "example": "Let's keep in touch."
+  },
+  {
+    "id": "travel-1",
+    "group": "travel",
+    "word": "departure",
+    "meaning": "отправление",
+    "example": "Check the departure time."
+  },
+  {
+    "id": "travel-2",
+    "group": "travel",
+    "word": "arrival",
+    "meaning": "прибытие",
+    "example": "The arrival time is six."
+  },
+  {
+    "id": "travel-3",
+    "group": "travel",
+    "word": "platform",
+    "meaning": "платформа",
+    "example": "The train leaves from platform two."
+  },
+  {
+    "id": "travel-4",
+    "group": "travel",
+    "word": "return ticket",
+    "meaning": "билет туда и обратно",
+    "example": "I'd like a return ticket."
+  },
+  {
+    "id": "travel-5",
+    "group": "travel",
+    "word": "get off",
+    "meaning": "выходить из транспорта",
+    "example": "Get off at the next stop."
+  },
+  {
+    "id": "travel-6",
+    "group": "travel",
+    "word": "turn left",
+    "meaning": "повернуть налево",
+    "example": "Turn left at the corner."
+  },
+  {
+    "id": "travel-7",
+    "group": "travel",
+    "word": "within walking distance",
+    "meaning": "в пешей доступности",
+    "example": "The hotel is within walking distance."
+  },
+  {
+    "id": "travel-8",
+    "group": "travel",
+    "word": "accommodation",
+    "meaning": "жильё, размещение",
+    "example": "We booked accommodation near the station."
+  },
+  {
+    "id": "shopping-1",
+    "group": "shopping",
+    "word": "refund",
+    "meaning": "возврат денег",
+    "example": "I'd like a refund."
+  },
+  {
+    "id": "shopping-2",
+    "group": "shopping",
+    "word": "discount",
+    "meaning": "скидка",
+    "example": "Is there a discount?"
+  },
+  {
+    "id": "shopping-3",
+    "group": "shopping",
+    "word": "out of stock",
+    "meaning": "нет в наличии",
+    "example": "That item is out of stock."
+  },
+  {
+    "id": "shopping-4",
+    "group": "shopping",
+    "word": "try on",
+    "meaning": "примерять",
+    "example": "Can I try on this jacket?"
+  },
+  {
+    "id": "shopping-5",
+    "group": "shopping",
+    "word": "in advance",
+    "meaning": "заранее",
+    "example": "Book your tickets in advance."
+  },
+  {
+    "id": "shopping-6",
+    "group": "shopping",
+    "word": "pay by card",
+    "meaning": "платить картой",
+    "example": "Can I pay by card?"
+  },
+  {
+    "id": "shopping-7",
+    "group": "shopping",
+    "word": "customer service",
+    "meaning": "служба поддержки клиентов",
+    "example": "Contact customer service."
+  },
+  {
+    "id": "shopping-8",
+    "group": "shopping",
+    "word": "reasonable price",
+    "meaning": "разумная цена",
+    "example": "They offer a reasonable price."
+  },
+  {
+    "id": "feelings-1",
+    "group": "feelings",
+    "word": "feel comfortable",
+    "meaning": "чувствовать себя комфортно",
+    "example": "I feel comfortable here."
+  },
+  {
+    "id": "feelings-2",
+    "group": "feelings",
+    "word": "be afraid of",
+    "meaning": "бояться чего-либо",
+    "example": "Don't be afraid of making mistakes."
+  },
+  {
+    "id": "feelings-3",
+    "group": "feelings",
+    "word": "look forward to",
+    "meaning": "с нетерпением ждать",
+    "example": "I look forward to seeing you."
+  },
+  {
+    "id": "feelings-4",
+    "group": "feelings",
+    "word": "be proud of",
+    "meaning": "гордиться",
+    "example": "She is proud of her work."
+  },
+  {
+    "id": "feelings-5",
+    "group": "feelings",
+    "word": "get along with",
+    "meaning": "ладить с кем-либо",
+    "example": "I get along with my colleagues."
+  },
+  {
+    "id": "feelings-6",
+    "group": "feelings",
+    "word": "make a decision",
+    "meaning": "принимать решение",
+    "example": "We need to make a decision."
+  },
+  {
+    "id": "feelings-7",
+    "group": "feelings",
+    "word": "be in a hurry",
+    "meaning": "спешить",
+    "example": "Sorry, I'm in a hurry."
+  },
+  {
+    "id": "feelings-8",
+    "group": "feelings",
+    "word": "feel relieved",
+    "meaning": "чувствовать облегчение",
+    "example": "I feel relieved after the test."
+  },
+  {
+    "id": "education-1",
+    "group": "education",
+    "word": "take notes",
+    "meaning": "делать записи",
+    "example": "I take notes during the lesson."
+  },
+  {
+    "id": "education-2",
+    "group": "education",
+    "word": "hand in",
+    "meaning": "сдавать работу",
+    "example": "Hand in your homework on Friday."
+  },
+  {
+    "id": "education-3",
+    "group": "education",
+    "word": "look up",
+    "meaning": "искать информацию, слово",
+    "example": "Look up the word in a dictionary."
+  },
+  {
+    "id": "education-4",
+    "group": "education",
+    "word": "make progress",
+    "meaning": "добиваться прогресса",
+    "example": "You're making progress."
+  },
+  {
+    "id": "education-5",
+    "group": "education",
+    "word": "pay attention to",
+    "meaning": "обращать внимание на",
+    "example": "Pay attention to the word order."
+  },
+  {
+    "id": "education-6",
+    "group": "education",
+    "word": "deal with",
+    "meaning": "справляться с",
+    "example": "We need to deal with this problem."
+  },
+  {
+    "id": "education-7",
+    "group": "education",
+    "word": "achieve a goal",
+    "meaning": "достигать цели",
+    "example": "Practice helps you achieve a goal."
+  },
+  {
+    "id": "education-8",
+    "group": "education",
+    "word": "gain experience",
+    "meaning": "приобретать опыт",
+    "example": "I want to gain experience."
+  },
+  {
+    "id": "environment-1",
+    "group": "environment",
+    "word": "public transport",
+    "meaning": "общественный транспорт",
+    "example": "Public transport is useful."
+  },
+  {
+    "id": "environment-2",
+    "group": "environment",
+    "word": "air pollution",
+    "meaning": "загрязнение воздуха",
+    "example": "Air pollution affects health."
+  },
+  {
+    "id": "environment-3",
+    "group": "environment",
+    "word": "reduce waste",
+    "meaning": "сокращать отходы",
+    "example": "We can reduce waste."
+  },
+  {
+    "id": "environment-4",
+    "group": "environment",
+    "word": "energy consumption",
+    "meaning": "потребление энергии",
+    "example": "Energy consumption fell last year."
+  },
+  {
+    "id": "environment-5",
+    "group": "environment",
+    "word": "renewable energy",
+    "meaning": "возобновляемая энергия",
+    "example": "The city uses renewable energy."
+  },
+  {
+    "id": "environment-6",
+    "group": "environment",
+    "word": "environmental impact",
+    "meaning": "воздействие на окружающую среду",
+    "example": "Consider the environmental impact."
+  },
+  {
+    "id": "environment-7",
+    "group": "environment",
+    "word": "urban area",
+    "meaning": "городская территория",
+    "example": "Many people live in urban areas."
+  },
+  {
+    "id": "environment-8",
+    "group": "environment",
+    "word": "long-term",
+    "meaning": "долгосрочный",
+    "example": "We need a long-term solution."
+  },
+  {
+    "id": "analysis-1",
+    "group": "analysis",
+    "word": "according to the data",
+    "meaning": "согласно данным",
+    "example": "According to the data, costs fell."
+  },
+  {
+    "id": "analysis-2",
+    "group": "analysis",
+    "word": "in contrast",
+    "meaning": "в противоположность этому",
+    "example": "In contrast, the second group improved."
+  },
+  {
+    "id": "analysis-3",
+    "group": "analysis",
+    "word": "on average",
+    "meaning": "в среднем",
+    "example": "On average, the journey takes an hour."
+  },
+  {
+    "id": "analysis-4",
+    "group": "analysis",
+    "word": "a wide range of",
+    "meaning": "широкий спектр",
+    "example": "We offer a wide range of courses."
+  },
+  {
+    "id": "analysis-5",
+    "group": "analysis",
+    "word": "take into account",
+    "meaning": "учитывать",
+    "example": "Take costs into account."
+  },
+  {
+    "id": "analysis-6",
+    "group": "analysis",
+    "word": "lead to",
+    "meaning": "приводить к",
+    "example": "Regular practice can lead to improvement."
+  },
+  {
+    "id": "analysis-7",
+    "group": "analysis",
+    "word": "be likely to",
+    "meaning": "с большой вероятностью",
+    "example": "They are likely to arrive early."
+  },
+  {
+    "id": "analysis-8",
+    "group": "analysis",
+    "word": "draw a conclusion",
+    "meaning": "делать вывод",
+    "example": "We cannot draw a conclusion yet."
   }
 ];
 const ids=new Set(vocabularyCards.map(c=>c.id)),DAY=86400000;
