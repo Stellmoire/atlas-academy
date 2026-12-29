@@ -1,0 +1,5 @@
+# Alpha 06.8 · English comprehension
+
+Issue #22. Base 66a3f39c46e283cd7d1fb23b82e2003439e8418b; branch alpha08/english-comprehension.
+
+Scope: original graded reading/listening texts, typed short-answer practice with alternatives, local speech only, hidden transcript until reveal/submission, separate fallback evidence, drafts and append-only attempts, scoped report, 64 new vocabulary entries preserving all 64 originals. No changes to existing curriculum objects, fixed plan or mastery. Validate imports and regrade attempts, browser navigation and synthetic audio lifecycle. Voice availability and actual audio output depend on device. No IELTS or CEFR certification. No personal data in repo or merge/deploy before approval. ATLAS AGENTS absent; Velvet AGENTS/routing consulted earlier in this session; archive gates not applicable.
