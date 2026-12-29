@@ -664,6 +664,190 @@ export const comprehensionCatalog=[
       }
     ]
   }
+,
+
+  {
+    "id": "r-b2-library",
+    "kind": "reading",
+    "level": "B2",
+    "title": "Доступ к городским библиотекам",
+    "passage": "Many cities have reconsidered the role of public libraries as digital services have become more common. In a fictional pilot programme, three branches extended their opening hours and introduced quiet study areas, while two comparable branches kept their existing schedules. After six months, visits to the pilot branches increased, particularly among adults attending evening courses. However, the programme also increased staffing costs. The evaluation did not record whether visitors had internet access at home, so it could not establish whether the changes mainly helped people without digital resources. The council decided to retain the new hours for another year but postponed expansion until it could assess costs and the needs of different neighbourhoods.",
+    "format": "IELTS-style information identification and short answers",
+    "questions": [
+      {
+        "id": "r-b2-library-1",
+        "prompt": "How many branches extended their hours?",
+        "answers": [
+          "three",
+          "3",
+          "three branches"
+        ],
+        "explanation": "Three branches."
+      },
+      {
+        "id": "r-b2-library-2",
+        "prompt": "Which group showed a particularly noticeable increase in visits?",
+        "answers": [
+          "adults attending evening courses",
+          "adults on evening courses",
+          "evening course students"
+        ],
+        "explanation": "Adults attending evening courses."
+      },
+      {
+        "id": "r-b2-library-3",
+        "prompt": "Staffing costs decreased. TRUE, FALSE or NOT GIVEN?",
+        "answers": [
+          "false"
+        ],
+        "explanation": "False: staffing costs increased."
+      },
+      {
+        "id": "r-b2-library-4",
+        "prompt": "All visitors had internet access at home. TRUE, FALSE or NOT GIVEN?",
+        "answers": [
+          "not given"
+        ],
+        "explanation": "Not given: home internet access was not recorded."
+      }
+    ]
+  },
+  {
+    "id": "r-c1-evidence",
+    "kind": "reading",
+    "level": "C1",
+    "title": "Оценка доказательств",
+    "passage": "A fictional education authority commissioned an evaluation of a new digital study platform. Schools that volunteered to participate reported higher completion rates than schools that continued using printed materials. At first glance, the difference appeared to support wider adoption. Yet the evaluators noted that volunteer schools had already invested more heavily in teacher training before the programme began. Moreover, completion was measured by submitted assignments, not by independent assessments of understanding. The authority therefore treated the results as promising rather than conclusive. It proposed a subsequent evaluation in which schools would be allocated to different approaches using a predefined procedure, and would complete the same independently marked assessment. The report did not recommend abandoning printed materials; it argued that the choice should depend on learning outcomes, accessibility and cost rather than on novelty alone.",
+    "format": "IELTS-style information identification and short answers",
+    "questions": [
+      {
+        "id": "r-c1-evidence-1",
+        "prompt": "Volunteer schools had invested more in teacher training before the programme. TRUE, FALSE or NOT GIVEN?",
+        "answers": [
+          "true"
+        ],
+        "explanation": "True: the passage explicitly states this."
+      },
+      {
+        "id": "r-c1-evidence-2",
+        "prompt": "The evaluation measured understanding through independent assessments. TRUE, FALSE or NOT GIVEN?",
+        "answers": [
+          "false"
+        ],
+        "explanation": "False: it measured submitted assignments."
+      },
+      {
+        "id": "r-c1-evidence-3",
+        "prompt": "The authority planned to eliminate all printed materials immediately. TRUE, FALSE or NOT GIVEN?",
+        "answers": [
+          "false"
+        ],
+        "explanation": "False: it did not recommend abandoning printed materials."
+      },
+      {
+        "id": "r-c1-evidence-4",
+        "prompt": "The new platform was more expensive than printed materials. TRUE, FALSE or NOT GIVEN?",
+        "answers": [
+          "not given"
+        ],
+        "explanation": "Not given: no comparative cost is stated."
+      }
+    ]
+  },
+  {
+    "id": "l-b2-research",
+    "kind": "listening",
+    "level": "B2",
+    "title": "Семинар: оценка проекта",
+    "passage": "Before we discuss the survey results, I'd like to clarify how the participants were selected. We originally intended to invite one hundred students at random, but only seventy agreed to take part. The questionnaire was distributed online, which meant that students with limited internet access might have been underrepresented. We are planning two changes for the next round: offering a paper version and conducting brief interviews with a smaller group. We won't publish the final report until the interviews have been analysed. The deadline for collecting questionnaires is the fifteenth of April, although the interview schedule will be confirmed separately.",
+    "format": "IELTS-style note completion",
+    "questions": [
+      {
+        "id": "l-b2-research-1",
+        "prompt": "Number of students who agreed to take part (write a number).",
+        "answers": [
+          "70",
+          "seventy"
+        ],
+        "explanation": "Seventy."
+      },
+      {
+        "id": "l-b2-research-2",
+        "prompt": "Alternative questionnaire format (one word).",
+        "answers": [
+          "paper"
+        ],
+        "explanation": "Paper."
+      },
+      {
+        "id": "l-b2-research-3",
+        "prompt": "Additional research method (one word).",
+        "answers": [
+          "interviews"
+        ],
+        "explanation": "Interviews."
+      },
+      {
+        "id": "l-b2-research-4",
+        "prompt": "Questionnaire deadline (day and month).",
+        "answers": [
+          "15 april",
+          "15th april",
+          "april 15",
+          "april 15th",
+          "fifteenth of april",
+          "15th of april",
+          "15/4",
+          "15/04"
+        ],
+        "explanation": "The fifteenth of April."
+      }
+    ]
+  },
+  {
+    "id": "l-c1-policy",
+    "kind": "listening",
+    "level": "C1",
+    "title": "Лекция: политика транспорта",
+    "passage": "Today's lecture examines why apparently successful transport policies can be difficult to replicate. In one fictional city, a reduced bus fare was followed by an increase in passenger numbers. But the fare reduction coincided with the introduction of more frequent services and a substantial rise in parking fees. This makes it difficult to isolate the influence of price. The research team suggested comparing routes where service frequency remained stable, while also accounting for changes in employment patterns. A second issue concerns distribution: although overall passenger numbers rose, the study did not establish whether residents in peripheral districts benefited equally. The team's conclusion was deliberately cautious. It recommended gathering disaggregated data before committing to a city-wide expansion.",
+    "format": "IELTS-style note completion",
+    "questions": [
+      {
+        "id": "l-c1-policy-1",
+        "prompt": "Besides cheaper fares and parking fees, what change occurred? (two or three words)",
+        "answers": [
+          "more frequent services",
+          "increased service frequency",
+          "higher service frequency"
+        ],
+        "explanation": "More frequent services."
+      },
+      {
+        "id": "l-c1-policy-2",
+        "prompt": "What patterns should researchers account for? (two words)",
+        "answers": [
+          "employment patterns"
+        ],
+        "explanation": "Employment patterns."
+      },
+      {
+        "id": "l-c1-policy-3",
+        "prompt": "Which districts might have benefited differently? (two words)",
+        "answers": [
+          "peripheral districts"
+        ],
+        "explanation": "Peripheral districts."
+      },
+      {
+        "id": "l-c1-policy-4",
+        "prompt": "What kind of data should be gathered? (two words)",
+        "answers": [
+          "disaggregated data"
+        ],
+        "explanation": "Disaggregated data."
+      }
+    ]
+  }
 ];
 const byId=new Map(comprehensionCatalog.map(x=>[x.id,x]));
 export const findComprehension=id=>byId.get(id);

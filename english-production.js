@@ -179,11 +179,222 @@ export const productionCatalog=[
     "example": "1. I've known her for three years. 2. He has written the report. 3. If it rains tomorrow, we'll stay home. 4. If I had time, I would help. 5. The report was written yesterday. 6. Have you ever seen this film?",
     "focus": "Perfect, conditionals, passive"
   }
+,
+
+  {
+    "id": "ep-writing-19",
+    "kind": "writing",
+    "level": "B2",
+    "topic": "opinions",
+    "title": "Аргументированное письмо",
+    "task": "Напиши 160–190 слов: should employers allow staff to work remotely whenever possible? Представь обе стороны и сформулируй условия, при которых твоя позиция меняется.",
+    "example": "A balanced argument might distinguish tasks requiring collaboration from work that can be completed independently.",
+    "focus": "Аргументация, оговорки, связность"
+  },
+  {
+    "id": "ep-writing-20",
+    "kind": "writing",
+    "level": "C1",
+    "topic": "analysis",
+    "title": "Синтез двух позиций",
+    "task": "Напиши 200–240 слов. Один преподаватель считает, что обучение должно измеряться результатами тестов; другой — что важны самостоятельность и способность применять знания. Сопоставь подходы, объясни ограничения каждого и предложи обоснованный компромисс.",
+    "example": "An assessment system can combine measurable outcomes with evidence of independent application, provided the criteria are transparent.",
+    "focus": "Синтез, точность, регистр"
+  },
+  {
+    "id": "ep-grammar-19",
+    "kind": "grammar",
+    "level": "B2",
+    "topic": "analysis",
+    "title": "Сложные конструкции",
+    "task": "Переведи: 1) Если бы я знала об ошибке, я бы её исправила. 2) Отчёт, который мы обсуждали вчера, ещё не опубликован. 3) Несмотря на задержку, проект был завершён. 4) Она предложила отложить встречу. 5) Ожидается, что цены вырастут.",
+    "example": "1. If I had known about the error, I would have fixed it. 2. The report we discussed yesterday has not been published yet. 3. Despite the delay, the project was completed. 4. She suggested postponing the meeting. 5. Prices are expected to rise.",
+    "focus": "Third conditional, relative clauses, passive, gerund"
+  },
+  {
+    "id": "ep-grammar-20",
+    "kind": "grammar",
+    "level": "C1",
+    "topic": "analysis",
+    "title": "Точность и перефразирование",
+    "task": "Перефразируй без изменения смысла: 1) We rarely see such a rapid change. (Rarely...) 2) The evidence is limited, so the claim is uncertain. (Given...) 3) They did not inform us until Friday. (It was not until...) 4) The proposal may work, but it requires further testing. (While...) 5) We regret that we did not act sooner. (We wish...)",
+    "example": "1. Rarely do we see such a rapid change. 2. Given the limited evidence, the claim remains uncertain. 3. It was not until Friday that they informed us. 4. While the proposal may work, it requires further testing. 5. We wish we had acted sooner.",
+    "focus": "Инверсия, уступка, точность"
+  },
+  {
+    "id": "ep-dialogue-19",
+    "kind": "dialogue",
+    "level": "B2",
+    "topic": "work",
+    "title": "Переговоры о сроках",
+    "task": "Коллега: 'We need to finish by Friday, but two people are unavailable.' Предложи компромисс, уточни приоритеты, вежливо возрази и договорись о следующем шаге. Напиши 8–10 реплик двух участников.",
+    "example": "Could we agree on the essential tasks first? I appreciate the deadline, but we need to account for the reduced team.",
+    "focus": "Вежливое несогласие, переговоры"
+  },
+  {
+    "id": "ep-dialogue-20",
+    "kind": "dialogue",
+    "level": "C1",
+    "topic": "opinions",
+    "title": "Дискуссия о технологиях",
+    "task": "Собеседник: 'Automated tools will eventually make most professional training unnecessary.' Построй диалог из 10 реплик: уточни тезис, представь контрпример, признай сильный аргумент и сформулируй условный вывод.",
+    "example": "That may be true for repetitive tasks, but it overlooks the need to evaluate the reliability of automated outputs.",
+    "focus": "Нюансы, аргументы, уточнения"
+  },
+  {
+    "id": "ep-speaking-1",
+    "kind": "speaking",
+    "level": "A1",
+    "topic": "identity",
+    "title": "Короткие ответы",
+    "task": "Answer: What do you do in your free time? What do you enjoy learning? Do you prefer mornings or evenings? Подготовь 2–3 предложения к каждому вопросу. Затем при желании ответь вслух без чтения.",
+    "example": "I enjoy reading in my free time. It helps me relax.",
+    "focus": "Простые ответы; частная устная репетиция",
+    "seconds": 60,
+    "prepare": 0
+  },
+  {
+    "id": "ep-speaking-2",
+    "kind": "speaking",
+    "level": "A2",
+    "topic": "routine",
+    "title": "Рассказ о дне",
+    "task": "Describe a day you enjoyed. Say when it was, what you did, who you spent time with, and why you enjoyed it. Сначала составь план из четырёх пунктов, затем попробуй рассказать вслух.",
+    "example": "Last Saturday I visited a friend. We went for a walk and talked about our plans.",
+    "focus": "Связный рассказ",
+    "seconds": 90,
+    "prepare": 30
+  },
+  {
+    "id": "ep-speaking-3",
+    "kind": "speaking",
+    "level": "B1",
+    "topic": "learning",
+    "title": "Пересказ и мнение",
+    "task": "Describe a skill you would like to develop. Explain why it matters, how you would practise, and what might be difficult. Подготовь текст или тезисы, затем при желании говори без подсказки.",
+    "example": "I'd like to improve my English because it would help me learn from more sources.",
+    "focus": "Связность, причины, примеры",
+    "seconds": 120,
+    "prepare": 60
+  },
+  {
+    "id": "ep-speaking-4",
+    "kind": "speaking",
+    "level": "B2",
+    "topic": "opinions",
+    "title": "Спонтанная аргументация",
+    "task": "Should schools teach students how to use AI tools? Give a balanced response, one example and a qualification. Подготовь только ключевые слова, затем попробуй ответить вслух.",
+    "example": "AI tools can support learning, provided students understand their limitations.",
+    "focus": "Аргументация без чтения",
+    "seconds": 120,
+    "prepare": 60
+  },
+  {
+    "id": "ep-ielts-speaking-1",
+    "kind": "ielts-speaking",
+    "level": "B1",
+    "topic": "identity",
+    "title": "Speaking Part 1 · знакомые темы",
+    "task": "Answer these interview questions: What do you enjoy about your hometown? How do you usually spend weekends? Has your routine changed recently? Give a direct answer and one reason or example to each. Письменная репетиция или самостоятельный устный ответ.",
+    "example": "A direct answer followed by a specific reason is a useful starting structure.",
+    "focus": "Part 1: краткий ответ и развитие",
+    "seconds": 120,
+    "prepare": 0
+  },
+  {
+    "id": "ep-ielts-speaking-2",
+    "kind": "ielts-speaking",
+    "level": "B2",
+    "topic": "learning",
+    "title": "Speaking Part 2 · карточка темы",
+    "task": "Describe a time when you learned something difficult. You should say what you learned, why it was difficult, how you practised, and explain how you felt afterwards. Подготовка — 1 минута; ориентир речи — 1–2 минуты.",
+    "example": "Use a short opening, a chronological account, and a final reflection rather than memorising a script.",
+    "focus": "Part 2: самостоятельный монолог",
+    "seconds": 120,
+    "prepare": 60
+  },
+  {
+    "id": "ep-ielts-speaking-3",
+    "kind": "ielts-speaking",
+    "level": "C1",
+    "topic": "opinions",
+    "title": "Speaking Part 3 · обсуждение",
+    "task": "Discuss: Why do adults continue learning? Should employers pay for training? How might technology change education in the future? Give reasons, examples and qualifications; compare perspectives.",
+    "example": "A reasoned response can distinguish personal motivation from economic incentives.",
+    "focus": "Part 3: абстрактные вопросы",
+    "seconds": 180,
+    "prepare": 0
+  },
+  {
+    "id": "ep-ielts-academic-1",
+    "kind": "ielts-writing",
+    "level": "B2",
+    "topic": "analysis",
+    "title": "Academic Writing Task 1 · таблица",
+    "task": "The table shows the percentage of commuters using three modes of transport in a fictional city. Summarise the main features and make comparisons where relevant. Write at least 150 words. Do not invent causes.\n\nYear | Bus | Car | Bicycle\n2010 | 30% | 60% | 10%\n2020 | 35% | 45% | 20%\n2030 (projected) | 40% | 35% | 25%",
+    "example": "Overview: car use declines across the period, while bus and bicycle use rise. The 2030 figures are projections, not observed values.",
+    "focus": "Task achievement, overview, comparisons",
+    "seconds": 1200,
+    "prepare": 0,
+    "minWords": 150
+  },
+  {
+    "id": "ep-ielts-academic-2",
+    "kind": "ielts-writing",
+    "level": "B2",
+    "topic": "analysis",
+    "title": "Academic Writing Task 1 · динамика",
+    "task": "The table shows enrolment in three fictional evening courses. Summarise the main features, and make comparisons where relevant. Write at least 150 words.\n\nYear | English | Computing | Art\n2022 | 120 | 80 | 100\n2023 | 150 | 110 | 90\n2024 | 180 | 160 | 85",
+    "example": "Overview: English and computing enrolment rose, while art enrolment fell slightly. Computing experienced the largest absolute increase.",
+    "focus": "Task achievement, accurate figures",
+    "seconds": 1200,
+    "prepare": 0,
+    "minWords": 150
+  },
+  {
+    "id": "ep-ielts-essay-1",
+    "kind": "ielts-writing",
+    "level": "B2",
+    "topic": "opinions",
+    "title": "Writing Task 2 · согласие или несогласие",
+    "task": "Some people believe that all university students should study a foreign language. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples. Write at least 250 words.",
+    "example": "State your position clearly, develop each reason with an example, and address a relevant limitation.",
+    "focus": "Task response, coherence, vocabulary, grammar",
+    "seconds": 2400,
+    "prepare": 0,
+    "minWords": 250
+  },
+  {
+    "id": "ep-ielts-essay-2",
+    "kind": "ielts-writing",
+    "level": "C1",
+    "topic": "environment",
+    "title": "Writing Task 2 · две точки зрения",
+    "task": "Some people think governments should prioritise public transport, while others believe individuals should be free to rely on private cars. Discuss both views and give your own opinion. Write at least 250 words.",
+    "example": "Present both perspectives fairly, explain the conditions that matter, and support your own position.",
+    "focus": "Task response, balanced argument",
+    "seconds": 2400,
+    "prepare": 0,
+    "minWords": 250
+  },
+  {
+    "id": "ep-ielts-general-1",
+    "kind": "ielts-writing",
+    "level": "B2",
+    "topic": "communication",
+    "title": "General Training Task 1 · письмо",
+    "task": "You recently attended a training course, but you left an item in the classroom. Write a letter to the course organiser. Describe the item, explain when and where you left it, and ask how you can get it back. Write at least 150 words.",
+    "example": "Choose a suitable tone, cover all three points and make a clear request.",
+    "focus": "General Training: purpose, tone, bullet points",
+    "seconds": 1200,
+    "prepare": 0,
+    "minWords": 150
+  }
 ];
 const lookup=new Map(productionCatalog.map(t=>[t.id,t]));
 export const findProduction=id=>lookup.get(id);
 export const productionKey=id=>"english/"+id;
-export const productionKinds={writing:"Письменная речь",dialogue:"Ситуационные диалоги",grammar:"Грамматика без вариантов"};
+export const productionKinds={writing:"Письменная речь",dialogue:"Ситуационные диалоги",grammar:"Грамматика без вариантов",speaking:"Устная репетиция (добровольно)","ielts-speaking":"IELTS Speaking · тренировка","ielts-writing":"IELTS Writing · тренировка"};
 const obj=x=>x&&typeof x==="object"&&!Array.isArray(x);
 const text=x=>typeof x==="string"&&x.length<=20000;
 export function validProduction(v){
@@ -213,5 +424,5 @@ export function productionNext(s,kind){
  return items.find(t=>productionStatus(s,t)==="revise")||items.find(t=>productionStatus(s,t)==="draft")||items.find(t=>productionStatus(s,t)==="new")||null;
 }
 export function productionReport(s){
- return productionCatalog.filter(t=>s.englishProduction?.[t.id]?.submission).map(t=>({subject:"Английский",course:"english",lesson:t.title,lessonId:t.id,task:t.task,response:s.englishProduction[t.id].submission.response,status:"manual-review",skill:t.kind,level:t.level}));
+ return productionCatalog.filter(t=>s.englishProduction?.[t.id]?.submission).map(t=>({subject:"Английский",course:"english",lesson:t.title,lessonId:t.id,task:t.task,response:s.englishProduction[t.id].submission.response,status:"manual-review",skill:t.kind,level:t.level,...(t.minWords?{minWords:t.minWords}:{}),...(t.kind.includes("speaking")?{evidence:"written-rehearsal-only"}:{})}));
 }

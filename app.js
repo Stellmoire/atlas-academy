@@ -198,7 +198,7 @@ function englishRoutePanel(c){
  return '<section class="card"><div class="eyebrow">МАРШРУТ ЯЗЫКОВОЙ ПРАКТИКИ</div><h2>'+p.minutes+' мин · гибкий ориентир</h2><p class="muted">Альтернативный маршрут, а не ещё один обязательный план. Время входит в общий учёт английского. Галочка означает, что сегодня была практика, не зачёт навыка.</p><ol class="session-steps">'+p.slots.map(x=>'<li><span class="step-index">'+(x.done?"✓":"○")+'</span><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+x.minutes+' мин</small></div>'+button(x.done?"Повторить":"Открыть",x.href)+'</li>').join("")+'</ol>'+(p.next?button("Начать / продолжить маршрут",p.next.href,true):'<p class="good">Сегодня попробованы все четыре направления.</p>')+'</section>';
 }
 function productionMenu(){
- return '<div class="skill-grid">'+Object.entries(productionKinds).map(([kind,title])=>{const tasks=productionCatalog.filter(t=>t.kind===kind),accepted=tasks.filter(t=>productionStatus(state,t)==="accepted").length;return '<section class="skill-tile"><h3>'+esc(title)+'</h3><p>'+accepted+' / '+tasks.length+' принято преподавателем</p>'+button("Открыть практику","#production/english/"+kind)+'</section>';}).join("")+'</div>';
+ return '<div class="skill-grid">'+Object.entries(productionKinds).filter(([kind])=>!kind.startsWith("ielts-")).map(([kind,title])=>{const tasks=productionCatalog.filter(t=>t.kind===kind),accepted=tasks.filter(t=>productionStatus(state,t)==="accepted").length;return '<section class="skill-tile"><h3>'+esc(title)+'</h3><p>'+accepted+' / '+tasks.length+' принято преподавателем</p>'+button("Открыть практику","#production/english/"+kind)+'</section>';}).join("")+'</div>';
 }
 function productionPage(id){
  const t=findProduction(id);
@@ -208,21 +208,43 @@ function productionPage(id){
  }
  const key=productionKey(id),x=state.englishProduction?.[id],r=state.teacherReviews?.[key],sub=x?.submission;
  return button("‹ "+productionKinds[t.kind],"#production/english/"+t.kind)+header("АНГЛИЙСКИЙ · "+t.level,t.title,"Пиши своими словами. Черновик сохраняется локально; отправка фиксирует версию для преподавателя.")+
- '<section class="card"><h2>Задание</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+
+ '<section class="card"><h2>Задание</h2><p class="preserve">'+esc(t.task)+'</p><p class="muted">Цель: '+esc(t.focus)+'</p></section>'+rehearsalPanel(t)+
  (r?'<section class="card"><h2>Замечания преподавателя</h2><p class="muted">'+esc(r.response===sub?.response?(r.status==="accepted"?"Принято":"На доработку"):"Замечания к предыдущей отправленной версии")+'</p>'+correctionView(r)+'</section>':"")+reviewHistory(key)+
- '<section class="card"><label>Твой ответ<textarea id="production-answer" maxlength="20000" spellcheck="false">'+esc(x?.draft||"")+'</textarea></label><p id="production-status" class="muted">'+esc(productionStatusLabels[productionStatus(state,t)])+'</p><button id="production-submit" type="button" class="primary">Сохранить версию для проверки</button><p class="muted">После сохранения экспортируй английский и передай преподавателю. Если изменишь ответ, отправь новую версию.</p></section>'+
+ '<section class="card"><label>Твой ответ<textarea id="production-answer" maxlength="20000" spellcheck="false">'+esc(x?.draft||"")+'</textarea></label><p id="production-word-count" class="muted">'+wordCount(x?.draft||"")+' слов'+(t.minWords?' · ориентир от '+t.minWords:"")+'</p><p id="production-status" class="muted">'+esc(productionStatusLabels[productionStatus(state,t)])+'</p><button id="production-submit" type="button" class="primary">Сохранить версию для проверки</button><p class="muted">После сохранения экспортируй английский и передай преподавателю. Если изменишь ответ, отправь новую версию.</p></section>'+
  (sub?'<details class="card course-fold"><summary>Последняя отправленная версия</summary><p class="preserve">'+esc(sub.response)+'</p></details>':"")+
  (r?.response===sub?.response&&sub?'<details class="card course-fold"><summary>Учебный пример · не единственный правильный вариант</summary><p class="preserve">'+esc(t.example)+'</p></details>':"");
 }
 function bindProduction(id){
  const t=findProduction(id),el=document.querySelector("#production-answer"),btn=document.querySelector("#production-submit"),status=document.querySelector("#production-status");if(!t||!el||!btn)return;
- el.oninput=()=>{try{if(change(s=>saveProduction(s,id,el.value)))status.textContent=productionStatusLabels[productionStatus(state,t)];}catch(e){notify(e.message)}};
+ cleanupRehearsal=bindRehearsal(t);const count=document.querySelector("#production-word-count");
+ el.oninput=()=>{if(count)count.textContent=wordCount(el.value)+" слов"+(t.minWords?" · ориентир от "+t.minWords:"");try{if(change(s=>saveProduction(s,id,el.value)))status.textContent=productionStatusLabels[productionStatus(state,t)];}catch(e){notify(e.message)}};
  btn.onclick=()=>{try{let fresh=false;if(change(s=>{fresh=submitProduction(s,id,el.value); })){sampleStudy({save:true});notify(fresh?"Версия сохранена для преподавателя":"Эта версия уже сохранена");render();}}catch(e){notify(e.message)}};
 }
 
+function examPanel(){
+ return '<section class="card"><div class="eyebrow">IELTS · ПОДГОТОВКА</div><h2>Знакомство с форматом экзамена</h2><p>Учебные мини-задания, не официальный пробный экзамен и не прогноз band. Academic и General Training различаются чтением и письмом; Listening и Speaking общие.</p><div class="skill-grid"><div class="skill-tile"><h3>Reading</h3><p>Информация в тексте, True / False / Not Given.</p>'+button("B2 · чтение","#skills/english/r-b2-library")+' '+button("C1 · чтение","#skills/english/r-c1-evidence")+'</div><div class="skill-tile"><h3>Listening</h3><p>Заполнение заметок по локальной озвучке.</p>'+button("B2 · аудирование","#skills/english/l-b2-research")+' '+button("C1 · аудирование","#skills/english/l-c1-policy")+'</div><div class="skill-tile"><h3>Writing</h3><p>Academic: Task 1 от 150 слов, Task 2 от 250. General Training: письмо и эссе.</p>'+button("Открыть задания","#production/english/ielts-writing")+'</div><div class="skill-tile"><h3>Speaking</h3><p>Три части. Письменная подготовка, добровольная устная репетиция с таймером.</p>'+button("Открыть задания","#production/english/ielts-speaking")+'</div></div><details><summary>Как будем оценивать</summary><p>Writing: выполнение задания, связность, словарь, грамматический диапазон и точность. Speaking: беглость и связность, словарь, грамматика, произношение. По письменному ответу нельзя оценить произношение и реальную беглость. Без проверенного аудио балл Speaking не выставляется.</p><p><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test" target="_blank" rel="noopener noreferrer">Официальный формат IELTS</a> · <a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer">Официальные образцы</a></p></details></section>';
+}
+function rehearsalPanel(t){
+ if(!t.seconds)return "";
+ return '<section class="card rehearsal"><h2>'+(t.kind.includes("speaking")?"Репетиция вслух · по желанию":"Экзаменационный ориентир")+'</h2><p class="muted">'+(t.kind.includes("speaking")?"Микрофон не используется. Проговори ответ самостоятельно. Таймер не доказывает, что ты говорила.":"Таймер добровольный, ответ можно сохранить после его окончания.")+'</p>'+(t.prepare?'<button type="button" id="rehearsal-prepare">Подготовка · '+t.prepare+' с</button>':"")+'<div class="rehearsal-clock" id="rehearsal-clock" aria-live="off"></div><div class="row"><button id="rehearsal-start" type="button">Начать '+(t.kind.includes("speaking")?"ответ":"таймер")+'</button><button id="rehearsal-pause" type="button">Пауза</button><button id="rehearsal-reset" type="button">Сброс</button></div><p id="rehearsal-status" class="muted" aria-live="polite"></p></section>';
+}
+let cleanupRehearsal=()=>{};
+function bindRehearsal(t){
+ const clock=document.querySelector("#rehearsal-clock");if(!clock)return ()=>{};
+ const start=document.querySelector("#rehearsal-start"),pause=document.querySelector("#rehearsal-pause"),reset=document.querySelector("#rehearsal-reset"),prep=document.querySelector("#rehearsal-prepare"),status=document.querySelector("#rehearsal-status");
+ let phase="answer",remaining=t.seconds*1000,deadline=null,interval=null;
+ function show(){const n=Math.max(0,Math.ceil(remaining/1000));clock.textContent=Math.floor(n/60)+":"+String(n%60).padStart(2,"0");}
+ function halt(){if(deadline!==null)remaining=Math.max(0,deadline-performance.now());deadline=null;if(interval!==null)clearInterval(interval);interval=null;show();}
+ function tick(){if(deadline===null)return;remaining=Math.max(0,deadline-performance.now());show();if(!remaining){halt();status.textContent=phase==="prepare"?"Подготовка закончилась. Начни ответ, когда будешь готова.":"Ориентир достигнут. Можно спокойно закончить ответ.";}}
+ function run(next){if(deadline!==null&&phase===next)return;if(phase!==next||remaining<=0){halt();phase=next;remaining=(next==="prepare"?t.prepare:t.seconds)*1000;}deadline=performance.now()+remaining;status.textContent=next==="prepare"?"Подготовка":"Время ответа";if(interval!==null)clearInterval(interval);interval=setInterval(tick,200);show();}
+ start.onclick=()=>run("answer");if(prep)prep.onclick=()=>run("prepare");pause.onclick=()=>{halt();status.textContent="Пауза";};reset.onclick=()=>{halt();phase="answer";remaining=t.seconds*1000;status.textContent="Сброшено";show();};
+ const away=()=>{if(document.hidden&&deadline!==null){halt();status.textContent="Пауза: приложение не видно.";}};document.addEventListener("visibilitychange",away);show();return ()=>{halt();document.removeEventListener("visibilitychange",away);};
+}
+function wordCount(value){return (String(value).trim().match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;}
+
 function englishExtras(){
  const q=vocabularyQueue(state),c=courses.find(c=>c.id==="english");
- return englishRoutePanel(c)+'<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение и аудирование — самостоятельные короткие ответы.</p>'+skillMenu(state)+productionMenu()+'<p class="muted">Диалоги пока письменные, без обязательного микрофона. Уровни ориентировочные; это не полный IELTS-курс.</p></section>';
+ return englishRoutePanel(c)+'<section class="card"><h2>Языковая практика</h2><p>Грамматика — только часть курса. Словарь: ввод слов по памяти, устойчивые выражения и интервальное повторение.</p><p><strong>'+q.seen+' / '+q.total+'</strong> изучено · '+q.due.length+' к повторению · '+q.learned+' закрепляются (3 успешных проверки подряд)</p>'+button("Словарь и повторение","#vocab/english",true)+'<p class="muted">Дополнительно к дневному плану. Чтение и аудирование — самостоятельные короткие ответы.</p>'+skillMenu(state)+productionMenu()+'<p class="muted">Диалоги письменные, устная репетиция добровольная. Уровни ориентировочные; это не полный IELTS-курс.</p></section>'+examPanel();
 }
 let vocabGroup="all";
 function vocabularyPage(c){
@@ -383,7 +405,7 @@ function bindSettings(){
 }
 let cleanupSkill=()=>{};
 function render(){
- cleanupSkill();cleanupSkill=()=>{};endStudyClock();
+ cleanupSkill();cleanupSkill=()=>{};cleanupRehearsal();cleanupRehearsal=()=>{};endStudyClock();
  const parts=(location.hash.slice(1)||"home").split("/"),[page,cid,lid]=parts;
  document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+(page==="course"||page==="study"||page==="theory"||page==="written"||page==="vocab"||page==="skills"||page==="production"?"courses":page)?"page":"false"));
  if(page==="literature"){mountLiterature(app,notify);window.scrollTo(0,0);return;}
